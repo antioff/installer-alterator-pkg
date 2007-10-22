@@ -1,0 +1,140 @@
+#!/bin/sh
+
+. /usr/share/alterator/build/backend3.sh
+
+apt_install="/usr/bin/apt-get --simple-output install"
+
+#profiledir="/var/lib/install3"
+profiledir=testcase
+
+groupsdir="$profiledir/groups"
+listsdir="$profiledir/lists"
+testsdir="$profiledir/tests"
+
+pipedir="/var/run/alterator-pkg"
+errpipe="$pipedir/stderr.fifo"
+inpipe="$pipedir/stdin.fifo"
+
+templist=
+pipe_pid=
+
+### initial actions
+mkdir -p "$pipedir"
+[ -p "$errpipe" ] || (rm -rf "$errpipe"; mkfifo -m600 "$errpipe")
+[ -p "$inpipe" ] || (rm -rf "$inpipe"; mkfifo -m600 "$inpipe")
+
+export LANG=C
+
+### main pipe actions
+start_pipe()
+{
+    if [ -z "$pipe_pid" ] || ! kill -0 "$pipe_pid";then
+	apt_pipe&
+	pipe_pid=$!
+    fi
+}
+
+stop_pipe()
+{
+    write_pipe "q"
+    rm -f "$errpipe" "$inpipe" "$templist"
+}
+
+write_pipe()
+{
+    if [ -n "$pipe_pid" ] && kill -0 "$pipe_pid"; then
+	[ ! -p "$inpipe" ] || echo "$1" >"$inpipe"
+    fi
+}
+
+
+### pipe handlers
+exit_handler()
+{
+	local rc=$?
+	trap - EXIT
+	
+	stop_pipe
+	exit $rc
+}
+
+stdin_handler()
+{
+	while :; do
+		[  -e "$inpipe" ] || break
+		while read n; do
+
+			echo "stdin_handler:$n" >&2
+			
+			if [ "$n" = "q" ]; then
+				rm -f "$inpipe"
+				break 2
+			fi
+
+			echo "$n"
+		
+		done < "$inpipe"
+	done
+}
+
+message_quote()
+{
+    echo "$1"|simple_quote
+}
+
+stderr_handler()
+{
+	while read -r n; do
+		alterator-mailbox-send "error \"$(message_quote "$n")\""
+	done <"$errpipe"
+}
+
+stdout_handler()
+{
+	while read -r n;do
+		alterator-mailbox-send "message \"$(message_quote "$n")\""
+	done
+	write_pipe "q"
+}
+
+trap exit_handler EXIT HUP INT QUIT TERM
+
+make_manifest()
+{
+    templist=$(mktemp -t pkg-install.XXXXXX)
+    cd "$listsdir"
+	cat "$@" >"$templist"
+    cd -
+    echo "$templist"
+}
+
+make_apt()
+{
+	local rc=0
+	stderr_handler &
+	$apt_install --manifest $(make_manifest $in_packages) 2>"$errpipe" || rc=$?
+	wait
+	echo "apt-get:finish:$rc"
+}
+
+apt_pipe()
+{
+	stdin_handler|make_apt|stdout_handler
+}
+
+on_message()
+{
+	case "$in_action" in
+		write)
+			case "$in__objects" in
+			    install) start_pipe ;;
+			    notify) write_pipe "$in__message";;
+			esac
+			echo '()'
+			;;
+		*)
+			echo '#f'
+	esac
+}
+
+message_loop

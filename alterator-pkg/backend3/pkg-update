@@ -1,0 +1,19 @@
+#!/bin/sh
+
+apt_update="/usr/bin/apt-get update"
+
+. /usr/share/alterator/build/backend3.sh
+
+on_message()
+{
+	case "$in_action" in
+		write)
+			apt-get update >&2;
+			echo '()'
+			;;
+		*)
+			echo '#f'
+	esac
+}
+
+message_loop

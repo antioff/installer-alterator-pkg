@@ -1,0 +1,50 @@
+#!/bin/sh
+
+#profiledir="/var/lib/install3/"
+#datadir="/usr/share/alterator-pkg-groups/"
+profiledir=testcase
+datadir=data
+
+groupsdir="$profiledir/groups"
+listsdir="$profiledir/lists"
+testsdir="$profiledir/tests"
+
+directory_awk()
+{
+    awk -f "$datadir/directory.awk" \
+	-v lang="${in_language%%;*}" \
+	$groupsdir/*.directory
+}
+
+print_directory()
+{
+    local IFS='	'
+    while read id name lists conflicts; do
+	printf '("%s" summary "%s" lists "%s" conflicts "%s")\n' "$id" "$name" "$lists" "$conflicts"
+    done
+}
+
+list_groups()
+{
+    directory_awk|
+	sort -r -g -k1,1 |
+	print_directory
+}
+
+. /usr/share/alterator/build/backend3.sh
+
+on_message()
+{
+	case "$in_action" in
+	    list)
+		echo '('
+		list_groups
+		echo ')'
+		;;
+	    *)
+		echo '#f'
+		;;
+	esac
+}
+
+message_loop

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Encoding=UTF-8
+Type=Directory
+Name=Emulators
+X-Alterator-PackageList=installer-group-desktop-emulators
+Name[ru_RU]=Эмуляторы
+X-Alterator-Conflicts=installer-group-desktop-wine-local

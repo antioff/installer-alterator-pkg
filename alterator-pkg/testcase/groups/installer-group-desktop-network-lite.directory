@@ -1,0 +1,7 @@
+[Desktop Entry]
+Encoding=UTF-8
+Type=Directory
+Name=Communications
+X-Alterator-PackageList=installer-group-desktop-network-lite
+Name[ru_RU]=Коммуникации
+X-Alterator-Conflicts=installer-group-desktop-network
