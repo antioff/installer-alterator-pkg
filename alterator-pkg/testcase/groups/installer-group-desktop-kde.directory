@@ -1,7 +1,7 @@
 [Desktop Entry]
 Encoding=UTF-8
 Type=Directory
-Name=Desktop
+Name=Desktop (full)
 X-Alterator-PackageList=installer-group-desktop-kde
-Name[ru_RU]=Рабочий стол
+Name[ru_RU]=Рабочий стол (full)
 X-Alterator-Conflicts=installer-group-desktop-kde-lite

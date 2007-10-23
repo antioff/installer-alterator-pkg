@@ -4,4 +4,4 @@ Type=Directory
 Name=Games
 X-Alterator-PackageList=installer-group-desktop-games
 Name[ru_RU]=Игры
-
+X-Alterator-Required=yes

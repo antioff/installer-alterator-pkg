@@ -1,0 +1,113 @@
+#!/bin/sh
+
+. /usr/share/alterator/build/backend3.sh
+
+apt_install="/usr/bin/apt-get --simple-output install"
+
+#profiledir="/var/lib/install3"
+profiledir=testcase
+
+groupsdir="$profiledir/groups"
+listsdir="$profiledir/lists"
+testsdir="$profiledir/tests"
+
+pipedir="/var/run/alterator-pkg"
+errpipe="$pipedir/stderr.fifo"
+
+templist=
+
+### initial actions
+mkdir -p "$pipedir"
+[ -p "$errpipe" ] || (rm -f "$errpipe"; mkfifo -m600 "$errpipe")
+
+export LANG=C
+
+### main pipe actions
+
+### pipe handlers
+exit_handler()
+{
+	local rc=$?
+	trap - EXIT
+	
+	killall apt-get >/dev/null 2>/dev/null ||:
+	exit $rc
+}
+
+message_quote()
+{
+    echo "$1"|simple_quote
+}
+
+stderr_handler()
+{
+	while read -r n; do
+		alterator-mailbox-send "error \"$(message_quote "$n")\""
+	done <"$errpipe"
+}
+
+stdout_handler()
+{
+	while read -r n;do
+		alterator-mailbox-send "message \"$(message_quote "$n")\""
+	done
+}
+
+trap exit_handler EXIT HUP INT QUIT TERM
+
+make_manifest()
+{
+    rm -f "$templist"
+    templist=$(mktemp -t pkg-install.XXXXXX)
+    cd "$listsdir"
+	cat "$@" |
+	    sed -e '/^$/ d'\
+		-e '/^#/ d' >"$templist"
+    cd - >/dev/null
+    echo "$templist"
+}
+
+make_apt()
+{
+	local rc=0
+	stderr_handler &
+	echo "apt-get:start"
+	echo "n"|apt-get --simple-output install --manifest "$(make_manifest $in_lists)" 2>"$errpipe" || rc=$?
+	wait
+	echo "apt-get:finish:$rc"
+}
+
+make_pipe()
+{
+    make_apt|stdout_handler
+}
+
+stop_pipe()
+{
+    killall -9 apt-get >&2
+}
+
+start_pipe()
+{
+    stop_pipe
+    make_pipe&
+}
+
+on_message()
+{
+	case "$in_action" in
+		write)
+			if [ -n "$in_lists" ]; then
+			    start_pipe
+			else
+			    stop_pipe
+			    alterator-mailbox-send "message \"apt-get:status:disk-size:0Kb\""
+			fi
+			echo '()'
+			;;
+		*)
+			echo '#f'
+	esac
+}
+
+message_loop

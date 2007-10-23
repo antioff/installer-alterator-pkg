@@ -1,7 +1,7 @@
 [Desktop Entry]
 Encoding=UTF-8
 Type=Directory
-Name=Office Suite
+Name=Office Suite (full)
 X-Alterator-PackageList=installer-group-desktop-office
-Name[ru_RU]=Офисный пакет
+Name[ru_RU]=Офисный пакет (full)
 X-Alterator-Conflicts=installer-group-desktop-office-lite

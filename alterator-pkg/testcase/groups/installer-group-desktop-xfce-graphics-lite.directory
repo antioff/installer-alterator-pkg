@@ -1,7 +1,0 @@
-[Desktop Entry]
-Encoding=UTF-8
-Type=Directory
-Name=Graphics
-X-Alterator-PackageList=installer-group-desktop-xfce-graphics-lite
-Name[ru_RU]=Работа с графикой
-X-Alterator-Conflicts=installer-group-desktop-graphics

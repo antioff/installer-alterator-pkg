@@ -1,7 +1,7 @@
 [Desktop Entry]
 Encoding=UTF-8
 Type=Directory
-Name=Multimedia
+Name=Multimedia (full)
 X-Alterator-PackageList=installer-group-desktop-multimedia
-Name[ru_RU]=Мультимедиа
+Name[ru_RU]=Мультимедиа (full)
 X-Alterator-Conflicts=installer-group-desktop-multimedia-lite

@@ -16,11 +16,25 @@ directory_awk()
 	$groupsdir/*.directory
 }
 
+print_required()
+{
+    if [ "$1" = "yes" ];then
+	echo "#t"
+    else
+	echo "#f"
+    fi
+}
+
 print_directory()
 {
     local IFS='	'
-    while read id name lists conflicts; do
-	printf '("%s" summary "%s" lists "%s" conflicts "%s")\n' "$id" "$name" "$lists" "$conflicts"
+    while read id required name lists conflicts; do
+	printf '("%s" required %s summary "%s" lists "%s" conflicts "%s")\n' \
+	    "$id" \
+	    "$(print_required "$required")" \
+	    "$name" \
+	    "$lists" \
+	    "$conflicts"
     done
 }
 

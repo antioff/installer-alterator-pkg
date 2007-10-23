@@ -1,7 +1,7 @@
 [Desktop Entry]
 Encoding=UTF-8
 Type=Directory
-Name=Graphics
-X-Alterator-PackageList=installer-group-desktop-graphics
-Name[ru_RU]=Работа с графикой
+Name=Graphics (full)
+X-Alterator-PackageList=installer-group-desktop-graphics a b c
+Name[ru_RU]=Работа с графикой (full)
 X-Alterator-Conflicts=installer-group-desktop-graphics-lite

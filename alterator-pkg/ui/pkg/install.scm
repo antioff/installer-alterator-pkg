@@ -3,19 +3,19 @@
 
 (document:envelop with-translation _ "alterator-apt")
 
-(define (start)
-  (add-mailbox message-handler)
-  (add-mailbox error-handler)
-  (woo-write "/apt/install"
-             'job (or (global 'job) "install")
-             'packages (string-join (or (global 'packages) '()) " ")))
+;; (define (start)
+;;   (add-mailbox message-handler)
+;;   (add-mailbox error-handler)
+;;   (woo-write "/apt/install"
+;;              'job (or (global 'job) "install")
+;;              'packages (string-join (or (global 'packages) '()) " ")))
 
-(define (stop)
-  (remove-mailbox message-handler)
-  (remove-mailbox error-handler)
-  (simple-notify document:root 'action "retry")
+;; (define (stop)
+;;   (remove-mailbox message-handler)
+;;   (remove-mailbox error-handler)
+;;   (simple-notify document:root 'action "retry")
   
-  (woo-delete "/ensign/apt"))
+;;   (woo-delete "/ensign/apt"))
 
 (define total (make-cell 0))
 (define (total++ value)
@@ -109,69 +109,15 @@
                 (install-page 0 append-text (match:substring m 1)))))))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;
-width 530
-height 430
 
-(document:id first-page
-             (vbox (vertical-spacer)
-                   (label (bold (_ "Preparing ....")))
-                   (vertical-spacer)))
+(vbox max-height 150
+	(spacer)
+	(document:id progress (progressbar maximum 0 value 0 text " "))
+	(document:id status-l (label ""))
+	(spacer))
 
-(document:id error-page
-             (vbox invisible
-                   (label (bold-red (_ "Fatal error")))
-                   (textbox "" layout-policy 100 -2 alterability #f)
-                   (label "")
-                   (document:id error-page-exit (button (_ "Quit")))))
-
-(document:id install-page
-             (vbox invisible
-                   (textbox (_ "Please wait...") alterability #f)
-                   (progressbar layout-policy 100 -1 value 0 maximum 0)))
-
-(document:id ask-page
-             (vbox invisible
-                   margin 10
-                   (document:id ask-page-upgrade (label ""))
-                   (document:id ask-page-install (label ""))
-                   (document:id ask-page-remove  (label ""))
-                   (document:id ask-page-size  (label ""))
-                   (label "")
-                   (document:id ask-page-see (button (_ "See details... ")))
-                   (document:id ask-page-details (textbox "" alterability #f invisible))
-                   (label "")
-                   (label (bold (_ "Do you want to continue?")))
-                   (label "")
-                   (hbox layout-policy 100 -1
-                         (document:id ask-page-y (button (_ "Yes") layout-policy 50 -1))
-                         (document:id ask-page-n (button (_ "No") layout-policy 50 -1)))))
-
-(document:id media-page
-             (vbox invisible
-                   margin 10
-                   (label (_ "Please insert CDROM labeled as"))
-                   (document:id media-page-label (label ""))
-                   (label (_ "Into drive:"))
-                   (document:id media-page-drive (label ""))
-                   (vertical-spacer)
-                   (document:id media-page-ok (button (_ "OK")))))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;
-(start)
+;;(start)
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;
-(media-page-ok (when clicked
-                 (woo-write "/apt/notify" 'message "y")
-                 (media-page invisible)
-                 (first-page visibility #t)))
-(ask-page-y (when clicked
-              (woo-write "/apt/notify" 'message "y")
-              (ask-page invisible)
-              (first-page visibility #t)))
-(ask-page-n (when clicked
-              (woo-write "/apt/notify" 'message "n")
-              (stop) (document:end 'cancel))) ;;don't wait for finish with exit code 1
-(ask-page-see (when clicked
-                (ask-page-details visibility #t)
-                (ask-page-see inactive)))
-(error-page-exit (when clicked (document:end 'ok)))

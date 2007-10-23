@@ -1,7 +1,0 @@
-[Desktop Entry]
-Encoding=UTF-8
-Type=Directory
-Name=Office Suite
-X-Alterator-PackageList=installer-group-desktop-office-superlite
-Name[ru_RU]=Офисный пакет
-X-Alterator-Conflicts=installer-group-desktop-office
