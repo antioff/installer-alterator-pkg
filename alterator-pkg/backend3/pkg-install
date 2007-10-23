@@ -13,40 +13,16 @@ testsdir="$profiledir/tests"
 
 pipedir="/var/run/alterator-pkg"
 errpipe="$pipedir/stderr.fifo"
-inpipe="$pipedir/stdin.fifo"
 
 templist=
-pipe_pid=
 
 ### initial actions
 mkdir -p "$pipedir"
-[ -p "$errpipe" ] || (rm -rf "$errpipe"; mkfifo -m600 "$errpipe")
-[ -p "$inpipe" ] || (rm -rf "$inpipe"; mkfifo -m600 "$inpipe")
+[ -p "$errpipe" ] || (rm -f "$errpipe"; mkfifo -m600 "$errpipe")
 
 export LANG=C
 
 ### main pipe actions
-start_pipe()
-{
-    if [ -z "$pipe_pid" ] || ! kill -0 "$pipe_pid";then
-	apt_pipe&
-	pipe_pid=$!
-    fi
-}
-
-stop_pipe()
-{
-    write_pipe "q"
-    rm -f "$errpipe" "$inpipe" "$templist"
-}
-
-write_pipe()
-{
-    if [ -n "$pipe_pid" ] && kill -0 "$pipe_pid"; then
-	[ ! -p "$inpipe" ] || echo "$1" >"$inpipe"
-    fi
-}
-
 
 ### pipe handlers
 exit_handler()
@@ -54,27 +30,8 @@ exit_handler()
 	local rc=$?
 	trap - EXIT
 	
-	stop_pipe
+	killall apt-get >/dev/null 2>/dev/null ||:
 	exit $rc
-}
-
-stdin_handler()
-{
-	while :; do
-		[  -e "$inpipe" ] || break
-		while read n; do
-
-			echo "stdin_handler:$n" >&2
-			
-			if [ "$n" = "q" ]; then
-				rm -f "$inpipe"
-				break 2
-			fi
-
-			echo "$n"
-		
-		done < "$inpipe"
-	done
 }
 
 message_quote()
@@ -94,17 +51,19 @@ stdout_handler()
 	while read -r n;do
 		alterator-mailbox-send "message \"$(message_quote "$n")\""
 	done
-	write_pipe "q"
 }
 
 trap exit_handler EXIT HUP INT QUIT TERM
 
 make_manifest()
 {
+    rm -f "$templist"
     templist=$(mktemp -t pkg-install.XXXXXX)
     cd "$listsdir"
-	cat "$@" >"$templist"
-    cd -
+	cat "$@" |
+	    sed -e '/^$/ d'\
+		-e '/^#/ d' >"$templist"
+    cd - >/dev/null
     echo "$templist"
 }
 
@@ -112,24 +71,38 @@ make_apt()
 {
 	local rc=0
 	stderr_handler &
-	$apt_install --manifest $(make_manifest $in_packages) 2>"$errpipe" || rc=$?
+	echo "apt-get:start"
+	apt-get --simple-output install -y --manifest "$(make_manifest $in_lists)" 2>"$errpipe" || rc=$?
 	wait
 	echo "apt-get:finish:$rc"
 }
 
-apt_pipe()
+make_pipe()
 {
-	stdin_handler|make_apt|stdout_handler
+    make_apt|stdout_handler
+}
+
+stop_pipe()
+{
+    killall -9 apt-get >&2
+}
+
+start_pipe()
+{
+    stop_pipe
+    make_pipe&
 }
 
 on_message()
 {
 	case "$in_action" in
 		write)
-			case "$in__objects" in
-			    install) start_pipe ;;
-			    notify) write_pipe "$in__message";;
-			esac
+			if [ -n "$in_lists" ]; then
+			    start_pipe
+			else
+			    stop_pipe
+			    alterator-mailbox-send "message \"apt-get:status:disk-size:0Kb\""
+			fi
 			echo '()'
 			;;
 		*)

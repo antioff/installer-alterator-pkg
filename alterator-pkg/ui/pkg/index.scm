@@ -131,7 +131,9 @@
 
 ;;; Logic
 
-(frame:on-next (thunk (remove-pkg-size)))
+(frame:on-next (thunk (remove-pkg-size)
+                      (frame:replace "/pkg/install" 'lists (pkg-install-list))
+		      'cancel))
 
 (document:root
  (when loaded
