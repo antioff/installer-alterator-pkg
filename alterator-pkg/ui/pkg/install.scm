@@ -1,12 +1,13 @@
 (document:surround "/std/frame")
 (document:insert "/std/functions")
 
-(document:envelop with-translation _ "alterator-apt")
+(document:envelop with-translation _ "alterator-pkg")
 
 (define (stop)
   (remove-mailbox message-handler)
   (remove-mailbox error-handler)
-  (frame:next))
+  (frame:next-activity #t)
+  (frame:back-activity #t))
 
 ;;; Feature: counter
 (define *total* (make-cell 0))
@@ -31,10 +32,11 @@
              ((string-prefix-at-pos msg "apt-get:finish:" 2) =>
               (lambda(result)
                 (stop)
-                (or (string=? result "0")
-		    (document:popup-critical (format #f "~A:~%~A~%" 
-		                                        (_ "Critical error during install")
-							(string-join (cell-ref *error-text*) (string #\newline) ))))))
+                (if (string=? result "0")
+		    (frame:next)
+		    (status-l text (format #f "<font color=\"red\"><b>~A:</b></font><br/><pre>~A</pre>~%" 
+		                              (_ "Critical error during install")
+					      (string-join (reverse (cell-ref *error-text*)) (string #\newline) ))))))
 
              ;;status collection
              ((string-prefix-at-pos msg "apt-get:status:upgrade:" 3) =>
@@ -60,6 +62,8 @@
 		(status-l text (match:substring m 1)))))))
 
 ;;; UI
+
+(frame:on-back (thunk (frame:replace "/pkg") 'cancel))
 
 (vbox max-height 150
 	(spacer)

@@ -4,8 +4,7 @@
 
 apt_install="/usr/bin/apt-get --simple-output install"
 
-#profiledir="/var/lib/install3"
-profiledir=testcase
+profiledir="/var/lib/install3"
 
 groupsdir="$profiledir/groups"
 listsdir="$profiledir/lists"

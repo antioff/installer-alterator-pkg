@@ -3,10 +3,11 @@ INSTALL=/usr/bin/install
 
 all:
 clean:
-install: install-backend install-ui install-data install-tools
+install: install-backend install-ui install-po install-data install-tools
 
 include /usr/share/alterator/build/backend.mak
 include /usr/share/alterator/build/ui2.mak
+include /usr/share/alterator/build/po.mak
 
 install-data:
 	install -d $(datadir)/alterator-$(NAME)

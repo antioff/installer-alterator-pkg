@@ -1,23 +1,5 @@
 (document:surround "/std/frame")
-(document:envelop with-translation _ "alterator-apt")
-
-;; (define (install-packages lst)
-;;   (and  (eq? 'ok (document:popup '/apt
-;;                                  'packages lst
-;;                                  'job "install"))
-;;         (woo-write "/autoinstall/apt-get"
-;;                    'packages (string-join lst " ")
-;;                    'job "install")))
-
-;; (frame:on-next (thunk
-;; 		 (and (> (length (cell-ref all-packages)) 0) 
-;; 		(display 2 )
-;; 		 (let ((install-list
-;;                        (filter-map name
-;;                                    (packages checklist-rows)
-;;                                    (cell-ref all-packages))))
-;;                   (and (pair? install-list)
-;;                        (or (install-packages install-list) 'cancel))))))
+(document:envelop with-translation _ "alterator-pkg")
 
 ;;; Features
 
@@ -132,25 +114,30 @@
 ;;; Logic
 
 (frame:on-next (thunk (remove-pkg-size)
-                      (frame:replace "/pkg/install" 'lists (pkg-install-list))
-		      'cancel))
+                      (or (null? (cell-ref *pkg-lists*))
+		          (begin (frame:replace "/pkg/install" 'lists (pkg-install-list))
+		                 'cancel))))
 
 (document:root
  (when loaded
-   (splash-message (_ "Please wait..."))
-   (document:release)
    (woo-catch/message
     (thunk
-     ;;update cache
-     (woo-write "/pkg-update")
-     (woo-write "/autoinstall/pkg-update")
-
      (let* ((pkg-groups (woo-list "/pkg-groups")))
        (if (null? pkg-groups)
            (frame:skip)
-           (begin (make-pkg-lists pkg-groups)
+           (begin 
+                  (splash-message (_ "Please wait..."))
+                  (document:release)
+
+	          ;;update cache
+                  (woo-write "/pkg-update")
+                  (woo-write "/autoinstall/pkg-update")
+
+	          (make-pkg-lists pkg-groups)
 	          (make-pkg-conflicts pkg-groups)
 		  (make-pkg-size)
                   (packages checklist-rows (map summary+required pkg-groups))
-		  (check-pkg-size))))))
-   (splash-message "")))
+		  (check-pkg-size)
+
+		  (splash-message "")
+		  )))))))
