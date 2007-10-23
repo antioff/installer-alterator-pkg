@@ -1,9 +1,8 @@
 #!/bin/sh
 
 #profiledir="/var/lib/install3/"
-#datadir="/usr/share/alterator-pkg-groups/"
+datadir="/usr/share/alterator-pkg/"
 profiledir=testcase
-datadir=data
 
 groupsdir="$profiledir/groups"
 listsdir="$profiledir/lists"

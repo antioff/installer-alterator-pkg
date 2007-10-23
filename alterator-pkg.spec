@@ -1,0 +1,53 @@
+%define _altdata_dir %_datadir/alterator
+
+Name: alterator-pkg
+Version: 0.1
+Release: alt1
+
+Packager: Stanislav Ievlev <inger@altlinux.org>
+BuildArch: noarch
+
+Source:%name-%version.tar
+
+Summary: additional package installation
+License: GPL
+Group: System/Configuration/Other
+Requires: alterator >= 3.0
+
+BuildPreReq: alterator >= 3.0-alt6
+
+# Automatically added by buildreq on Mon Jul 11 2005 (-bi)
+BuildRequires: alterator
+
+%description
+additional package installation
+
+%package tools
+Summary: helpers to work with pkg profiles
+License: GPL
+Group: System/Configuration/Other
+
+%description tools
+helpers to work with pkg profiles
+
+%prep
+%setup -q
+
+%build
+%make_build
+
+%install
+%makeinstall HTMLROOT=%buildroot%_var/www/
+%find_lang %name
+
+%files -f %name.lang
+%_datadir/alterator/*
+%_datadir/%name
+%_alterator_backend3dir/*
+
+%files tools
+%_bindir/*
+
+%changelog
+* Tue Oct 23 2007 Stanislav Ievlev <inger@altlinux.org> 0.1-alt1
+- Initial build
