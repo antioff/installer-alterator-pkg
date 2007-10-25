@@ -57,22 +57,32 @@ trap exit_handler EXIT HUP INT QUIT TERM
 make_manifest()
 {
     rm -f "$templist"
-    templist=$(mktemp -t pkg-install.XXXXXX)
-    cd "$listsdir"
-	cat "$@" |
-	    sed -e '/^$/ d'\
-		-e '/^#/ d' >"$templist"
-    cd - >/dev/null
+    templist=
+    if [ "$#" -gt 0 ];then
+	templist="$(mktemp -t pkg-install.XXXXXX)"
+
+	cd "$listsdir"
+	    cat "$@" |
+		sed -r \
+		    -e '/^[[:space:]]*$/ d'\
+		    -e '/^[[:space:]]*#/ d' >"$templist"
+	cd - >/dev/null
+    fi
+
     echo "$templist"
 }
 
 make_apt()
 {
 	local rc=0
-	stderr_handler &
+
 	echo "apt-get:start"
-	apt-get --simple-output install -y --manifest "$(make_manifest $in_lists)" 2>"$errpipe" || rc=$?
-	wait
+	local tmpfile="$(make_manifest $in_lists)"
+	if [ -s "$tmpfile" ] ;then
+	    stderr_handler &
+	    apt-get --simple-output install -y --manifest "$tmpfile"  2>"$errpipe" || rc=$?
+	    wait
+	fi
 	echo "apt-get:finish:$rc"
 }
 
@@ -99,8 +109,8 @@ on_message()
 			if [ -n "$in_lists" ]; then
 			    start_pipe
 			else
-			    stop_pipe
-			    alterator-mailbox-send "message \"apt-get:status:disk-size:0Kb\""
+			    alterator-mailbox-send "message \"apt-get:start\""
+			    alterator-mailbox-send "message \"apt-get:finish:0\""
 			fi
 			echo '()'
 			;;

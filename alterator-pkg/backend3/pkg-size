@@ -57,22 +57,31 @@ trap exit_handler EXIT HUP INT QUIT TERM
 make_manifest()
 {
     rm -f "$templist"
-    templist=$(mktemp -t pkg-install.XXXXXX)
-    cd "$listsdir"
-	cat "$@" |
-	    sed -e '/^$/ d'\
-		-e '/^#/ d' >"$templist"
-    cd - >/dev/null
+    templist=
+    if [ "$#" -gt 0 ]; then
+	templist="$(mktemp -t pkg-install.XXXXXX)"
+
+	cd "$listsdir"
+	    cat "$@" |
+		sed -r \
+		    -e '/^[[:space:]]*$/ d'\
+		    -e '/^[[:space:]]*#/ d' >"$templist"
+	cd - >/dev/null
+    fi
     echo "$templist"
 }
 
 make_apt()
 {
 	local rc=0
-	stderr_handler &
+
 	echo "apt-get:start"
-	echo "n"|apt-get --simple-output install --manifest "$(make_manifest $in_lists)" 2>"$errpipe" || rc=$?
-	wait
+	local tmpfile="$(make_manifest $in_lists)"
+	if [ -s "$tmpfile" ]; then
+	    stderr_handler &
+	    echo "n"|apt-get --simple-output install --manifest "$tmpfile" 2>"$errpipe" || rc=$?
+	    wait
+	fi
 	echo "apt-get:finish:$rc"
 }
 

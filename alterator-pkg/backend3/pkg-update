@@ -6,14 +6,18 @@ apt_update="/usr/bin/apt-get update"
 
 on_message()
 {
-	case "$in_action" in
-		write)
-			apt-get update >&2;
-			echo '()'
-			;;
-		*)
-			echo '#f'
-	esac
+    local err=
+    case "$in_action" in
+	write)
+		if err="$(apt-get update 2>&1)" ;then
+		    printf '()\n'
+		else
+		    printf '(error "%s")' "$err"
+		fi
+		;;
+	*)
+		echo '#f'
+    esac
 }
 
 message_loop
