@@ -2,7 +2,7 @@
 
 Name: alterator-pkg
 Version: 0.1
-Release: alt1
+Release: alt2
 
 Packager: Stanislav Ievlev <inger@altlinux.org>
 BuildArch: noarch
@@ -13,6 +13,7 @@ Summary: additional package installation
 License: GPL
 Group: System/Configuration/Other
 Requires: alterator >= 3.0
+Requires: apt > 0.5.15lorg2-alt13
 
 BuildPreReq: alterator >= 3.0-alt6
 
@@ -49,5 +50,9 @@ helpers to work with pkg profiles
 %_bindir/*
 
 %changelog
+* Fri Oct 26 2007 Stanislav Ievlev <inger@altlinux.org> 0.1-alt2
+- fix requires
+- add documentation
+
 * Tue Oct 23 2007 Stanislav Ievlev <inger@altlinux.org> 0.1-alt1
 - Initial build

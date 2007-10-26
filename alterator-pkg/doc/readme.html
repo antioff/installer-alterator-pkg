@@ -1,0 +1,102 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html><head><title>FreeSource : AltLinux/Sisyphus/devel/installer/pkg-groups</title>
+
+
+
+  
+
+       <meta name="robots" content="noindex, nofollow">
+
+  <meta http-equiv="content-type" content="text/html; charset=utf8">
+  <meta name="keywords" content="">
+  <meta name="description" content="">
+  <link rel="stylesheet" type="text/css" href="pkggroups_files/wakkaprint.css"></head><body>
+
+<div class="header">
+  <h1>
+  FreeSource:
+  <a href="http://www.freesource.info/wiki/FreeSource">Free&nbsp;Source</a>
+  (Версия для печати)
+  </h1>
+</div>
+
+<div class="pageBefore"><img src="pkggroups_files/z.gif" alt="" style="display: block;" align="top" border="0" height="1" width="1"></div><div class="page">
+<a name="h8137-1"></a><h2>Группы пакетов.</h2>
+<br>
+Большинство дистрибутивов на&nbsp;базе <a name="custom" href="http://www.freesource.info/wiki/AltLinux/Sisyphus/devel/installer/custom?v=11y1&amp;" class="" title="AltLinux/Sisyphus/devel/installer/custom">installer</a>
+ставят пользователю заранее подготовленную систему, не&nbsp;задавая
+лишних вопросов. Однако иногда хочется пойти традиционным путём:
+установить минимум, а&nbsp;далее предложить пользователю доустановить
+те&nbsp;или иные варианты пакетов.<br>
+<br>
+Эту&nbsp;задачу решает модуль alterator-pkg. Описание групп пакетов устроено следующим образом.<br>
+Профиль размещается в&nbsp;каталоге /var/lib/install3 (доставка профиля
+по&nbsp;адресу как&nbsp;правило осуществляется через
+так&nbsp;называемые <a href="http://www.freesource.info/wiki/AltLinux/Sisyphus/devel/installer/custom?v=11y1&amp;" class="" title="AltLinux/Sisyphus/devel/installer/custom">«метаданные»</a>,
+возможно также собрать пакет и&nbsp;установить его&nbsp;вместе
+с&nbsp;базовой системой). Внутри размещаются несколько подкаталогов:<br>
+<ul><li> <strong>groups</strong> &#8211; файлы описаний групп пакетов (в формате directory и&nbsp;с расширением .directory)
+</li><li> <strong>lists</strong> &#8211; файлы со&nbsp;списками пакетов
+</li><li> (<span class="cite">пока не&nbsp;реализовано</span>) <strong>tests</strong> &#8211; файлы с&nbsp;тестами для&nbsp;фильтрации списков пакетов<br>
+</li><li> (<span class="cite">пока не&nbsp;реализовано</span>) <strong>licenses</strong>
+&#8211; файлы с&nbsp;лицензиями для&nbsp;групп пакетов (в формате html
+и&nbsp;с расширением .html). Применяется только в&nbsp;особых случаях,
+когда пользователь должен согласиться с&nbsp;лицензией прежде
+чем&nbsp;выберет некоторую группу. </li></ul>
+ <a name="h8137-2"></a><h3>Списки пакетов</h3>
+Самый простой формат. На&nbsp;каждой строчке указывается
+имя&nbsp;очередного пакета (без версии и&nbsp;сборки). Строки
+начинающиеся с&nbsp;символа # считаются комментариями.<br>
+Пример (lists/installer-group-desktop-office-lite):<br>
+<br>
+<!--notypo--><textarea class="code" rows="18" readonly="readonly">openoffice.org
+openoffice.org-langpack-ru
+openoffice.org-langpack-uk
+xpdf
+djvu-viewer
+fbreader
+sqliteman
+stardict-gtk
+stardict-mueller7
+stardict-slovnyk_be-en
+stardict-slovnyk_en-be
+stardict-slovnyk_en-ru
+stardict-slovnyk_en-uk
+stardict-slovnyk_ru-en
+stardict-slovnyk_uk-en
+stardict-wn
+xfce-settings-desktop-office-lite</textarea><!--/notypo--><br>
+<a name="h8137-3"></a><h3>Группы пакетов</h3>
+<br>
+Каждой группе соответствует файл в&nbsp;формате directory (расширение файла должно быть .directory). <br>
+Значимыми являются следующие параметры:<br>
+<ul><li> Name &#8211; имя&nbsp;группы. Возможно указание имени на&nbsp;разных
+языках в&nbsp;формате Name[&lt;locale&gt;], где&nbsp;&lt;locale&gt; &#8211;
+имя&nbsp;локали без&nbsp;кодировки, например, ru_RU, uk_UA, en_US.
+</li><li> X-Alterator-<span class="missingpage">Package&nbsp;List</span> &#8211; перечисленные через пробел имена списков пакетов из&nbsp;каталога lists.
+</li><li> X-Alterator-Conflicts &#8211; группа с&nbsp;которой данная
+конфликтует (не может быть одновременно выбрана для&nbsp;установки).
+Указывается имя&nbsp;файла группы без&nbsp;расширения .directory.
+</li><li> X-Alterator-Required &#8211; если сказано &#8220;yes&#8221;, то&nbsp;данная
+группа будет выбранна для&nbsp;установки по-умолчанию. Если параметр
+отсутствует, то&nbsp;его значение считается равным &#8220;no&#8221;.
+</li><li> (!! пока не&nbsp;реализовано!!) X-Alterator-License &#8211; имя&nbsp;файла с&nbsp;лицензией без&nbsp;расширения .html.</li></ul>
+<br>
+Пример (installer-group-desktop-graphics.directory):<br>
+<!--notypo--><textarea class="code" rows="8" readonly="readonly">[Desktop Entry]
+Encoding=UTF-8
+Type=Directory
+Name=Graphics
+X-Alterator-PackageList=installer-group-desktop-graphics
+Name[ru_RU]=Работа с графикой
+X-Alterator-Conflicts=installer-group-desktop-graphics-lite</textarea><!--/notypo--><br>
+<a name="h8137-4"></a><h3>Полезные утилиты</h3>
+<br>Ранее при&nbsp;использовании модуля alterator-apt было принято
+использовать виртуальные rpm-пакеты и&nbsp;делать автоматически профиль
+на&nbsp;основании данных этих пакетов (Summary превращалось
+в&nbsp;Name, также использовалось Conflicts). Для&nbsp;упрощения
+миграции существует средство автоматического создания профиля
+для&nbsp;группы виртуальных пакетов &#8211; mk-virt-pkg-groups.
+В&nbsp;результате работы утилиты появляется tar-архив с&nbsp;профилем,
+пригодный для&nbsp;помещения в&nbsp;<a href="http://www.freesource.info/wiki/AltLinux/Sisyphus/devel/installer/custom?v=11y1&amp;" class="" title="AltLinux/Sisyphus/devel/installer/custom">метаданные</a>.<br></div>
+</body></html>
