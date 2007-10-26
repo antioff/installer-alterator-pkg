@@ -2,7 +2,7 @@
 
 Name: alterator-pkg
 Version: 0.1
-Release: alt2
+Release: alt2.1
 
 Packager: Stanislav Ievlev <inger@altlinux.org>
 BuildArch: noarch
@@ -50,6 +50,9 @@ helpers to work with pkg profiles
 %_bindir/*
 
 %changelog
+* Fri Oct 26 2007 Stanislav Ievlev <inger@altlinux.org> 0.1-alt2.1
+- git-add doc
+
 * Fri Oct 26 2007 Stanislav Ievlev <inger@altlinux.org> 0.1-alt2
 - fix requires
 - add documentation
