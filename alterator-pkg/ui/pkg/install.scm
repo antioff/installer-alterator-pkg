@@ -29,7 +29,7 @@
   (and-let* ((msg (cond-plistq 'message args #f)))
             (cond
              ;;yesno/finish
-             ((string-prefix-at-pos msg "apt-get:finish:" 2) =>
+             ((string-prefix-at-pos msg "pkg-install:finish:" 2) =>
               (lambda(result)
                 (stop)
                 (if (string=? result "0")

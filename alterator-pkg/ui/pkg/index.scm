@@ -68,11 +68,11 @@
 (define (pkg-message-handler msg)
   (and-let* ((msg (cond-plistq 'message msg #f)))
             (cond
-             ((string=? msg "apt-get:start")
+             ((string=? msg "pkg-size:start")
               (pkg-size-label (_ "calculating...")))
              ((string-prefix-at-pos msg "apt-get:status:disk-size:" 3) =>
               pkg-size-label)
-             ((string-prefix-at-pos msg "apt-get:finish" 2) =>
+             ((string-prefix-at-pos msg "pkg-size:finish" 2) =>
               (lambda(result)
                 (and (string=? result "100") (pkg-size-label (_ "unable to calculate"))))))))
 

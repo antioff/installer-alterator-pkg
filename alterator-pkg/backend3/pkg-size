@@ -75,14 +75,14 @@ make_apt()
 {
 	local rc=0
 
-	echo "apt-get:start"
+	echo "pkg-size:start"
 	local tmpfile="$(make_manifest $in_lists)"
 	if [ -s "$tmpfile" ]; then
 	    stderr_handler &
 	    echo "n"|apt-get --simple-output install --manifest "$tmpfile" 2>"$errpipe" || rc=$?
 	    wait
 	fi
-	echo "apt-get:finish:$rc"
+	echo "pkg-size:finish:$rc"
 }
 
 make_pipe()

@@ -2,7 +2,7 @@
 
 Name: alterator-pkg
 Version: 0.1
-Release: alt2.1
+Release: alt3
 
 Packager: Stanislav Ievlev <inger@altlinux.org>
 BuildArch: noarch
@@ -50,6 +50,10 @@ helpers to work with pkg profiles
 %_bindir/*
 
 %changelog
+* Thu Nov 08 2007 Stanislav Ievlev <inger@altlinux.org> 0.1-alt3
+- use different namespaces for the apt start/stop 
+  notifications to avoid a race between to steps in wizard
+
 * Fri Oct 26 2007 Stanislav Ievlev <inger@altlinux.org> 0.1-alt2.1
 - git-add doc
 

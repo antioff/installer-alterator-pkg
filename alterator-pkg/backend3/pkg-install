@@ -76,14 +76,14 @@ make_apt()
 {
 	local rc=0
 
-	echo "apt-get:start"
+	echo "pkg-install:start"
 	local tmpfile="$(make_manifest $in_lists)"
 	if [ -s "$tmpfile" ] ;then
 	    stderr_handler &
 	    apt-get --simple-output install -y --manifest "$tmpfile"  2>"$errpipe" || rc=$?
 	    wait
 	fi
-	echo "apt-get:finish:$rc"
+	echo "pkg-install:finish:$rc"
 }
 
 make_pipe()
@@ -109,8 +109,8 @@ on_message()
 			if [ -n "$in_lists" ]; then
 			    start_pipe
 			else
-			    alterator-mailbox-send "message \"apt-get:start\""
-			    alterator-mailbox-send "message \"apt-get:finish:0\""
+			    alterator-mailbox-send "message \"pkg-install:start\""
+			    alterator-mailbox-send "message \"pkg-install:finish:0\""
 			fi
 			echo '()'
 			;;
