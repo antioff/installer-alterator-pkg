@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2007-10-23 18:20+0400\n"
+"POT-Creation-Date: 2007-11-09 18:52+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,43 +16,59 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: ui/pkg/index.scm:56
+#: ui/pkg/index.scm:57
 #, lisp-format
 msgid "Has conflict with ~S"
 msgstr ""
 
-#: ui/pkg/index.scm:66
+#: ui/pkg/index.scm:67
 msgid "Required disk space"
 msgstr ""
 
-#: ui/pkg/index.scm:72
+#: ui/pkg/index.scm:73
 msgid "calculating..."
 msgstr ""
 
-#: ui/pkg/index.scm:77
+#: ui/pkg/index.scm:78
 msgid "unable to calculate"
 msgstr ""
 
-#: ui/pkg/index.scm:102
+#: ui/pkg/index.scm:103
 msgid "Select packages you want to install"
 msgstr ""
 
-#: ui/pkg/index.scm:110 ui/pkg/install.scm:67
+#: ui/pkg/index.scm:111 ui/pkg/install.scm:81
 msgid "Preparing..."
 msgstr ""
 
-#: ui/pkg/index.scm:123
+#: ui/pkg/index.scm:130
 msgid "Please wait..."
 msgstr ""
 
-#: ui/pkg/install.scm:37
+#: ui/pkg/cdrom.scm:10
+msgid "Please insert CDROM labeled as"
+msgstr ""
+
+#: ui/pkg/cdrom.scm:11 ui/pkg/cdrom.scm:13 ui/pkg/error.scm:8
+msgid "Unknown"
+msgstr ""
+
+#: ui/pkg/cdrom.scm:12
+msgid "Into drive:"
+msgstr ""
+
+#: ui/pkg/cdrom.scm:14 ui/pkg/error.scm:9
+msgid "Press 'Next' button to continue"
+msgstr ""
+
+#: ui/pkg/error.scm:7
 msgid "Critical error during install"
 msgstr ""
 
-#: ui/pkg/install.scm:50
+#: ui/pkg/install.scm:62
 msgid "Acquiring packages..."
 msgstr ""
 
-#: ui/pkg/install.scm:56
+#: ui/pkg/install.scm:68
 msgid "Installing packages..."
 msgstr ""

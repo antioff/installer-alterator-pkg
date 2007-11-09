@@ -1,6 +1,9 @@
 (document:surround "/std/frame")
 (document:insert "/std/functions")
 
+(document:envelop with-translation _ "alterator-pkg")
+
+
 (define *total* (global 'total))
 
 (label (format #f "<b>~A:</b>~A<br/><b>~A:</b>~A<br/>~A"
@@ -8,7 +11,7 @@
                (or (global 'name) (_ "Unknown"))
                (_ "Into drive:")
                (or (global 'drive) (_ "Unknown"))
-               (_ "And press 'Next' button to continue"))
+               (_ "Press 'Next' button to continue"))
        align "center")
 
 (frame:on-next (thunk (frame:replace "/pkg/install"
