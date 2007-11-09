@@ -26,18 +26,29 @@
             (cell-set! *error-text* (append1 (cell-ref *error-text*) txt))))
 
 (define (message-handler args)
+  (format #t "!!!message-handler:~A~%" args)
   (and-let* ((msg (cond-plistq 'message args #f)))
             (cond
-             ;;yesno/finish
+             ;;yesno/finish/change
+	     ((string-prefix? "apt-get:media-change:" msg)
+              (stop)
+              (let* ((msg (string-cut msg #\:))
+                     (drive (list-ref msg 2))
+                     (name (list-ref msg 3)))
+                (frame:replace "/pkg/cdrom"
+		               'drive drive
+			       'name name
+			       'total (cell-ref *total*))))
+	     ((string=? msg "apt-get:wait-yes-no:")
+	      (woo-write "/pkg-install/notify" 'message "y")) ;;always yes to confirmation
              ((string-prefix-at-pos msg "pkg-install:finish:" 2) =>
               (lambda(result)
                 (stop)
                 (if (string=? result "0")
 		    (frame:next)
-		    (status-l text (format #f "<font color=\"red\"><b>~A:</b></font><br/><pre>~A</pre>~%" 
-		                              (_ "Critical error during install")
-					      (string-join (reverse (cell-ref *error-text*)) (string #\newline) ))))))
-
+		    (frame:replace "/pkg/error" 
+		                   'message 
+		                   (string-join (reverse (cell-ref *error-text*)) (string #\newline) )))))
              ;;status collection
              ((string-prefix-at-pos msg "apt-get:status:upgrade:" 3) =>
               (lambda(count)
@@ -73,8 +84,11 @@
 
 ;;; Logic
 (document:root (when loaded
-                (and (global 'frame:next) (frame:next-activity #f))
-		(and (global 'frame:next) (frame:back-activity #f))
-		(add-mailbox message-handler)
-		(add-mailbox error-handler)
-		(woo-write "/pkg-install" 'lists (global 'lists))))
+                 (and (global 'frame:next) (frame:next-activity #f))
+                 (and (global 'frame:next) (frame:back-activity #f))
+                 (add-mailbox message-handler)
+                 (add-mailbox error-handler)
+		 (and (global 'total) (total++ (global 'total)))
+                 (if (global 'notify)
+                     (woo-write "/pkg-install/notify" 'message (global 'notify))
+                     (woo-write "/pkg-install" 'lists (global 'lists)))))

@@ -2,7 +2,7 @@
 
 Name: alterator-pkg
 Version: 0.1
-Release: alt3
+Release: alt4
 
 Packager: Stanislav Ievlev <inger@altlinux.org>
 BuildArch: noarch
@@ -50,6 +50,9 @@ helpers to work with pkg profiles
 %_bindir/*
 
 %changelog
+* Fri Nov 09 2007 Stanislav Ievlev <inger@altlinux.org> 0.1-alt4
+- add support for media change request
+
 * Thu Nov 08 2007 Stanislav Ievlev <inger@altlinux.org> 0.1-alt3
 - use different namespaces for the apt start/stop 
   notifications to avoid a race between to steps in wizard

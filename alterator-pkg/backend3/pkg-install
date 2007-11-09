@@ -2,7 +2,7 @@
 
 . /usr/share/alterator/build/backend3.sh
 
-apt_install="/usr/bin/apt-get --simple-output install"
+### global variables
 
 profiledir="/var/lib/install3"
 
@@ -10,27 +10,36 @@ groupsdir="$profiledir/groups"
 listsdir="$profiledir/lists"
 testsdir="$profiledir/tests"
 
-pipedir="/var/run/alterator-pkg"
+pipedir="/var/run/alterator-pkg/"
 errpipe="$pipedir/stderr.fifo"
+inpipe="$pipedir/stdin.fifo"
 
+pipe_pid=
 templist=
 
-### initial actions
-mkdir -p "$pipedir"
-[ -p "$errpipe" ] || (rm -f "$errpipe"; mkfifo -m600 "$errpipe")
-
-export LANG=C
-
-### main pipe actions
-
 ### pipe handlers
+
 exit_handler()
 {
-	local rc=$?
-	trap - EXIT
+    local rc=$?
+    trap - EXIT
 	
-	killall apt-get >/dev/null 2>/dev/null ||:
-	exit $rc
+    stop_pipe
+    exit $rc
+}
+
+stdin_handler()
+{
+    while :; do
+        [  -e "$inpipe" ] || break
+    	    while read n; do
+	        if [ "$n" = "q" ]; then
+	    	    rm -f "$inpipe"
+		    break 2
+		fi
+		echo "$n"
+	    done < "$inpipe"
+    done
 }
 
 message_quote()
@@ -40,19 +49,21 @@ message_quote()
 
 stderr_handler()
 {
-	while read -r n; do
-		alterator-mailbox-send "error \"$(message_quote "$n")\""
-	done <"$errpipe"
+    while read -r n; do
+	alterator-mailbox-send "error \"$(message_quote "$n")\""
+    done <"$errpipe"
 }
 
 stdout_handler()
 {
-	while read -r n;do
-		alterator-mailbox-send "message \"$(message_quote "$n")\""
-	done
+    while read -r n;do
+	alterator-mailbox-send "message \"$(message_quote "$n")\""
+    done
+    write_pipe "q"
 }
 
-trap exit_handler EXIT HUP INT QUIT TERM
+
+### main pipe operations
 
 make_manifest()
 {
@@ -75,12 +86,11 @@ make_manifest()
 make_apt()
 {
 	local rc=0
-
 	echo "pkg-install:start"
 	local tmpfile="$(make_manifest $in_lists)"
 	if [ -s "$tmpfile" ] ;then
 	    stderr_handler &
-	    apt-get --simple-output install -y --manifest "$tmpfile"  2>"$errpipe" || rc=$?
+	    apt-get --simple-output install --manifest "$tmpfile"  2>"$errpipe" || rc=$?
 	    wait
 	fi
 	echo "pkg-install:finish:$rc"
@@ -88,30 +98,56 @@ make_apt()
 
 make_pipe()
 {
-    make_apt|stdout_handler
+    mkdir -p "$pipedir"
+    [ -p "$errpipe" ] || (rm -rf "$errpipe"; mkfifo -m600 "$errpipe")
+    [ -p "$inpipe" ] || (rm -rf "$inpipe"; mkfifo -m600 "$inpipe")
+
+    stdin_handler|make_apt|stdout_handler
+}
+
+write_pipe()
+{
+    if [ -n "$pipe_pid" ] && kill -0 "$pipe_pid" ;then
+	[ ! -p "$inpipe" ] || echo "$in_message" >"$inpipe"
+    fi
 }
 
 stop_pipe()
 {
+    write_pipe "q"
     killall -9 apt-get >&2
+    rm -f "$errpipe" "$inpipe"
 }
 
 start_pipe()
 {
     stop_pipe
     make_pipe&
+    pipe_pid=$!
 }
+
+### initial actions
+
+export LANG=C
+trap exit_handler EXIT HUP INT QUIT TERM
 
 on_message()
 {
 	case "$in_action" in
 		write)
-			if [ -n "$in_lists" ]; then
-			    start_pipe
-			else
-			    alterator-mailbox-send "message \"pkg-install:start\""
-			    alterator-mailbox-send "message \"pkg-install:finish:0\""
-			fi
+			case "$in__objects" in
+			    /)
+				if [ -n "$in_lists" ]; then
+				    start_pipe
+				else
+				    alterator-mailbox-send "message \"pkg-install:start\""
+				    alterator-mailbox-send "message \"pkg-install:finish:0\""
+				fi
+				;;
+			    notify)
+				write_pipe "$in_message"
+				;;
+			esac
 			echo '()'
 			;;
 		*)
