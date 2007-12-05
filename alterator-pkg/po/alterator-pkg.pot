@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2007-11-09 18:52+0300\n"
+"POT-Creation-Date: 2007-12-05 16:22+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -54,11 +54,29 @@ msgid "Unknown"
 msgstr ""
 
 #: ui/pkg/cdrom.scm:12
-msgid "Into drive:"
+msgid "Into drive"
 msgstr ""
 
 #: ui/pkg/cdrom.scm:14 ui/pkg/error.scm:9
 msgid "Press 'Next' button to continue"
+msgstr ""
+
+#: ui/pkg/register.scm:19
+msgid "Additional disks"
+msgstr ""
+
+#: ui/pkg/register.scm:23
+msgid "Available disks"
+msgstr ""
+
+#: ui/pkg/register.scm:27
+msgid "Add"
+msgstr ""
+
+#: ui/pkg/register.scm:31
+msgid ""
+"If you have any additional CDs or DVDs for this distribution\n"
+"please insert them one by one and press 'Add' button"
 msgstr ""
 
 #: ui/pkg/error.scm:7
@@ -71,4 +89,12 @@ msgstr ""
 
 #: ui/pkg/install.scm:68
 msgid "Installing packages..."
+msgstr ""
+
+#: backend3/pkg-register:37
+msgid "alterator-pkg"
+msgstr ""
+
+#: backend3/pkg-register:56
+msgid "Please insert disk"
 msgstr ""

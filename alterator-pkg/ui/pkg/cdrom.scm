@@ -6,10 +6,10 @@
 
 (define *total* (global 'total))
 
-(label (format #f "<b>~A:</b>~A<br/><b>~A:</b>~A<br/>~A"
+(label (format #f "<b>~A: </b>~A<br/><b>~A: </b>~A<br/>~A"
                (_ "Please insert CDROM labeled as")
                (or (global 'name) (_ "Unknown"))
-               (_ "Into drive:")
+               (_ "Into drive")
                (or (global 'drive) (_ "Unknown"))
                (_ "Press 'Next' button to continue"))
        align "center")

@@ -1,8 +1,8 @@
 %define _altdata_dir %_datadir/alterator
 
 Name: alterator-pkg
-Version: 0.1
-Release: alt4
+Version: 0.2
+Release: alt1
 
 Packager: Stanislav Ievlev <inger@altlinux.org>
 BuildArch: noarch
@@ -50,6 +50,10 @@ helpers to work with pkg profiles
 %_bindir/*
 
 %changelog
+* Wed Dec 05 2007 Stanislav Ievlev <inger@altlinux.org> 0.2-alt1
+- add 'Additional disks' step
+- improve translation for 'Insert CD' dialog
+
 * Fri Nov 09 2007 Stanislav Ievlev <inger@altlinux.org> 0.1-alt4
 - add support for media change request
 

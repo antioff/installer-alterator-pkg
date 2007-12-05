@@ -1,0 +1,64 @@
+#!/bin/sh
+
+mountpoint="/media/cdrom"
+pkggroups="$mountpoint/Metadata/pkg-groups.tar"
+pkgdir="/var/lib/install3"
+
+disk_list()
+{
+    sed -rn \
+	-e 's,^rpm[[:space:]]cdrom:\[([^\]+)].*,("\1"),p' \
+	/etc/apt/sources.list.d/*.list \
+	/etc/apt/sources.list
+}
+
+disk_add_metadata()
+{
+    [ -f "$pkggroups" ] &&
+    mkdir -p "$pkgdir" &&
+    tar -C "$pkgdir" -xvpf "$pkggroups" >&2
+}
+
+disk_add_cdrom()
+{
+    apt-cdrom --cdrom "$mountpoint" --no-mount -o dir::etc=/etc/apt/sources.list.d add >&2
+}
+
+disk_add()
+{
+    mount "$mountpoint" &&
+    disk_add_metadata &&
+    disk_add_cdrom &&
+    umount "$mountpoint"
+}
+
+_()
+{
+LANG="${in_language%%;*}.utf8" gettext "alterator-pkg" "$1"
+}
+
+
+. /usr/share/alterator/build/backend3.sh
+
+on_message()
+{
+    local err=
+    case "$in_action" in
+	list)
+	    echo '('
+		disk_list
+	    echo ')'
+	    ;;
+	new)
+	    if disk_add ;then
+		echo '()'
+	    else
+		printf '(error "%s")' "`_ "Please insert disk"`"
+	    fi
+	    ;;
+	*)
+	    echo '#f'
+    esac
+}
+
+message_loop
