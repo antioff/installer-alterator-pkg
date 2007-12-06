@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2007-12-05 16:22+0300\n"
+"POT-Creation-Date: 2007-12-06 11:49+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -74,10 +74,10 @@ msgstr "Добавить"
 
 #: ui/pkg/register.scm:31
 msgid ""
-"If you have any additional CDs or DVDs for this distribution\n"
+"If you have any additional CDs or DVDs for this distribution<br>\n"
 "please insert them one by one and press 'Add' button"
 msgstr ""
-"Если у вас есть дополнительные CD или DVD диски для данного\n"
+"Если у вас есть дополнительные CD или DVD диски для данного<br>\n"
 "дистрибутива пожалуйста вставьте их и нажмите кнопку 'Добавить'"
 
 #: ui/pkg/error.scm:7
@@ -92,10 +92,10 @@ msgstr "Получение пакетов..."
 msgid "Installing packages..."
 msgstr "Установка пакетов..."
 
-#: backend3/pkg-register:37
+#: backend3/pkg-register:34
 msgid "alterator-pkg"
 msgstr ""
 
-#: backend3/pkg-register:56
+#: backend3/pkg-register:54
 msgid "Please insert disk"
 msgstr "Пожалуйста вставьте CD/DVD диск"

@@ -28,7 +28,7 @@
          (spacer)
          ;;
          (spacer)
-         (label (_ "If you have any additional CDs or DVDs for this distribution<br/>
+         (label (_ "If you have any additional CDs or DVDs for this distribution<br>
 please insert them one by one and press 'Add' button"))
          (spacer))
 
