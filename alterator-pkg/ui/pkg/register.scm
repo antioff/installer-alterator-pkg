@@ -28,14 +28,14 @@
          (spacer)
          ;;
          (spacer)
-         (label (_ "If you have any additional CDs or DVDs for this distribution
-please insert them one by one and press 'Add' button"))
+         (label (_ "<p>If you have any additional CDs or DVDs for this distribution
+please insert them one by one and press 'Add' button</p>"))
          (spacer))
 
 ;;; Logic
 
 (document:root (when loaded
-                 (if (string=? (or (getenv "METHOD") "CDROM") "CDROM")
+                 (if (string=? (or (getenv "METHOD") "cdrom") "cdrom")
                    (woo-catch/message
                     (thunk (disk-list rows (woo-list-names "/pkg-register"))))
 		   (frame:skip))))

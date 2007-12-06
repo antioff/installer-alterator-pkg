@@ -26,10 +26,7 @@ disk_add_cdrom()
 
 disk_add()
 {
-    mount "$mountpoint" &&
-    disk_add_metadata &&
-    disk_add_cdrom &&
-    umount "$mountpoint"
+    disk_add_metadata && disk_add_cdrom
 }
 
 _()
@@ -50,11 +47,13 @@ on_message()
 	    echo ')'
 	    ;;
 	new)
+	    mount "$mountpoint"
 	    if disk_add ;then
 		echo '()'
 	    else
 		printf '(error "%s")' "`_ "Please insert disk"`"
 	    fi
+	    umount "$mountpoint" >&2
 	    ;;
 	*)
 	    echo '#f'

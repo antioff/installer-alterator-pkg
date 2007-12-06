@@ -2,7 +2,7 @@
 
 Name: alterator-pkg
 Version: 0.2
-Release: alt1
+Release: alt3
 
 Packager: Stanislav Ievlev <inger@altlinux.org>
 BuildArch: noarch
@@ -50,6 +50,13 @@ helpers to work with pkg profiles
 %_bindir/*
 
 %changelog
+* Thu Dec 06 2007 Stanislav Ievlev <inger@altlinux.org> 0.2-alt3
+- always umount
+- fix label for the latest browser-qt
+
+* Thu Dec 06 2007 Stanislav Ievlev <inger@altlinux.org> 0.2-alt2
+- register: fix autoskip
+
 * Wed Dec 05 2007 Stanislav Ievlev <inger@altlinux.org> 0.2-alt1
 - add 'Additional disks' step
 - improve translation for 'Insert CD' dialog
