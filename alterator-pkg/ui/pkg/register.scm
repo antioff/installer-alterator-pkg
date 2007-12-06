@@ -28,8 +28,8 @@
          (spacer)
          ;;
          (spacer)
-         (label (_ "<p>If you have any additional CDs or DVDs for this distribution
-please insert them one by one and press 'Add' button</p>"))
+         (label (_ "If you have any additional CDs or DVDs for this distribution<br/>
+please insert them one by one and press 'Add' button"))
          (spacer))
 
 ;;; Logic
