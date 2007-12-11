@@ -2,7 +2,7 @@
 
 Name: alterator-pkg
 Version: 0.2
-Release: alt3
+Release: alt4
 
 Packager: Stanislav Ievlev <inger@altlinux.org>
 BuildArch: noarch
@@ -50,6 +50,9 @@ helpers to work with pkg profiles
 %_bindir/*
 
 %changelog
+* Tue Dec 11 2007 Stanislav Ievlev <inger@altlinux.org> 0.2-alt4
+- improve disk checking
+
 * Thu Dec 06 2007 Stanislav Ievlev <inger@altlinux.org> 0.2-alt3
 - always umount
 - fix label for the latest browser-qt

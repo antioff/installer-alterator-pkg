@@ -2,20 +2,30 @@
 
 mountpoint="/media/cdrom"
 pkggroups="$mountpoint/Metadata/pkg-groups.tar"
+diskinfo="$mountpoint/.disk/info"
 pkgdir="/var/lib/install3"
+
+disk_valid()
+{
+    [ -f "$pkggroups" -a -f "$diskinfo" ]
+}
 
 disk_list()
 {
     sed -rn \
-	-e 's,^rpm[[:space:]]cdrom:\[([^\]+)].*,("\1"),p' \
+	-e 's,^rpm[[:space:]]cdrom:\[([^\]+)].*,\1,p' \
 	/etc/apt/sources.list.d/*.list \
 	/etc/apt/sources.list
 }
 
+disk_exists()
+{
+    disk_list | grep -qs "$(cat "$diskinfo")"
+}
+
 disk_add_metadata()
 {
-    [ -f "$pkggroups" ] &&
-    mkdir -p "$pkgdir" &&
+    mkdir -p "$pkgdir"
     tar -C "$pkgdir" -xvpf "$pkggroups" >&2
 }
 
@@ -43,15 +53,19 @@ on_message()
     case "$in_action" in
 	list)
 	    echo '('
-		disk_list
+		disk_list | sed 's,.*,("&"),'
 	    echo ')'
 	    ;;
 	new)
-	    mount "$mountpoint"
-	    if disk_add ;then
+	    mount "$mountpoint" >&2
+	    if ! disk_valid; then
+		printf '(error "%s")' "`_ "Please insert disk"`"
+	    elif disk_exists; then
+		printf '(error "%s")' "`_ "This disk is already added"`"
+	    elif disk_add ;then
 		echo '()'
 	    else
-		printf '(error "%s")' "`_ "Please insert disk"`"
+		printf '(error "%s")' "`_ "Invalid disk"`"
 	    fi
 	    umount "$mountpoint" >&2
 	    ;;

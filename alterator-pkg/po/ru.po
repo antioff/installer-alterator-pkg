@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2007-12-06 11:49+0300\n"
+"POT-Creation-Date: 2007-12-11 14:42+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -92,10 +92,18 @@ msgstr "Получение пакетов..."
 msgid "Installing packages..."
 msgstr "Установка пакетов..."
 
-#: backend3/pkg-register:34
+#: backend3/pkg-register:44
 msgid "alterator-pkg"
 msgstr ""
 
-#: backend3/pkg-register:54
+#: backend3/pkg-register:62
 msgid "Please insert disk"
 msgstr "Пожалуйста вставьте CD/DVD диск"
+
+#: backend3/pkg-register:64
+msgid "This disk is already added"
+msgstr "Данный диск уже добавлен"
+
+#: backend3/pkg-register:68
+msgid "Invalid disk"
+msgstr "Неверный формат диска"
