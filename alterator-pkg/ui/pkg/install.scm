@@ -26,7 +26,6 @@
             (cell-set! *error-text* (append1 (cell-ref *error-text*) txt))))
 
 (define (message-handler args)
-  (format #t "!!!message-handler:~A~%" args)
   (and-let* ((msg (cond-plistq 'message args #f)))
             (cond
              ;;yesno/finish/change
@@ -38,6 +37,7 @@
                 (frame:replace "/pkg/cdrom"
 		               'drive drive
 			       'name name
+			       'error-text (cell-ref *error-text*)
 			       'total (cell-ref *total*))))
 	     ((string=? msg "apt-get:wait-yes-no:")
 	      (woo-write "/pkg-install/notify" 'message "y")) ;;always yes to confirmation
@@ -89,6 +89,8 @@
                  (add-mailbox message-handler)
                  (add-mailbox error-handler)
 		 (and (global 'total) (total++ (global 'total)))
+		 (and (global 'error-text)
+		      (cell-set! *error-text* (append (cell-ref *error-text*) (global 'error-text))))
                  (if (global 'notify)
                      (woo-write "/pkg-install/notify" 'message (global 'notify))
                      (woo-write "/pkg-install" 'lists (global 'lists)))))

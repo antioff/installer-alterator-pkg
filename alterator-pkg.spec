@@ -2,7 +2,7 @@
 
 Name: alterator-pkg
 Version: 0.2
-Release: alt4
+Release: alt5
 
 Packager: Stanislav Ievlev <inger@altlinux.org>
 BuildArch: noarch
@@ -50,6 +50,9 @@ helpers to work with pkg profiles
 %_bindir/*
 
 %changelog
+* Fri Dec 14 2007 Stanislav Ievlev <inger@altlinux.org> 0.2-alt5
+- save error-text during cdrom exchange
+
 * Tue Dec 11 2007 Stanislav Ievlev <inger@altlinux.org> 0.2-alt4
 - improve disk checking
 

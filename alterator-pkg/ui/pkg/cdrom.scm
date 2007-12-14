@@ -5,6 +5,7 @@
 
 
 (define *total* (global 'total))
+(define *error-text* (global 'error-text))
 
 (label (format #f "<b>~A: </b>~A<br/><b>~A: </b>~A<br/>~A"
                (_ "Please insert CDROM labeled as")
@@ -16,6 +17,7 @@
 
 (frame:on-next (thunk (frame:replace "/pkg/install"
                                      'notify "y"
+				     'error-text *error-text*
 				     'total *total*)
 		      'cancel))
 
