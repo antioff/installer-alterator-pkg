@@ -1,8 +1,8 @@
 %define _altdata_dir %_datadir/alterator
 
 Name: alterator-pkg
-Version: 0.2
-Release: alt5
+Version: 0.3
+Release: alt1
 
 Packager: Stanislav Ievlev <inger@altlinux.org>
 BuildArch: noarch
@@ -50,6 +50,9 @@ helpers to work with pkg profiles
 %_bindir/*
 
 %changelog
+* Tue Jan 22 2008 Stanislav Ievlev <inger@altlinux.org> 0.3-alt1
+- pkg-install backend: remove extra wait call
+
 * Fri Dec 14 2007 Stanislav Ievlev <inger@altlinux.org> 0.2-alt5
 - save error-text during cdrom exchange
 
