@@ -6,6 +6,7 @@
 
 (define *pkg-lists* (make-cell '()))
 (define *pkg-conflicts* (make-cell '()))
+(define *pkg-licenses* (make-cell '()))
 
 ;;; Features: Lists
 
@@ -24,6 +25,9 @@
 (define (make-pkg-lists pkg-groups)
   (cell-set! *pkg-lists* (map (lambda(x) (woo-get-option x 'lists)) pkg-groups)))
 
+(define (make-pkg-licenses pkg-groups)
+  (cell-set! *pkg-licenses* (map (lambda(x) (woo-get-option x 'license)) pkg-groups)))
+
 ;;; Features: Conflicts
 
 (define (name+conflicts x)
@@ -40,22 +44,32 @@
          (conflicts (map cdr lst)))
     (cell-set! *pkg-conflicts* (map (get-index names) conflicts))))
 
+(define (pkg-license-name num)
+  (list-ref (cell-ref *pkg-licenses*) num))
+
+(define (check-pkg-license num status)
+  (let ((name (pkg-license-name num)))
+    (or (not status)
+        (string-null? name)
+	(or (document:popup "/pkg/license" 'name name)
+	    (begin (packages checklist-row-item num #f)
+	           #f)))))
+
 (define (pkg-conflicts-num num)
   (list-ref (cell-ref *pkg-conflicts*) num))
 
 (define (pkg-conflicts-name num)
   (car (list-ref (packages checklist-rows) num)))
 
-(define (check-pkg-conflicts)
-  (let* ((num (packages current))
-         (status (packages checklist-row-item num))
-         (c-num (pkg-conflicts-num num)))
+(define (check-pkg-conflicts num status)
+  (let* ((c-num (pkg-conflicts-num num)))
     (and status
          (number? c-num)
          (packages checklist-row-item c-num)
          (begin (document:popup-critical
                  (format #f (_ "Has conflict with ~S") (pkg-conflicts-name c-num)))
-                (packages checklist-row-item num #f)))))
+                (packages checklist-row-item num #f)
+		#t))))
 
 ;;; Features: Disk usage
 
@@ -101,10 +115,13 @@
          ;;
          (spacer)
          (groupbox (_ "Select packages you want to install")
-                   (document:id packages (checklist
-                                          (when clicked
-                                            (check-pkg-conflicts)
-                                            (check-pkg-size)))))
+		   (document:id packages (checklist
+					   (when clicked
+					     (let* ((num (packages current))
+						    (status (packages checklist-row-item num)))
+					       (and (check-pkg-license num status)
+						    (not (check-pkg-conflicts num status))
+						    (check-pkg-size)))))))
          (spacer)
          ;;
          (spacer)
@@ -136,9 +153,9 @@
 
 	          (make-pkg-lists pkg-groups)
 	          (make-pkg-conflicts pkg-groups)
+	          (make-pkg-licenses pkg-groups)
 		  (make-pkg-size)
                   (packages checklist-rows (map label+required pkg-groups))
 		  (check-pkg-size)
 
-		  (splash-message "")
-		  )))))))
+		  (splash-message ""))))))))

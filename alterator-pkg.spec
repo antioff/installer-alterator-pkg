@@ -12,6 +12,8 @@ Source:%name-%version.tar
 Summary: additional package installation
 License: GPL
 Group: System/Configuration/Other
+
+Requires: alterator-license >= 0.2-alt1
 Requires: alterator >= 3.0
 Requires: apt > 0.5.15lorg2-alt13
 
@@ -53,6 +55,7 @@ helpers to work with pkg profiles
 * Tue Jan 22 2008 Stanislav Ievlev <inger@altlinux.org> 0.3-alt1
 - pkg-install backend: remove extra wait call
 - pkg-groups backend: add support for translation fallback
+- add support for license
 
 * Fri Dec 14 2007 Stanislav Ievlev <inger@altlinux.org> 0.2-alt5
 - save error-text during cdrom exchange

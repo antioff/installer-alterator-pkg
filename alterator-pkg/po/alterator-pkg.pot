@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2007-12-11 14:42+0300\n"
+"POT-Creation-Date: 2008-01-22 15:46+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,49 +16,87 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: ui/pkg/index.scm:57
+#: ui/pkg/error.scm:7
+msgid "Critical error during install"
+msgstr ""
+
+#: ui/pkg/error.scm:8 ui/pkg/cdrom.scm:12 ui/pkg/cdrom.scm:14
+msgid "Unknown"
+msgstr ""
+
+#: ui/pkg/error.scm:9 ui/pkg/cdrom.scm:15
+msgid "Press 'Next' button to continue"
+msgstr ""
+
+#: ui/pkg/index.scm:70
 #, lisp-format
 msgid "Has conflict with ~S"
 msgstr ""
 
-#: ui/pkg/index.scm:67
+#: ui/pkg/index.scm:81
 msgid "Required disk space"
 msgstr ""
 
-#: ui/pkg/index.scm:73
+#: ui/pkg/index.scm:87
 msgid "calculating..."
 msgstr ""
 
-#: ui/pkg/index.scm:78
+#: ui/pkg/index.scm:92
 msgid "unable to calculate"
 msgstr ""
 
-#: ui/pkg/index.scm:103
+#: ui/pkg/index.scm:117
 msgid "Select packages you want to install"
 msgstr ""
 
-#: ui/pkg/index.scm:111 ui/pkg/install.scm:81
+#: ui/pkg/index.scm:128 ui/pkg/install.scm:81
 msgid "Preparing..."
 msgstr ""
 
-#: ui/pkg/index.scm:130
+#: ui/pkg/index.scm:147
 msgid "Please wait..."
 msgstr ""
 
-#: ui/pkg/cdrom.scm:10
+#: ui/pkg/cdrom.scm:11
 msgid "Please insert CDROM labeled as"
 msgstr ""
 
-#: ui/pkg/cdrom.scm:11 ui/pkg/cdrom.scm:13 ui/pkg/error.scm:8
-msgid "Unknown"
-msgstr ""
-
-#: ui/pkg/cdrom.scm:12
+#: ui/pkg/cdrom.scm:13
 msgid "Into drive"
 msgstr ""
 
-#: ui/pkg/cdrom.scm:14 ui/pkg/error.scm:9
-msgid "Press 'Next' button to continue"
+#: ui/pkg/license.scm:10
+msgid "License agreement"
+msgstr ""
+
+#: ui/pkg/license.scm:16
+msgid ""
+"This package has a non-free license that may restrict installation.<br/"
+">Please read the following license carefully"
+msgstr ""
+
+#: ui/pkg/license.scm:27
+msgid "Install the package anyway?"
+msgstr ""
+
+#: ui/pkg/license.scm:33
+msgid "Yes"
+msgstr ""
+
+#: ui/pkg/license.scm:34
+msgid "No"
+msgstr ""
+
+#: ui/pkg/license.scm:41
+msgid "License file not found"
+msgstr ""
+
+#: ui/pkg/install.scm:62
+msgid "Acquiring packages..."
+msgstr ""
+
+#: ui/pkg/install.scm:68
+msgid "Installing packages..."
 msgstr ""
 
 #: ui/pkg/register.scm:19
@@ -77,18 +115,6 @@ msgstr ""
 msgid ""
 "If you have any additional CDs or DVDs for this distribution<br>\n"
 "please insert them one by one and press 'Add' button"
-msgstr ""
-
-#: ui/pkg/error.scm:7
-msgid "Critical error during install"
-msgstr ""
-
-#: ui/pkg/install.scm:62
-msgid "Acquiring packages..."
-msgstr ""
-
-#: ui/pkg/install.scm:68
-msgid "Installing packages..."
 msgstr ""
 
 #: backend3/pkg-register:44
