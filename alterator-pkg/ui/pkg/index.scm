@@ -18,8 +18,8 @@
          (packages checklist-rows))
    " "))
 
-(define (summary+required x)
-  (cons (woo-get-option x 'summary) (woo-get-option x 'required)))
+(define (label+required x)
+  (cons (woo-get-option x 'label) (woo-get-option x 'required)))
 
 (define (make-pkg-lists pkg-groups)
   (cell-set! *pkg-lists* (map (lambda(x) (woo-get-option x 'lists)) pkg-groups)))
@@ -137,7 +137,7 @@
 	          (make-pkg-lists pkg-groups)
 	          (make-pkg-conflicts pkg-groups)
 		  (make-pkg-size)
-                  (packages checklist-rows (map summary+required pkg-groups))
+                  (packages checklist-rows (map label+required pkg-groups))
 		  (check-pkg-size)
 
 		  (splash-message "")

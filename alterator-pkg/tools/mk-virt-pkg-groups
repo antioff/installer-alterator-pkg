@@ -71,13 +71,12 @@ requires=[%{REQUIRENAME:shescape}%%];' -- "$i")"
 #create directory file
     cat >>"$outdir/groups/$name.directory"<<EOF
 [Desktop Entry]
-Encoding=UTF-8
 Type=Directory
 Name=$summary
-X-Alterator-PackageList=$name
 $(for lang in $langlist;do
     printf 'Name[%s]=%s\n' "$lang" "$(LANG="$lang.UTF8" rpm -qp --qf "%{SUMMARY}\n" $i)"
 done)
+X-Alterator-PackageList=$name
 $([ -z "$conflicts" ] || printf 'X-Alterator-Conflicts=%s\n' $conflicts)
 EOF
     echo "$requires"|

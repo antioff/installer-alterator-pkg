@@ -52,6 +52,7 @@ helpers to work with pkg profiles
 %changelog
 * Tue Jan 22 2008 Stanislav Ievlev <inger@altlinux.org> 0.3-alt1
 - pkg-install backend: remove extra wait call
+- pkg-groups backend: add support for translation fallback
 
 * Fri Dec 14 2007 Stanislav Ievlev <inger@altlinux.org> 0.2-alt5
 - save error-text during cdrom exchange

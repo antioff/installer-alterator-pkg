@@ -10,8 +10,8 @@ testsdir="$profiledir/tests"
 directory_awk()
 {
     awk -f "$datadir/directory.awk" \
-	-v lang="${in_language%%;*}" \
-	$groupsdir/*.directory
+	-v lang="$in_language" \
+	"$@"
 }
 
 print_required()
@@ -23,22 +23,32 @@ print_required()
     fi
 }
 
+print_notfound()
+{
+    if [ "$1" = "notfound" ];then
+	echo ""
+    else
+	echo "$1"
+    fi
+}
+
 print_directory()
 {
     local IFS='	'
-    while read id required name lists conflicts; do
-	printf '("%s" required %s summary "%s" lists "%s" conflicts "%s")\n' \
+    while read id required lists conflicts license name; do
+	printf '("%s" required %s lists "%s" conflicts "%s" license "%s" label "%s")\n' \
 	    "$id" \
 	    "$(print_required "$required")" \
-	    "$name" \
-	    "$lists" \
-	    "$conflicts"
+	    "$(print_notfound $lists)" \
+	    "$(print_notfound $conflicts)" \
+	    "$(print_notfound $license)" \
+	    "$name"
     done
 }
 
 list_groups()
 {
-    directory_awk|
+    directory_awk $groupsdir/*.directory |
 	sort -r -g -k1,1 |
 	print_directory
 }
