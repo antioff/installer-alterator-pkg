@@ -24,6 +24,7 @@ exit_handler()
     local rc=$?
     trap - EXIT
 	
+    rm -f "$templist"
     stop_pipe
     exit $rc
 }
