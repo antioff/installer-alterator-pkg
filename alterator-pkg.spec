@@ -2,7 +2,7 @@
 
 Name: alterator-pkg
 Version: 0.3
-Release: alt1
+Release: alt2
 
 Packager: Stanislav Ievlev <inger@altlinux.org>
 BuildArch: noarch
@@ -52,6 +52,9 @@ helpers to work with pkg profiles
 %_bindir/*
 
 %changelog
+* Thu Jan 31 2008 Stanislav Ievlev <inger@altlinux.org> 0.3-alt2
+- improve pkg-install and pkg-size backends
+
 * Tue Jan 22 2008 Stanislav Ievlev <inger@altlinux.org> 0.3-alt1
 - pkg-install backend: remove extra wait call
 - pkg-groups backend: add support for translation fallback

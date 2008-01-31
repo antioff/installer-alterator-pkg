@@ -29,6 +29,7 @@ exit_handler()
 	local rc=$?
 	trap - EXIT
 	
+	rm -f "$templist"
 	killall apt-get >/dev/null 2>/dev/null ||:
 	exit $rc
 }
@@ -59,7 +60,7 @@ make_manifest()
     rm -f "$templist"
     templist=
     if [ "$#" -gt 0 ]; then
-	templist="$(mktemp -t pkg-install.XXXXXX)"
+	templist="$(mktemp -t pkg-size.XXXXXX)"
 
 	cd "$listsdir"
 	    cat "$@" |
@@ -80,7 +81,6 @@ make_apt()
 	if [ -s "$tmpfile" ]; then
 	    stderr_handler &
 	    echo "n"|apt-get --simple-output install --manifest "$tmpfile" 2>"$errpipe" || rc=$?
-	    wait
 	fi
 	echo "pkg-size:finish:$rc"
 }
