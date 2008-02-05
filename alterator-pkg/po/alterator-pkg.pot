@@ -8,13 +8,88 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2008-01-22 15:46+0300\n"
+"POT-Creation-Date: 2008-02-06 18:26+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
+
+#: ui/pkg-sources.scm:26 ui/pkg/sources.scm:26
+msgid "<New source>"
+msgstr ""
+
+#: ui/pkg-sources.scm:74 ui/pkg/sources.scm:74
+msgid "Create"
+msgstr ""
+
+#: ui/pkg-sources.scm:90 ui/pkg-sources.scm:200 ui/pkg/sources.scm:90
+#: ui/pkg/sources.scm:200
+msgid "Change"
+msgstr ""
+
+#: ui/pkg-sources.scm:149 ui/pkg/sources.scm:149
+msgid "Are you sure to remove this source?"
+msgstr ""
+
+#: ui/pkg-sources.scm:161 ui/pkg-sources.scm:189 ui/pkg/sources.scm:161
+#: ui/pkg/sources.scm:189 backend3/pkg-sources:157
+msgid "URI"
+msgstr ""
+
+#: ui/pkg-sources.scm:162 ui/pkg-sources.scm:179 ui/pkg/sources.scm:162
+#: ui/pkg/sources.scm:179 backend3/pkg-sources:156
+msgid "Architecture"
+msgstr ""
+
+#: ui/pkg-sources.scm:164 ui/pkg/sources.scm:164
+msgid "Delete"
+msgstr ""
+
+#: ui/pkg-sources.scm:173 ui/pkg/sources.scm:173
+msgid "Active source"
+msgstr ""
+
+#: ui/pkg-sources.scm:184 ui/pkg/sources.scm:184 backend3/pkg-sources:155
+msgid "Signature"
+msgstr ""
+
+#: ui/pkg-sources.scm:194 ui/pkg/sources.scm:194 backend3/pkg-sources:158
+msgid "Components"
+msgstr ""
+
+#: ui/pkg-sources.scm:201 ui/pkg/sources.scm:201 ui/pkg/html-messages.scm:8
+msgid "Reset"
+msgstr ""
+
+#: ui/pkg-sources.scm:204 ui/pkg/sources.scm:204
+msgid "Quit"
+msgstr ""
+
+#: ui/pkg/html-messages.scm:1 ui/pkg/html-messages.scm:6
+msgid "Update sources"
+msgstr ""
+
+#: ui/pkg/html-messages.scm:2
+msgid "edit"
+msgstr ""
+
+#: ui/pkg/html-messages.scm:3
+msgid "Selected"
+msgstr ""
+
+#: ui/pkg/html-messages.scm:4
+msgid "OK"
+msgstr ""
+
+#: ui/pkg/html-messages.scm:5 ui/pkg/register.scm:27
+msgid "Add"
+msgstr ""
+
+#: ui/pkg/html-messages.scm:7
+msgid "Apply"
+msgstr ""
 
 #: ui/pkg/error.scm:7
 msgid "Critical error during install"
@@ -107,28 +182,64 @@ msgstr ""
 msgid "Available disks"
 msgstr ""
 
-#: ui/pkg/register.scm:27
-msgid "Add"
-msgstr ""
-
 #: ui/pkg/register.scm:31
 msgid ""
 "If you have any additional CDs or DVDs for this distribution<br>\n"
 "please insert them one by one and press 'Add' button"
 msgstr ""
 
-#: backend3/pkg-register:44
-msgid "alterator-pkg"
-msgstr ""
-
-#: backend3/pkg-register:62
+#: backend3/pkg-register:60
 msgid "Please insert disk"
 msgstr ""
 
-#: backend3/pkg-register:64
+#: backend3/pkg-register:62
 msgid "This disk is already added"
 msgstr ""
 
-#: backend3/pkg-register:68
+#: backend3/pkg-register:66
 msgid "Invalid disk"
+msgstr ""
+
+#: backend3/pkg-sources:67
+msgid "on"
+msgstr ""
+
+#: backend3/pkg-sources:70
+msgid "off"
+msgstr ""
+
+#: backend3/pkg-sources:153
+msgid "State"
+msgstr ""
+
+#: backend3/pkg-sources:154
+msgid "Type"
+msgstr ""
+
+#: backend3/pkg-sources:166
+msgid "No signature"
+msgstr ""
+
+#: backend3/pkg-sources:178
+msgid "delete"
+msgstr ""
+
+#: backend3/pkg-sources:179
+msgid "enable"
+msgstr ""
+
+#: backend3/pkg-sources:180
+msgid "disable"
+msgstr ""
+
+#: backend3/pkg-sources:198
+msgid "Empty components"
+msgstr ""
+
+#: backend3/pkg-sources:200
+msgid "Invalid or unsupported protocol. Should be http, ftp or file"
+msgstr ""
+
+#: backend3/pkg-sources:202
+msgid "Same source already in list"
 msgstr ""

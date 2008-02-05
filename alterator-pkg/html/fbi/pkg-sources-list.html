@@ -1,0 +1,64 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<!-- sources.list administration module -->
+<html>
+  <head>
+    <title>Update sources - ALT Linux Console</title>
+    <link type="text/css" rel="stylesheet" href="/fbi/styles/pkg-sources.css"/>
+  </head>
+  <body>
+    <h1><span translate="_">Update sources</span></h1>
+    <form method="POST" highlight-required="no">
+      <div class="sources-list">
+	<table class="frame-table">
+	  <thead>
+	    <tr>
+	      <th>&nbsp;</th>
+              <th><label for="state"/></th>
+              <th><label for="sign"/></th>
+              <th><label for="uri"/></th>
+              <th><label for="arch"/></th>
+              <th><label for="components"/></th>
+	      <th>&nbsp;</th>
+	    </tr>
+	  </thead>
+	  <tbody optionlist="" class="alterator-list" id="auto-select">
+	    <tr>
+	      <td><input type="checkbox" name="delete" auto-select="yes"/></td>
+	      <td nowrap="yes"><span class="alterator-label" name="state"/></td>
+	      <td nowrap="yes" align="center"><span class="alterator-label" name="sign"/></td>
+	      <td nowrap="yes"><span class="alterator-label" name="uri"/></td>
+	      <td nowrap="yes"><span class="alterator-label" name="arch"/></td>
+	      <td nowrap="yes"><span class="alterator-label" name="components"/></td>
+	      <td><a href="" class="alterator-ref"><span translate="_">edit</span></a></td>
+	    </tr>
+	  </tbody>
+	</table>
+      </div>
+      <span translate="_">Selected</span>
+      <select name="action" optionlist="avail_action"/>
+      <input type="submit" value="OK" class="btn"/>
+    </form>
+    <hr/>
+    <form method="POST" action="?action=new">
+      <table>
+        <tr>
+          <td><label for="arch">arch</label></td>
+          <td><select name="arch" optionlist="avail_arch"/></td>
+        </tr>
+        <tr>
+          <td><label for="sign">sign</label></td>
+          <td><select name="sign" optionlist="avail_sign"/></td>
+        </tr>
+        <tr>
+          <td><label for="uri">uri</label></td>
+          <td><input type="text" name="uri" size="60" class="text"/></td>
+        </tr>
+        <tr>
+          <td><label for="components">comp</label></td>
+          <td><input type="text" name="components" size="60" class="text"/></td>
+        </tr>
+      </table>
+      <input type="submit" value="Add" class="btn"/>
+    </form>
+  </body>
+</html>

@@ -1,0 +1,253 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2008-02-06 18:26+0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: ui/pkg-sources.scm:26 ui/pkg/sources.scm:26
+#, fuzzy
+msgid "<New source>"
+msgstr "вихідні"
+
+#: ui/pkg-sources.scm:74 ui/pkg/sources.scm:74
+msgid "Create"
+msgstr ""
+
+#: ui/pkg-sources.scm:90 ui/pkg-sources.scm:200 ui/pkg/sources.scm:90
+#: ui/pkg/sources.scm:200
+msgid "Change"
+msgstr ""
+
+#: ui/pkg-sources.scm:149 ui/pkg/sources.scm:149
+msgid "Are you sure to remove this source?"
+msgstr ""
+
+#: ui/pkg-sources.scm:161 ui/pkg-sources.scm:189 ui/pkg/sources.scm:161
+#: ui/pkg/sources.scm:189 backend3/pkg-sources:157
+msgid "URI"
+msgstr ""
+
+#: ui/pkg-sources.scm:162 ui/pkg-sources.scm:179 ui/pkg/sources.scm:162
+#: ui/pkg/sources.scm:179 backend3/pkg-sources:156
+msgid "Architecture"
+msgstr "Архітектура"
+
+#: ui/pkg-sources.scm:164 ui/pkg/sources.scm:164
+#, fuzzy
+msgid "Delete"
+msgstr "видалити"
+
+#: ui/pkg-sources.scm:173 ui/pkg/sources.scm:173
+#, fuzzy
+msgid "Active source"
+msgstr "Джерела поновлень"
+
+#: ui/pkg-sources.scm:184 ui/pkg/sources.scm:184 backend3/pkg-sources:155
+msgid "Signature"
+msgstr "Підпис"
+
+#: ui/pkg-sources.scm:194 ui/pkg/sources.scm:194 backend3/pkg-sources:158
+msgid "Components"
+msgstr "Компоненти"
+
+#: ui/pkg-sources.scm:201 ui/pkg/sources.scm:201 ui/pkg/html-messages.scm:8
+msgid "Reset"
+msgstr ""
+
+#: ui/pkg-sources.scm:204 ui/pkg/sources.scm:204
+msgid "Quit"
+msgstr ""
+
+#: ui/pkg/html-messages.scm:1 ui/pkg/html-messages.scm:6
+msgid "Update sources"
+msgstr "Джерела поновлень"
+
+#: ui/pkg/html-messages.scm:2
+msgid "edit"
+msgstr ""
+
+#: ui/pkg/html-messages.scm:3
+msgid "Selected"
+msgstr "Виділені"
+
+#: ui/pkg/html-messages.scm:4
+msgid "OK"
+msgstr ""
+
+#: ui/pkg/html-messages.scm:5 ui/pkg/register.scm:27
+msgid "Add"
+msgstr "Додати"
+
+#: ui/pkg/html-messages.scm:7
+msgid "Apply"
+msgstr ""
+
+#: ui/pkg/error.scm:7
+msgid "Critical error during install"
+msgstr ""
+
+#: ui/pkg/error.scm:8 ui/pkg/cdrom.scm:12 ui/pkg/cdrom.scm:14
+msgid "Unknown"
+msgstr ""
+
+#: ui/pkg/error.scm:9 ui/pkg/cdrom.scm:15
+msgid "Press 'Next' button to continue"
+msgstr ""
+
+#: ui/pkg/index.scm:70
+#, lisp-format
+msgid "Has conflict with ~S"
+msgstr ""
+
+#: ui/pkg/index.scm:81
+msgid "Required disk space"
+msgstr ""
+
+#: ui/pkg/index.scm:87
+#, fuzzy
+msgid "calculating..."
+msgstr "Підрахунок поновлень...."
+
+#: ui/pkg/index.scm:92
+msgid "unable to calculate"
+msgstr ""
+
+#: ui/pkg/index.scm:117
+msgid "Select packages you want to install"
+msgstr "Виберіть пакети для встановлення"
+
+#: ui/pkg/index.scm:128 ui/pkg/install.scm:81
+msgid "Preparing..."
+msgstr "Підготовка до встановлення..."
+
+#: ui/pkg/index.scm:147
+msgid "Please wait..."
+msgstr "Зачекайте, будь-ласка..."
+
+#: ui/pkg/cdrom.scm:11
+msgid "Please insert CDROM labeled as"
+msgstr "Будь-ласка, вставте CD-ROM з іменем"
+
+#: ui/pkg/cdrom.scm:13
+#, fuzzy
+msgid "Into drive"
+msgstr "В привід:"
+
+#: ui/pkg/license.scm:10
+msgid "License agreement"
+msgstr ""
+
+#: ui/pkg/license.scm:16
+msgid ""
+"This package has a non-free license that may restrict installation.<br/"
+">Please read the following license carefully"
+msgstr ""
+
+#: ui/pkg/license.scm:27
+#, fuzzy
+msgid "Install the package anyway?"
+msgstr "Встановлення пакетів..."
+
+#: ui/pkg/license.scm:33
+msgid "Yes"
+msgstr "Так"
+
+#: ui/pkg/license.scm:34
+msgid "No"
+msgstr "Ні"
+
+#: ui/pkg/license.scm:41
+msgid "License file not found"
+msgstr ""
+
+#: ui/pkg/install.scm:62
+msgid "Acquiring packages..."
+msgstr "Отримання пакетів..."
+
+#: ui/pkg/install.scm:68
+msgid "Installing packages..."
+msgstr "Встановлення пакетів..."
+
+#: ui/pkg/register.scm:19
+msgid "Additional disks"
+msgstr ""
+
+#: ui/pkg/register.scm:23
+#, fuzzy
+msgid "Available disks"
+msgstr "Доступні поновлення:"
+
+#: ui/pkg/register.scm:31
+msgid ""
+"If you have any additional CDs or DVDs for this distribution<br>\n"
+"please insert them one by one and press 'Add' button"
+msgstr ""
+
+#: backend3/pkg-register:60
+#, fuzzy
+msgid "Please insert disk"
+msgstr "Будь-ласка, вставте CD-ROM з іменем"
+
+#: backend3/pkg-register:62
+msgid "This disk is already added"
+msgstr ""
+
+#: backend3/pkg-register:66
+msgid "Invalid disk"
+msgstr ""
+
+#: backend3/pkg-sources:67
+msgid "on"
+msgstr "ввімкнено"
+
+#: backend3/pkg-sources:70
+msgid "off"
+msgstr "вимкнено"
+
+#: backend3/pkg-sources:153
+msgid "State"
+msgstr "Стан"
+
+#: backend3/pkg-sources:154
+msgid "Type"
+msgstr "Тип"
+
+#: backend3/pkg-sources:166
+msgid "No signature"
+msgstr "Без підпису"
+
+#: backend3/pkg-sources:178
+msgid "delete"
+msgstr "видалити"
+
+#: backend3/pkg-sources:179
+msgid "enable"
+msgstr "ввімкнути"
+
+#: backend3/pkg-sources:180
+msgid "disable"
+msgstr "вимкнути"
+
+#: backend3/pkg-sources:198
+#, fuzzy
+msgid "Empty components"
+msgstr "Компоненти"
+
+#: backend3/pkg-sources:200
+msgid "Invalid or unsupported protocol. Should be http, ftp or file"
+msgstr ""
+
+#: backend3/pkg-sources:202
+msgid "Same source already in list"
+msgstr "Подібне джерело вже є у списку"

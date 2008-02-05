@@ -1,0 +1,8 @@
+(_ "Update sources")
+(_ "edit")
+(_ "Selected")
+(_ "OK")
+(_ "Add")
+(_ "Update sources")
+(_ "Apply")
+(_ "Reset")

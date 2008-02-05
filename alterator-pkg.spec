@@ -1,8 +1,8 @@
 %define _altdata_dir %_datadir/alterator
 
 Name: alterator-pkg
-Version: 0.3
-Release: alt2
+Version: 0.4
+Release: alt1
 
 Packager: Stanislav Ievlev <inger@altlinux.org>
 BuildArch: noarch
@@ -14,10 +14,12 @@ License: GPL
 Group: System/Configuration/Other
 
 Requires: alterator-license >= 0.2-alt1
-Requires: alterator >= 3.0
+Requires: alterator >= 3.0 alterator-sh-functions libshell
 Requires: apt > 0.5.15lorg2-alt13
 
-BuildPreReq: alterator >= 3.0-alt6
+Conflicts: alterator-fbi < 0.15-alt2
+
+BuildPreReq: alterator >= 3.1 alterator-fbi
 
 # Automatically added by buildreq on Mon Jul 11 2005 (-bi)
 BuildRequires: alterator
@@ -45,6 +47,7 @@ helpers to work with pkg profiles
 
 %files -f %name.lang
 %_datadir/alterator/*
+%_var/www/html/*
 %_datadir/%name
 %_alterator_backend3dir/*
 
@@ -52,6 +55,13 @@ helpers to work with pkg profiles
 %_bindir/*
 
 %changelog
+* Tue Feb 05 2008 Stanislav Ievlev <inger@altlinux.org> 0.4-alt1
+- use alterator-sh-functions
+- resurrect apt-sources (both gui and html versions)
+- pkg-sources: fix regexp, remove support for cdrom and rpm-src
+- pkg-register: it's possible to add disk without pkg-groups.tar
+- add separate pkg-register ui for cdrom discs
+
 * Thu Jan 31 2008 Stanislav Ievlev <inger@altlinux.org> 0.3-alt2
 - improve pkg-install and pkg-size backends
 

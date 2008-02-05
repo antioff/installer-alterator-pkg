@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Terminal=false
+Categories=X-Alterator-System
+Icon=pkg-register
+Name=Additional discs
+Name[ru]=Дополнительные диски
+X-Alterator-URI=/pkg-register
+X-Alterator-Help=pkg-register
+X-Alterator-Weight=0

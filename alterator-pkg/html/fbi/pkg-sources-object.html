@@ -1,0 +1,33 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<!-- sources.list administration module -->
+<html>
+  <head>
+    <title>Update sources - ALT Linux Console</title>
+    <link type="text/css" rel="stylesheet" href="/fbi/styles/pkg-sources.css"/>
+  </head>
+  <body>
+    <h1><span translate="_">Update sources</span></h1>
+    <form method="POST">
+      <table>
+        <tr>
+          <td><label for="arch">arch</label></td>
+          <td><select name="arch" optionlist="avail_arch"/></td>
+        </tr>
+        <tr>
+          <td><label for="sign">sign</label></td>
+          <td><select name="sign" optionlist="avail_sign"/></td>
+        </tr>
+        <tr>
+          <td><label for="uri">uri</label></td>
+          <td><input type="text" name="uri" size="60" class="text"/></td>
+        </tr>
+        <tr>
+          <td><label for="components">comp</label></td>
+          <td><input type="text" name="components" size="60" class="text"/></td>
+        </tr>
+      </table>
+      <input type="submit" value="Apply" class="btn"/>
+      <input type="reset" value="Reset" class="btn" />
+    </form>
+  </body>
+</html>

@@ -11,6 +11,15 @@
     (woo-new "/pkg-register")
     (disk-list rows (woo-list-names "/pkg-register")))))
 
+(define (del-disk)
+  (woo-catch/message
+    (thunk
+      (let ((num (disk-list current)))
+	(if (>= num 0)
+	  (begin (woo-delete (string-append "/pkg-register/" (disk-list text)))
+	         (disk-list remove num)
+	         (disk-list current 0)))))))
+
 ;;; UI
          
 (gridbox columns "10;80;10"
@@ -24,7 +33,10 @@
          (spacer)
          ;;
          (spacer)
-         (document:id add-button (button (_ "Add") (when clicked (add-disk))))
+         (hbox align "left"
+	       (document:id add-button (button (_ "Add") (when clicked (add-disk))))
+	       (label "")
+	       (document:id del-button (button (_ "Remove") (when clicked (del-disk)))))
          (spacer)
          ;;
          (spacer)

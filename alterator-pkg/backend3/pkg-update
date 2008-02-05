@@ -1,8 +1,6 @@
 #!/bin/sh
 
-apt_update="/usr/bin/apt-get update"
-
-. /usr/share/alterator/build/backend3.sh
+. alterator-sh-functions
 
 on_message()
 {
@@ -10,9 +8,9 @@ on_message()
     case "$in_action" in
 	write)
 		if err="$(apt-get update 2>&1)" ;then
-		    printf '()\n'
+		    write_nop
 		else
-		    printf '(error "%s")' "$err"
+		    write_error "$err"
 		fi
 		;;
 	*)

@@ -7,13 +7,88 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2008-01-22 15:46+0300\n"
+"POT-Creation-Date: 2008-02-06 18:26+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+
+#: ui/pkg-sources.scm:26 ui/pkg/sources.scm:26
+msgid "<New source>"
+msgstr "<Новый источник>"
+
+#: ui/pkg-sources.scm:74 ui/pkg/sources.scm:74
+msgid "Create"
+msgstr "Создать"
+
+#: ui/pkg-sources.scm:90 ui/pkg-sources.scm:200 ui/pkg/sources.scm:90
+#: ui/pkg/sources.scm:200
+msgid "Change"
+msgstr "Изменить"
+
+#: ui/pkg-sources.scm:149 ui/pkg/sources.scm:149
+msgid "Are you sure to remove this source?"
+msgstr "Вы действительно хотите удалить этот источник?"
+
+#: ui/pkg-sources.scm:161 ui/pkg-sources.scm:189 ui/pkg/sources.scm:161
+#: ui/pkg/sources.scm:189 backend3/pkg-sources:157
+msgid "URI"
+msgstr "Адрес"
+
+#: ui/pkg-sources.scm:162 ui/pkg-sources.scm:179 ui/pkg/sources.scm:162
+#: ui/pkg/sources.scm:179 backend3/pkg-sources:156
+msgid "Architecture"
+msgstr "Архитектура"
+
+#: ui/pkg-sources.scm:164 ui/pkg/sources.scm:164
+msgid "Delete"
+msgstr "удалить"
+
+#: ui/pkg-sources.scm:173 ui/pkg/sources.scm:173
+msgid "Active source"
+msgstr "Активный источник"
+
+#: ui/pkg-sources.scm:184 ui/pkg/sources.scm:184 backend3/pkg-sources:155
+msgid "Signature"
+msgstr "Подпись"
+
+#: ui/pkg-sources.scm:194 ui/pkg/sources.scm:194 backend3/pkg-sources:158
+msgid "Components"
+msgstr "Компоненты"
+
+#: ui/pkg-sources.scm:201 ui/pkg/sources.scm:201 ui/pkg/html-messages.scm:8
+msgid "Reset"
+msgstr "Сброс"
+
+#: ui/pkg-sources.scm:204 ui/pkg/sources.scm:204
+msgid "Quit"
+msgstr "Выход"
+
+#: ui/pkg/html-messages.scm:1 ui/pkg/html-messages.scm:6
+msgid "Update sources"
+msgstr "Источники обновлений"
+
+#: ui/pkg/html-messages.scm:2
+msgid "edit"
+msgstr "редактировать"
+
+#: ui/pkg/html-messages.scm:3
+msgid "Selected"
+msgstr "Выделенные"
+
+#: ui/pkg/html-messages.scm:4
+msgid "OK"
+msgstr ""
+
+#: ui/pkg/html-messages.scm:5 ui/pkg/register.scm:27
+msgid "Add"
+msgstr "Добавить"
+
+#: ui/pkg/html-messages.scm:7
+msgid "Apply"
+msgstr "Применить"
 
 #: ui/pkg/error.scm:7
 msgid "Critical error during install"
@@ -73,8 +148,8 @@ msgid ""
 "This package has a non-free license that may restrict installation.<br/"
 ">Please read the following license carefully"
 msgstr ""
-"Данный пакет имеет лицензионные ограничения.<br/"
-">Пожалуйста, внимательно прочитайте текст"
+"Данный пакет имеет лицензионные ограничения.<br/>Пожалуйста, внимательно "
+"прочитайте текст"
 
 #: ui/pkg/license.scm:27
 msgid "Install the package anyway?"
@@ -108,10 +183,6 @@ msgstr "Дополнительные диски"
 msgid "Available disks"
 msgstr "Доступные диски"
 
-#: ui/pkg/register.scm:27
-msgid "Add"
-msgstr "Добавить"
-
 #: ui/pkg/register.scm:31
 msgid ""
 "If you have any additional CDs or DVDs for this distribution<br>\n"
@@ -120,18 +191,58 @@ msgstr ""
 "Если у вас есть дополнительные CD или DVD диски для данного<br>\n"
 "дистрибутива пожалуйста вставьте их и нажмите кнопку 'Добавить'"
 
-#: backend3/pkg-register:44
-msgid "alterator-pkg"
-msgstr ""
-
-#: backend3/pkg-register:62
+#: backend3/pkg-register:60
 msgid "Please insert disk"
 msgstr "Пожалуйста вставьте CD/DVD диск"
 
-#: backend3/pkg-register:64
+#: backend3/pkg-register:62
 msgid "This disk is already added"
 msgstr "Данный диск уже добавлен"
 
-#: backend3/pkg-register:68
+#: backend3/pkg-register:66
 msgid "Invalid disk"
 msgstr "Неверный формат диска"
+
+#: backend3/pkg-sources:67
+msgid "on"
+msgstr "включено"
+
+#: backend3/pkg-sources:70
+msgid "off"
+msgstr "выключено"
+
+#: backend3/pkg-sources:153
+msgid "State"
+msgstr "Состояние"
+
+#: backend3/pkg-sources:154
+msgid "Type"
+msgstr "Тип"
+
+#: backend3/pkg-sources:166
+msgid "No signature"
+msgstr "Без подписи"
+
+#: backend3/pkg-sources:178
+msgid "delete"
+msgstr "удалить"
+
+#: backend3/pkg-sources:179
+msgid "enable"
+msgstr "включить"
+
+#: backend3/pkg-sources:180
+msgid "disable"
+msgstr "выключить"
+
+#: backend3/pkg-sources:198
+msgid "Empty components"
+msgstr "Не указаны компоненты"
+
+#: backend3/pkg-sources:200
+msgid "Invalid or unsupported protocol. Should be http, ftp or file"
+msgstr "Неверный или неподдерживаемый протокол. Должно быть http, ftp или file"
+
+#: backend3/pkg-sources:202
+msgid "Same source already in list"
+msgstr "Подобный источних уже есть в списке"

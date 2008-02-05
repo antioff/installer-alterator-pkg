@@ -7,6 +7,8 @@ groupsdir="$profiledir/groups"
 listsdir="$profiledir/lists"
 testsdir="$profiledir/tests"
 
+. alterator-sh-functions
+
 directory_awk()
 {
     awk -f "$datadir/directory.awk" \
@@ -52,8 +54,6 @@ list_groups()
 	sort -r -g -k1,1 |
 	print_directory
 }
-
-. /usr/share/alterator/build/backend3.sh
 
 on_message()
 {

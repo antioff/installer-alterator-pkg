@@ -1,0 +1,12 @@
+[Desktop Entry]
+Encoding=UTF-8
+Type=Application
+Categories=X-Alterator-System
+Icon=pkg-sources
+Terminal=false
+Name=Update sources
+Name[ru]=Источники обновлений
+Name[uk]=Джерела поновлень
+X-Alterator-URI=/pkg-sources
+X-Alterator-Weight=0
+X-Alterator-Help=pkg-sources
