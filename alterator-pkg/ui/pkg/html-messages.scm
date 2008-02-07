@@ -6,3 +6,8 @@
 (_ "Update sources")
 (_ "Apply")
 (_ "Reset")
+(_ "Additional disks")
+(_ "If you have any additional CDs or DVDs for this distribution
+    please insert them one by one and press \"Add\" button")
+(_ "Add")
+(_ "Remove")

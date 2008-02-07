@@ -72,7 +72,7 @@ do_new()
 
 do_delete()
 {
-    [ -n "$in__objects" ] && disk_del "$in__objects"
+    [ -n "$in_name" ] && disk_del "$in_name"
     write_nop
 }
 
@@ -91,12 +91,16 @@ on_message()
 	delete)
 	    do_delete
 	    ;;
+	read)
+	    write_nop
+	    ;;
 	write)
 	    if [ -n "$in_new" ];then
 		do_new
 	    elif [ -n "$in_delete" ];then
 		do_delete
 	    fi
+	    ;;
 	*)
 	    echo '#f'
     esac

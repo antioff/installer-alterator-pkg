@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2008-02-06 18:26+0300\n"
+"POT-Creation-Date: 2008-02-07 11:18+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -61,7 +61,7 @@ msgstr "Підпис"
 msgid "Components"
 msgstr "Компоненти"
 
-#: ui/pkg-sources.scm:201 ui/pkg/sources.scm:201 ui/pkg/html-messages.scm:8
+#: ui/pkg-sources.scm:201 ui/pkg/html-messages.scm:8 ui/pkg/sources.scm:201
 msgid "Reset"
 msgstr ""
 
@@ -69,80 +69,29 @@ msgstr ""
 msgid "Quit"
 msgstr ""
 
-#: ui/pkg/html-messages.scm:1 ui/pkg/html-messages.scm:6
-msgid "Update sources"
-msgstr "Джерела поновлень"
-
-#: ui/pkg/html-messages.scm:2
-msgid "edit"
+#: ui/pkg-register.scm:28 ui/pkg/html-messages.scm:9 ui/pkg/register.scm:28
+msgid "Additional disks"
 msgstr ""
 
-#: ui/pkg/html-messages.scm:3
-msgid "Selected"
-msgstr "Виділені"
+#: ui/pkg-register.scm:32 ui/pkg/register.scm:32
+#, fuzzy
+msgid "Available disks"
+msgstr "Доступні поновлення:"
 
-#: ui/pkg/html-messages.scm:4
-msgid "OK"
-msgstr ""
-
-#: ui/pkg/html-messages.scm:5 ui/pkg/register.scm:27
+#: ui/pkg-register.scm:37 ui/pkg/html-messages.scm:5
+#: ui/pkg/html-messages.scm:12 ui/pkg/register.scm:37
 msgid "Add"
 msgstr "Додати"
 
-#: ui/pkg/html-messages.scm:7
-msgid "Apply"
+#: ui/pkg-register.scm:39 ui/pkg/html-messages.scm:13 ui/pkg/register.scm:39
+msgid "Remove"
 msgstr ""
 
-#: ui/pkg/error.scm:7
-msgid "Critical error during install"
+#: ui/pkg-register.scm:43 ui/pkg/register.scm:43
+msgid ""
+"If you have any additional CDs or DVDs for this distribution<br>\n"
+"please insert them one by one and press 'Add' button"
 msgstr ""
-
-#: ui/pkg/error.scm:8 ui/pkg/cdrom.scm:12 ui/pkg/cdrom.scm:14
-msgid "Unknown"
-msgstr ""
-
-#: ui/pkg/error.scm:9 ui/pkg/cdrom.scm:15
-msgid "Press 'Next' button to continue"
-msgstr ""
-
-#: ui/pkg/index.scm:70
-#, lisp-format
-msgid "Has conflict with ~S"
-msgstr ""
-
-#: ui/pkg/index.scm:81
-msgid "Required disk space"
-msgstr ""
-
-#: ui/pkg/index.scm:87
-#, fuzzy
-msgid "calculating..."
-msgstr "Підрахунок поновлень...."
-
-#: ui/pkg/index.scm:92
-msgid "unable to calculate"
-msgstr ""
-
-#: ui/pkg/index.scm:117
-msgid "Select packages you want to install"
-msgstr "Виберіть пакети для встановлення"
-
-#: ui/pkg/index.scm:128 ui/pkg/install.scm:81
-msgid "Preparing..."
-msgstr "Підготовка до встановлення..."
-
-#: ui/pkg/index.scm:147
-msgid "Please wait..."
-msgstr "Зачекайте, будь-ласка..."
-
-#: ui/pkg/cdrom.scm:11
-msgid "Please insert CDROM labeled as"
-msgstr "Будь-ласка, вставте CD-ROM з іменем"
-
-#: ui/pkg/cdrom.scm:13
-#, fuzzy
-msgid "Into drive"
-msgstr "В привід:"
 
 #: ui/pkg/license.scm:10
 msgid "License agreement"
@@ -179,31 +128,93 @@ msgstr "Отримання пакетів..."
 msgid "Installing packages..."
 msgstr "Встановлення пакетів..."
 
-#: ui/pkg/register.scm:19
-msgid "Additional disks"
+#: ui/pkg/install.scm:81 ui/pkg/index.scm:128
+msgid "Preparing..."
+msgstr "Підготовка до встановлення..."
+
+#: ui/pkg/html-messages.scm:1 ui/pkg/html-messages.scm:6
+msgid "Update sources"
+msgstr "Джерела поновлень"
+
+#: ui/pkg/html-messages.scm:2
+msgid "edit"
 msgstr ""
 
-#: ui/pkg/register.scm:23
-#, fuzzy
-msgid "Available disks"
-msgstr "Доступні поновлення:"
+#: ui/pkg/html-messages.scm:3
+msgid "Selected"
+msgstr "Виділені"
 
-#: ui/pkg/register.scm:31
+#: ui/pkg/html-messages.scm:4
+msgid "OK"
+msgstr ""
+
+#: ui/pkg/html-messages.scm:7
+msgid "Apply"
+msgstr ""
+
+#: ui/pkg/html-messages.scm:10
 msgid ""
-"If you have any additional CDs or DVDs for this distribution<br>\n"
-"please insert them one by one and press 'Add' button"
+"If you have any additional CDs or DVDs for this distribution\n"
+"    please insert them one by one and press \"Add\" button"
 msgstr ""
 
-#: backend3/pkg-register:60
+#: ui/pkg/error.scm:7
+msgid "Critical error during install"
+msgstr ""
+
+#: ui/pkg/error.scm:8 ui/pkg/cdrom.scm:12 ui/pkg/cdrom.scm:14
+msgid "Unknown"
+msgstr ""
+
+#: ui/pkg/error.scm:9 ui/pkg/cdrom.scm:15
+msgid "Press 'Next' button to continue"
+msgstr ""
+
+#: ui/pkg/index.scm:70
+#, lisp-format
+msgid "Has conflict with ~S"
+msgstr ""
+
+#: ui/pkg/index.scm:81
+msgid "Required disk space"
+msgstr ""
+
+#: ui/pkg/index.scm:87
+#, fuzzy
+msgid "calculating..."
+msgstr "Підрахунок поновлень...."
+
+#: ui/pkg/index.scm:92
+msgid "unable to calculate"
+msgstr ""
+
+#: ui/pkg/index.scm:117
+msgid "Select packages you want to install"
+msgstr "Виберіть пакети для встановлення"
+
+#: ui/pkg/index.scm:147
+msgid "Please wait..."
+msgstr "Зачекайте, будь-ласка..."
+
+#: ui/pkg/cdrom.scm:11
+msgid "Please insert CDROM labeled as"
+msgstr "Будь-ласка, вставте CD-ROM з іменем"
+
+#: ui/pkg/cdrom.scm:13
+#, fuzzy
+msgid "Into drive"
+msgstr "В привід:"
+
+#: backend3/pkg-register:62
 #, fuzzy
 msgid "Please insert disk"
 msgstr "Будь-ласка, вставте CD-ROM з іменем"
 
-#: backend3/pkg-register:62
+#: backend3/pkg-register:64
 msgid "This disk is already added"
 msgstr ""
 
-#: backend3/pkg-register:66
+#: backend3/pkg-register:68
 msgid "Invalid disk"
 msgstr ""
 

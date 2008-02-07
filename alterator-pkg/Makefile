@@ -16,6 +16,8 @@ HTML_PO_TEMPLATE=ui/pkg/html-messages.scm
 install-data:
 	install -d $(datadir)/alterator-$(NAME)
 	cp -a data/* $(datadir)/alterator-$(NAME)
+	install -d $(datadir)/alterator
+	cp -a images $(datadir)/alterator
 
 install-tools:
 	install -d $(bindir)

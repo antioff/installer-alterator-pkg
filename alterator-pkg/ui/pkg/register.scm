@@ -16,7 +16,7 @@
     (thunk
       (let ((num (disk-list current)))
 	(if (>= num 0)
-	  (begin (woo-delete (string-append "/pkg-register/" (disk-list text)))
+	  (begin (woo-delete "/pkg-register/" 'name (disk-list text))
 	         (disk-list remove num)
 	         (disk-list current 0)))))))
 
@@ -27,6 +27,13 @@
          (spacer)
          (label (bold (_ "Additional disks")))
 	 (spacer)
+
+         ;;
+         (spacer)
+         (label (_ "If you have any additional CDs or DVDs for this distribution<br>
+please insert them one by one and press 'Add' button"))
+         (spacer)
+
          ;;
          (spacer)
          (document:id disk-list (listbox header (_ "Available disks")))
@@ -38,11 +45,7 @@
 	       (label "")
 	       (document:id del-button (button (_ "Remove") (when clicked (del-disk)))))
          (spacer)
-         ;;
-         (spacer)
-         (label (_ "If you have any additional CDs or DVDs for this distribution<br>
-please insert them one by one and press 'Add' button"))
-         (spacer))
+	 )
 
 ;;; Logic
 

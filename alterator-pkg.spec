@@ -46,7 +46,10 @@ helpers to work with pkg profiles
 %find_lang %name
 
 %files -f %name.lang
-%_datadir/alterator/*
+%_datadir/alterator/applications/*
+%_datadir/alterator/ui/*
+%_datadir/alterator/images/*
+%_datadir/alterator/help/*/*
 %_var/www/html/*
 %_datadir/%name
 %_alterator_backend3dir/*
