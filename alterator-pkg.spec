@@ -2,7 +2,7 @@
 
 Name: alterator-pkg
 Version: 0.4
-Release: alt1
+Release: alt2
 
 Packager: Stanislav Ievlev <inger@altlinux.org>
 BuildArch: noarch
@@ -13,13 +13,13 @@ Summary: additional package installation
 License: GPL
 Group: System/Configuration/Other
 
-Requires: alterator-license >= 0.2-alt1
+Requires: alterator-notes >= 1.0-alt3
 Requires: alterator >= 3.0 alterator-sh-functions libshell
 Requires: apt > 0.5.15lorg2-alt13
 
-Conflicts: alterator-fbi < 0.15-alt2
+Conflicts: alterator-fbi < 2.0-alt2
 
-BuildPreReq: alterator >= 3.1 alterator-fbi
+BuildPreReq: alterator >= 3.1 alterator-fbi >= 0.16-alt2
 
 # Automatically added by buildreq on Mon Jul 11 2005 (-bi)
 BuildRequires: alterator
@@ -47,10 +47,10 @@ helpers to work with pkg profiles
 
 %files -f %name.lang
 %_datadir/alterator/applications/*
+%_datadir/alterator/design/*/*
+%_datadir/alterator/templates/*
 %_datadir/alterator/ui/*
-%_datadir/alterator/images/*
 %_datadir/alterator/help/*/*
-%_var/www/html/*
 %_datadir/%name
 %_alterator_backend3dir/*
 
@@ -58,6 +58,13 @@ helpers to work with pkg profiles
 %_bindir/*
 
 %changelog
+* Fri Mar 14 2008 Stanislav Ievlev <inger@altlinux.org> 0.4-alt2
+- improve "disk size" label text
+- update for latest alterator-notes
+- remove template-*
+- pkg-sources: imrpove sorting
+- move images to design package
+
 * Tue Feb 05 2008 Stanislav Ievlev <inger@altlinux.org> 0.4-alt1
 - use alterator-sh-functions
 - resurrect apt-sources (both gui and html versions)

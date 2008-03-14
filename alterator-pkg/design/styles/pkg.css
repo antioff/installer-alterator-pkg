@@ -6,6 +6,10 @@
     margin-bottom: 10px;
 }
 
+.frame-table {
+    width: 100%;
+}
+
 .cdrom-list {
     width: 70%;
 }

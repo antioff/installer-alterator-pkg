@@ -5,6 +5,6 @@ Categories=X-Alterator-System
 Icon=pkg-register
 Name=Additional disks
 Name[ru]=Дополнительные диски
-X-Alterator-URI=/pkg-register
+X-Alterator-URI=/pkg/register
 X-Alterator-Help=pkg-register
 X-Alterator-Weight=0

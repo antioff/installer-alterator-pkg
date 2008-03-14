@@ -109,7 +109,7 @@ on_message()
 			    start_pipe
 			else
 			    stop_pipe
-			    alterator-mailbox-send "message \"apt-get:status:disk-size:0Kb\""
+			    alterator-mailbox-send "message \"apt-get:status:disk-size:0k\""
 			fi
 			write_nop
 			;;

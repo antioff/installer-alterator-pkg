@@ -1,1 +1,0 @@
-pkg/register.scm

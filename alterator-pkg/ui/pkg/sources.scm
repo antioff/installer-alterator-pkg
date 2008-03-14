@@ -54,7 +54,7 @@
 
 ;; rows
 (define (make-pixmap bstate)
-  (if bstate "pkg/on" "pkg/off"))
+  (if bstate "on" "off"))
 
 (define (make-row x)
   (let ((s-bstate (vector-ref x 1))
@@ -98,14 +98,18 @@
 
 (define (change-row/write num)
   (let ((path (string-append "/pkg-sources/" (sources-name (- num 1))))
+        (key (sources-name (- num 1)))
 	(s-state (source-active state))
 	(s-uri (source-uri text))
 	(s-comp (source-components text))
 	(s-sign (item-code (source-sign current) *avail-sign*))
 	(s-arch (item-code (source-arch current) *avail-arch*)))
 
-    (woo-try (if s-state "enable" "disable") path)
-    (woo-write path
+    (woo-try (if s-state "enable" "disable")
+             "/pkg-sources"
+             'key key)
+    (woo-write "/pkg-sources"
+	       'key key
 	       'uri s-uri
 	       'arch s-arch
 	       'sign s-sign
@@ -147,62 +151,79 @@
       (let ((num (sources current)))
 	(if (and (> num 0) 
 	         (eq? 'ok (document:popup-question (_ "Are you sure to remove this source?") 'cancel 'ok)))
-	  (begin (woo-delete (string-append "/pkg-sources/" 
-				            (sources-name (- num 1))))
+	  (begin (woo-delete "/pkg-sources"
+	                     'key (sources-name (- num 1)))
 		 (sources-remove num)
 		 (sources remove num
 		          current 0)))))))
 
 ;;; UI
 
-(document:id sources	
+
+
+(gridbox
+	columns "10;40;60;10"
+
+	;;
+	(spacer)
+	(document:id sources
 	     (listbox
+	       colspan 2
 	       columns 2
 	       header (vector (_ "URI")
 			      (_ "Architecture"))))
+	(spacer)
 
-(document:id delete-button (button (_ "Delete")))
-(separator)
+	;;
+	(spacer)
+	(document:id delete-button
+	   (button (_ "Delete") colspan 2 align "left"))
+	(spacer)
 
-(gridbox
-  	columns "10;40;60"
-	max-height 190
+	;;
+	(spacer)
+	(separator colspan 2)
+	(spacer)
 	
 	;;
 	(spacer)
 	(label (_ "Active source") align "right")
 	(document:id source-active (checkbox ""))
-	
+	(spacer)
 	
 	;;
 	(spacer)
 	(label (_ "Architecture") align "right")
 	(document:id source-arch (combobox))
+	(spacer)
 
 	;;
 	(spacer)
 	(label (_ "Signature") align "right")
 	(document:id source-sign (combobox))
+	(spacer)
 
 	;;
 	(spacer)
 	(label (_ "URI") align "right")
 	(document:id source-uri (edit ""))
+	(spacer)
 
 	;;
 	(spacer)	
 	(label (_ "Components") align "right")
 	(document:id source-components (edit ""))
+	(spacer)
 	
 	;;
 	(spacer)
 	(spacer)
-	(hbox (document:id apply-button (button (_ "Change")))
-	      (document:id reset-button (button (_ "Reset")))))
-
-(label "")
-(document:id quit-button (button (_ "Quit")))
-
+	(gridbox
+	   columns "50;50"
+	   align "right"
+	   (document:id apply-button (button (_ "Change")))
+	   (document:id reset-button (button (_ "Reset"))))
+	(spacer))
 
 ;;; Logic
 
@@ -226,6 +247,4 @@
 
               (delete-button (when clicked (delete-row)))
 	      (apply-button (when clicked (change-row)))
-	      (reset-button (when clicked (update-row))) 
-	      (quit-button (when clicked (document:end)))
-	      )))))
+	      (reset-button (when clicked (update-row))))))))

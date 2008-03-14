@@ -36,6 +36,6 @@ title (_ "License agreement")
 (document:root
   (when loaded
     (woo-catch
-      (thunk (license text (woo-get-option (woo-read-first '/license 'name *name*)
-				           'license)))
+      (thunk (license url (woo-get-option (woo-read-first '/notes 'name *name*)
+				           'url)))
       (lambda args (license text (string-append "<b>" (_ "License file not found") "</b>"))))))

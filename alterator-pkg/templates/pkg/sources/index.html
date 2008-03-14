@@ -1,9 +1,9 @@
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
 <!-- sources.list administration module -->
-<html>
+<html wf="form?translate=alterator-pkg&amp;backend-url=%2fpkg-sources">
   <head>
     <title>Update sources - ALT Linux Console</title>
-    <link type="text/css" rel="stylesheet" href="/fbi/styles/pkg.css"/>
+    <link type="text/css" rel="stylesheet" href="/design/styles/pkg.css"/>
   </head>
   <body>
     <h1><span translate="_">Update sources</span></h1>
@@ -12,24 +12,21 @@
 	<table class="frame-table">
 	  <thead>
 	    <tr>
-	      <th>&nbsp;</th>
-              <th><label for="state"/></th>
-              <th><label for="sign"/></th>
               <th><label for="uri"/></th>
               <th><label for="arch"/></th>
-              <th><label for="components"/></th>
 	      <th>&nbsp;</th>
 	    </tr>
 	  </thead>
 	  <tbody optionlist="" class="alterator-list" id="auto-select">
 	    <tr>
-	      <td><input type="checkbox" name="delete" auto-select="yes"/></td>
-	      <td nowrap="yes"><span class="alterator-label" name="state"/></td>
-	      <td nowrap="yes" align="center"><span class="alterator-label" name="sign"/></td>
-	      <td nowrap="yes"><span class="alterator-label" name="uri"/></td>
+	      <td nowrap="yes">
+	        <img class="alterator-img" name="state"/>
+	        <a href="/pkg/sources/item?key=" class="alterator-ref2">
+	          <span class="alterator-label" name="uri"/>
+	        </a>
+	      </td>
 	      <td nowrap="yes"><span class="alterator-label" name="arch"/></td>
-	      <td nowrap="yes"><span class="alterator-label" name="components"/></td>
-	      <td><a href="" class="alterator-ref"><span translate="_">edit</span></a></td>
+	      <td><input type="checkbox" name="delete" auto-select="yes"/></td>
 	    </tr>
 	  </tbody>
 	</table>
@@ -40,24 +37,29 @@
     </form>
     <hr/>
     <form method="POST" action="?action=new">
-      <table>
+      <table cellpadding="3">
         <tr>
-          <td><label for="arch">arch</label></td>
+          <td align="right"><span translate="_">Active source</span></td>
+          <td><input type="checkbox" name="bstate"/></td>
+        </tr>
+        <tr>
+          <td align="right"><span translate="_">Architecture</span></td>
           <td><select name="arch" optionlist="avail_arch"/></td>
         </tr>
         <tr>
-          <td><label for="sign">sign</label></td>
+          <td align="right"><span translate="_">Signature</span></td>
           <td><select name="sign" optionlist="avail_sign"/></td>
         </tr>
         <tr>
-          <td><label for="uri">uri</label></td>
+          <td align="right"><span translate="_">URI</span></td>
           <td><input type="text" name="uri" size="60" class="text"/></td>
         </tr>
         <tr>
-          <td><label for="components">comp</label></td>
+          <td align="right"><span translate="_">Components</span></td>
           <td><input type="text" name="components" size="60" class="text"/></td>
         </tr>
       </table>
+      <br/>
       <input type="submit" value="Add" class="btn"/>
     </form>
   </body>

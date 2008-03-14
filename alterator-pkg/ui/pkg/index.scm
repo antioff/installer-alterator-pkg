@@ -86,7 +86,8 @@
              ((string=? msg "pkg-size:start")
               (pkg-size-label (_ "calculating...")))
              ((string-prefix-at-pos msg "apt-get:status:disk-size:" 3) =>
-              pkg-size-label)
+              (lambda(result)
+		(pkg-size-label (string-append result "B"))))
              ((string-prefix-at-pos msg "pkg-size:finish" 2) =>
               (lambda(result)
                 (and (string=? result "100") (pkg-size-label (_ "unable to calculate"))))))))
@@ -99,7 +100,7 @@
 (define (make-pkg-size)
   (add-mailbox pkg-message-handler)
   (add-mailbox pkg-error-handler)
-  (pkg-size-label "0Kb"))
+  (pkg-size-label "0kB"))
 
 (define (remove-pkg-size)
   (remove-mailbox pkg-message-handler)
