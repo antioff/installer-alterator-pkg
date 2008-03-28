@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Categories=X-Alterator-System
+Icon=pkg-upgrade
+Terminal=false
+Name=Updates
+Name[ru]=Обновления
+Name[uk]=Поновлення
+X-Alterator-URI=/pkg/upgrade
+X-Alterator-Weight=1
