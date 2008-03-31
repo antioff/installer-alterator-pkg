@@ -24,7 +24,6 @@ do_cleanup()
 	"$ready_log" \
 	"$out_log" \
 	"$error_log" \
-	"$full_log" \
 	"$progress_log" \
 	"$state_log"
 }
@@ -48,7 +47,7 @@ process_test()
 process_start()
 {
     if process_test ;then
-	write_error"`_ "process already running"`"
+	write_error "`_ "process already running"`"
 	return 1
     else
 	do_cleanup
@@ -114,7 +113,11 @@ stdout_handler()
 		if [ "$state" = "upgrade" -o "$state" = "check" ];then
 		    if [ "${line##*:}" -eq 0 ];then
 			if [ "$state"  = "check" ];then
-			    mv -f "$out_log" "$ready_log"
+			    if [ -s "$out_log" ];then
+				mv -f "$out_log" "$ready_log"
+			    else
+				echo "`_ "No updates available"`" >"$ready_log"
+			    fi
 			else
 			    echo "`_ "Upgrade is complete"`" >"$ready_log"
 			fi
@@ -126,10 +129,11 @@ stdout_handler()
 		process_stop
 		;;
 	    #cdrom change
-	    "apt-get:media-change:")
+	    apt-get:media-change:*)
 		echo "waiting" >"$state_log"
-		echo "`_ "Please insert CDROM"`" >"$ready_log"
-		#FIXME: add support for label name
+		printf '%s: %s\n' \
+		    "`_ "Please insert CDROM labeled as"`" \
+		    "${line##*:}" >"$ready_log"
 		;;
 	    #collect packages
 	    apt-get:install-list:*)
@@ -185,7 +189,7 @@ stdout_handler()
 		fi
 		;;
 	esac
-	[ -x "$send_cmd" ] && "$send_cmd" "message \"$(message_quote "$line")\""
+	[ -x "$send_cmd" ] && "$send_cmd" "message \"$(message_quote "$line")\"" 2>/dev/null
     done
 }
 
@@ -217,8 +221,7 @@ do_upgrade()
 {
     echo "`_ "Upgrade is starting..."`">"$progress_log"
     echo "upgrade" >"$state_log"
-#    apt-get -y dist-upgrade --simple-output
-    apt-get -y install --simple-output xine-ui
+    apt-get -y dist-upgrade --simple-output
 }
 
 ### main message loop
@@ -230,19 +233,34 @@ on_message()
 
 	case "$in_action" in
 		read)
-		    local msg=
-
-		    if [ "$state" = "check" -o "$state" = "upgrade" ];then
-			[ -s "$progress_log" ] && msg="$(string_quote "$progress_log")"
-		    elif [ -s "$ready_log" ]; then
-			msg="$(string_quote "$ready_log")"
-		    else
-			msg="`_ "No information available"`"
-		    fi
-
 		    echo '('
-			printf 'state "%s"\n' "$state"
-			printf 'msg "%s"\n' "$msg"
+		    case "$in__objects" in
+			log)
+			    local msg=
+			    
+			    if [ -s "$full_log" ];then
+				msg="$(string_quote "$full_log")"
+			    else
+				msg="`_ "No log available"`"
+			    fi
+
+			    printf 'msg "%s"' "$msg"
+			    ;;
+			*)
+			    local msg=
+
+			    if [ "$state" = "check" -o "$state" = "upgrade" ];then
+				[ -s "$progress_log" ] && msg="$(string_quote "$progress_log")"
+			    elif [ -s "$ready_log" ]; then
+				msg="$(string_quote "$ready_log")"
+			    else
+				msg="`_ "No information available"`"
+			    fi
+
+			    printf 'state "%s"\n' "$state"
+			    printf 'msg "%s"\n' "$msg"
+			    ;;
+		    esac
 		    echo ')'
 		    ;;
 		write)
@@ -251,8 +269,8 @@ on_message()
 		    elif [ -n "$in_upgrade" -a "$state" = "ready" ];then
 			process_start do_upgrade || return
 		    elif [ -n "$in_continue" ];then
-			stdin_write "y"
 			echo "upgrade">"$state_log"
+			stdin_write "y"
 		    elif [ -n "$in_cancel" ];then
 			process_stop
 			do_cleanup

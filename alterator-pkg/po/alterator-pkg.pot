@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2008-02-07 11:18+0300\n"
+"POT-Creation-Date: 2008-03-31 14:34+0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,78 +16,164 @@ msgstr ""
 "Content-Type: text/plain; charset=CHARSET\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: ui/pkg-sources.scm:26 ui/pkg/sources.scm:26
+#: ui/pkg/sources.scm:26
 msgid "<New source>"
 msgstr ""
 
-#: ui/pkg-sources.scm:74 ui/pkg/sources.scm:74
+#: ui/pkg/sources.scm:74
 msgid "Create"
 msgstr ""
 
-#: ui/pkg-sources.scm:90 ui/pkg-sources.scm:200 ui/pkg/sources.scm:90
-#: ui/pkg/sources.scm:200
+#: ui/pkg/sources.scm:90 ui/pkg/sources.scm:224
 msgid "Change"
 msgstr ""
 
-#: ui/pkg-sources.scm:149 ui/pkg/sources.scm:149
+#: ui/pkg/sources.scm:153
 msgid "Are you sure to remove this source?"
 msgstr ""
 
-#: ui/pkg-sources.scm:161 ui/pkg-sources.scm:189 ui/pkg/sources.scm:161
-#: ui/pkg/sources.scm:189 backend3/pkg-sources:157
+#: ui/pkg/sources.scm:173 ui/pkg/sources.scm:208 ui/pkg/html-messages.scm:4
+#: ui/pkg/html-messages.scm:14 backend3/pkg-sources:158
 msgid "URI"
 msgstr ""
 
-#: ui/pkg-sources.scm:162 ui/pkg-sources.scm:179 ui/pkg/sources.scm:162
-#: ui/pkg/sources.scm:179 backend3/pkg-sources:156
+#: ui/pkg/sources.scm:174 ui/pkg/sources.scm:196 ui/pkg/html-messages.scm:2
+#: ui/pkg/html-messages.scm:12 backend3/pkg-sources:157
 msgid "Architecture"
 msgstr ""
 
-#: ui/pkg-sources.scm:164 ui/pkg/sources.scm:164
+#: ui/pkg/sources.scm:180
 msgid "Delete"
 msgstr ""
 
-#: ui/pkg-sources.scm:173 ui/pkg/sources.scm:173
+#: ui/pkg/sources.scm:190 ui/pkg/html-messages.scm:11
 msgid "Active source"
 msgstr ""
 
-#: ui/pkg-sources.scm:184 ui/pkg/sources.scm:184 backend3/pkg-sources:155
+#: ui/pkg/sources.scm:202 ui/pkg/html-messages.scm:3
+#: ui/pkg/html-messages.scm:13 backend3/pkg-sources:156
 msgid "Signature"
 msgstr ""
 
-#: ui/pkg-sources.scm:194 ui/pkg/sources.scm:194 backend3/pkg-sources:158
+#: ui/pkg/sources.scm:214 ui/pkg/html-messages.scm:5
+#: ui/pkg/html-messages.scm:15 backend3/pkg-sources:159
 msgid "Components"
 msgstr ""
 
-#: ui/pkg-sources.scm:201 ui/pkg/html-messages.scm:8 ui/pkg/sources.scm:201
+#: ui/pkg/sources.scm:225 ui/pkg/html-messages.scm:7
 msgid "Reset"
 msgstr ""
 
-#: ui/pkg-sources.scm:204 ui/pkg/sources.scm:204
-msgid "Quit"
+#: ui/pkg/html-messages.scm:1 ui/pkg/html-messages.scm:8
+msgid "Update sources"
 msgstr ""
 
-#: ui/pkg-register.scm:28 ui/pkg/html-messages.scm:9 ui/pkg/register.scm:28
-msgid "Additional disks"
+#: ui/pkg/html-messages.scm:6
+msgid "Apply"
 msgstr ""
 
-#: ui/pkg-register.scm:32 ui/pkg/register.scm:32
-msgid "Available disks"
+#: ui/pkg/html-messages.scm:9
+msgid "Selected"
 msgstr ""
 
-#: ui/pkg-register.scm:37 ui/pkg/html-messages.scm:5
-#: ui/pkg/html-messages.scm:12 ui/pkg/register.scm:37
+#: ui/pkg/html-messages.scm:10
+msgid "OK"
+msgstr ""
+
+#: ui/pkg/html-messages.scm:16 ui/pkg/html-messages.scm:20
+#: ui/pkg/register.scm:44
 msgid "Add"
 msgstr ""
 
-#: ui/pkg-register.scm:39 ui/pkg/html-messages.scm:13 ui/pkg/register.scm:39
+#: ui/pkg/html-messages.scm:17 ui/pkg/register.scm:28
+msgid "Additional disks"
+msgstr ""
+
+#: ui/pkg/html-messages.scm:18
+msgid ""
+"If you have any additional CDs or DVDs for this distribution\n"
+"    please insert them one by one and press \"Add\" button"
+msgstr ""
+
+#: ui/pkg/html-messages.scm:21 ui/pkg/register.scm:46
 msgid "Remove"
 msgstr ""
 
-#: ui/pkg-register.scm:43 ui/pkg/register.scm:43
-msgid ""
-"If you have any additional CDs or DVDs for this distribution<br>\n"
-"please insert them one by one and press 'Add' button"
+#: ui/pkg/html-messages.scm:22 ui/pkg/html-messages.scm:24
+msgid "Updates"
+msgstr ""
+
+#: ui/pkg/html-messages.scm:23
+msgid "Return"
+msgstr ""
+
+#: ui/pkg/html-messages.scm:25
+msgid "view full log of the latest operation"
+msgstr ""
+
+#: ui/pkg/html-messages.scm:26 ui/pkg/upgrade.scm:47
+msgid "Check for updates"
+msgstr ""
+
+#: ui/pkg/html-messages.scm:27 ui/pkg/upgrade.scm:51
+msgid "Update system"
+msgstr ""
+
+#: ui/pkg/html-messages.scm:28 ui/pkg/upgrade.scm:55
+msgid "Cancel"
+msgstr ""
+
+#: ui/pkg/html-messages.scm:29 ui/pkg/upgrade.scm:59
+msgid "Continue"
+msgstr ""
+
+#: ui/pkg/error.scm:7
+msgid "Critical error during install"
+msgstr ""
+
+#: ui/pkg/error.scm:8 ui/pkg/cdrom.scm:12 ui/pkg/cdrom.scm:14
+msgid "Unknown"
+msgstr ""
+
+#: ui/pkg/error.scm:9 ui/pkg/cdrom.scm:15
+msgid "Press 'Next' button to continue"
+msgstr ""
+
+#: ui/pkg/index.scm:70
+#, lisp-format
+msgid "Has conflict with ~S"
+msgstr ""
+
+#: ui/pkg/index.scm:81
+msgid "Required disk space"
+msgstr ""
+
+#: ui/pkg/index.scm:87
+msgid "calculating..."
+msgstr ""
+
+#: ui/pkg/index.scm:93
+msgid "unable to calculate"
+msgstr ""
+
+#: ui/pkg/index.scm:118
+msgid "Select packages you want to install"
+msgstr ""
+
+#: ui/pkg/index.scm:129 ui/pkg/install.scm:81
+msgid "Preparing..."
+msgstr ""
+
+#: ui/pkg/index.scm:148
+msgid "Please wait..."
+msgstr ""
+
+#: ui/pkg/cdrom.scm:11 backend3/pkg-upgrade:135
+msgid "Please insert CDROM labeled as"
+msgstr ""
+
+#: ui/pkg/cdrom.scm:13
+msgid "Into drive"
 msgstr ""
 
 #: ui/pkg/license.scm:10
@@ -124,79 +210,14 @@ msgstr ""
 msgid "Installing packages..."
 msgstr ""
 
-#: ui/pkg/install.scm:81 ui/pkg/index.scm:128
-msgid "Preparing..."
-msgstr ""
-
-#: ui/pkg/html-messages.scm:1 ui/pkg/html-messages.scm:6
-msgid "Update sources"
-msgstr ""
-
-#: ui/pkg/html-messages.scm:2
-msgid "edit"
-msgstr ""
-
-#: ui/pkg/html-messages.scm:3
-msgid "Selected"
-msgstr ""
-
-#: ui/pkg/html-messages.scm:4
-msgid "OK"
-msgstr ""
-
-#: ui/pkg/html-messages.scm:7
-msgid "Apply"
-msgstr ""
-
-#: ui/pkg/html-messages.scm:10
+#: ui/pkg/register.scm:33
 msgid ""
-"If you have any additional CDs or DVDs for this distribution\n"
-"    please insert them one by one and press \"Add\" button"
+"If you have any additional CDs or DVDs for this distribution<br>\n"
+"please insert them one by one and press 'Add' button"
 msgstr ""
 
-#: ui/pkg/error.scm:7
-msgid "Critical error during install"
-msgstr ""
-
-#: ui/pkg/error.scm:8 ui/pkg/cdrom.scm:12 ui/pkg/cdrom.scm:14
-msgid "Unknown"
-msgstr ""
-
-#: ui/pkg/error.scm:9 ui/pkg/cdrom.scm:15
-msgid "Press 'Next' button to continue"
-msgstr ""
-
-#: ui/pkg/index.scm:70
-#, lisp-format
-msgid "Has conflict with ~S"
-msgstr ""
-
-#: ui/pkg/index.scm:81
-msgid "Required disk space"
-msgstr ""
-
-#: ui/pkg/index.scm:87
-msgid "calculating..."
-msgstr ""
-
-#: ui/pkg/index.scm:92
-msgid "unable to calculate"
-msgstr ""
-
-#: ui/pkg/index.scm:117
-msgid "Select packages you want to install"
-msgstr ""
-
-#: ui/pkg/index.scm:147
-msgid "Please wait..."
-msgstr ""
-
-#: ui/pkg/cdrom.scm:11
-msgid "Please insert CDROM labeled as"
-msgstr ""
-
-#: ui/pkg/cdrom.scm:13
-msgid "Into drive"
+#: ui/pkg/register.scm:39
+msgid "Available disks"
 msgstr ""
 
 #: backend3/pkg-register:62
@@ -211,46 +232,110 @@ msgstr ""
 msgid "Invalid disk"
 msgstr ""
 
-#: backend3/pkg-sources:67
-msgid "on"
-msgstr ""
-
-#: backend3/pkg-sources:70
-msgid "off"
-msgstr ""
-
-#: backend3/pkg-sources:153
+#: backend3/pkg-sources:154
 msgid "State"
 msgstr ""
 
-#: backend3/pkg-sources:154
+#: backend3/pkg-sources:155
 msgid "Type"
 msgstr ""
 
-#: backend3/pkg-sources:166
+#: backend3/pkg-sources:167
 msgid "No signature"
 msgstr ""
 
-#: backend3/pkg-sources:178
+#: backend3/pkg-sources:179
 msgid "delete"
 msgstr ""
 
-#: backend3/pkg-sources:179
+#: backend3/pkg-sources:180
 msgid "enable"
 msgstr ""
 
-#: backend3/pkg-sources:180
+#: backend3/pkg-sources:181
 msgid "disable"
 msgstr ""
 
-#: backend3/pkg-sources:198
+#: backend3/pkg-sources:200
 msgid "Empty components"
 msgstr ""
 
-#: backend3/pkg-sources:200
+#: backend3/pkg-sources:202
 msgid "Invalid or unsupported protocol. Should be http, ftp or file"
 msgstr ""
 
-#: backend3/pkg-sources:202
+#: backend3/pkg-sources:204
 msgid "Same source already in list"
+msgstr ""
+
+#: backend3/pkg-upgrade:50
+msgid "process already running"
+msgstr ""
+
+#: backend3/pkg-upgrade:119
+msgid "No updates available"
+msgstr ""
+
+#: backend3/pkg-upgrade:122
+msgid "Upgrade is complete"
+msgstr ""
+
+#: backend3/pkg-upgrade:125
+msgid "Fatal error"
+msgstr ""
+
+#: backend3/pkg-upgrade:141
+msgid "Packages to install"
+msgstr ""
+
+#: backend3/pkg-upgrade:145
+msgid "Additional packages to install"
+msgstr ""
+
+#: backend3/pkg-upgrade:149
+msgid "Packages to upgrade"
+msgstr ""
+
+#: backend3/pkg-upgrade:153
+msgid "Packages to REMOVE"
+msgstr ""
+
+#: backend3/pkg-upgrade:157
+msgid "Packages will be REPLACED"
+msgstr ""
+
+#: backend3/pkg-upgrade:161
+msgid "Packages have been kept back"
+msgstr ""
+
+#: backend3/pkg-upgrade:173
+msgid "Start packages installation..."
+msgstr ""
+
+#: backend3/pkg-upgrade:179
+msgid "Acquiring packages"
+msgstr ""
+
+#: backend3/pkg-upgrade:182
+msgid "Acquiring package database..."
+msgstr ""
+
+#: backend3/pkg-upgrade:187
+msgid "Installing packages"
+msgstr ""
+
+#: backend3/pkg-upgrade:214
+msgid "Checking for updates..."
+msgstr ""
+
+#: backend3/pkg-upgrade:222
+msgid "Upgrade is starting..."
+msgstr ""
+
+#: backend3/pkg-upgrade:244
+msgid "No log available"
+msgstr ""
+
+#: backend3/pkg-upgrade:257
+msgid "No information available"
 msgstr ""

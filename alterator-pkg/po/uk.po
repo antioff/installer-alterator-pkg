@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2008-02-07 11:18+0300\n"
+"POT-Creation-Date: 2008-03-31 14:34+0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -15,83 +15,172 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: ui/pkg-sources.scm:26 ui/pkg/sources.scm:26
+#: ui/pkg/sources.scm:26
 #, fuzzy
 msgid "<New source>"
 msgstr "вихідні"
 
-#: ui/pkg-sources.scm:74 ui/pkg/sources.scm:74
+#: ui/pkg/sources.scm:74
 msgid "Create"
 msgstr ""
 
-#: ui/pkg-sources.scm:90 ui/pkg-sources.scm:200 ui/pkg/sources.scm:90
-#: ui/pkg/sources.scm:200
+#: ui/pkg/sources.scm:90 ui/pkg/sources.scm:224
 msgid "Change"
 msgstr ""
 
-#: ui/pkg-sources.scm:149 ui/pkg/sources.scm:149
+#: ui/pkg/sources.scm:153
 msgid "Are you sure to remove this source?"
 msgstr ""
 
-#: ui/pkg-sources.scm:161 ui/pkg-sources.scm:189 ui/pkg/sources.scm:161
-#: ui/pkg/sources.scm:189 backend3/pkg-sources:157
+#: ui/pkg/sources.scm:173 ui/pkg/sources.scm:208 ui/pkg/html-messages.scm:4
+#: ui/pkg/html-messages.scm:14 backend3/pkg-sources:158
 msgid "URI"
 msgstr ""
 
-#: ui/pkg-sources.scm:162 ui/pkg-sources.scm:179 ui/pkg/sources.scm:162
-#: ui/pkg/sources.scm:179 backend3/pkg-sources:156
+#: ui/pkg/sources.scm:174 ui/pkg/sources.scm:196 ui/pkg/html-messages.scm:2
+#: ui/pkg/html-messages.scm:12 backend3/pkg-sources:157
 msgid "Architecture"
 msgstr "Архітектура"
 
-#: ui/pkg-sources.scm:164 ui/pkg/sources.scm:164
+#: ui/pkg/sources.scm:180
 #, fuzzy
 msgid "Delete"
 msgstr "видалити"
 
-#: ui/pkg-sources.scm:173 ui/pkg/sources.scm:173
+#: ui/pkg/sources.scm:190 ui/pkg/html-messages.scm:11
 #, fuzzy
 msgid "Active source"
 msgstr "Джерела поновлень"
 
-#: ui/pkg-sources.scm:184 ui/pkg/sources.scm:184 backend3/pkg-sources:155
+#: ui/pkg/sources.scm:202 ui/pkg/html-messages.scm:3
+#: ui/pkg/html-messages.scm:13 backend3/pkg-sources:156
 msgid "Signature"
 msgstr "Підпис"
 
-#: ui/pkg-sources.scm:194 ui/pkg/sources.scm:194 backend3/pkg-sources:158
+#: ui/pkg/sources.scm:214 ui/pkg/html-messages.scm:5
+#: ui/pkg/html-messages.scm:15 backend3/pkg-sources:159
 msgid "Components"
 msgstr "Компоненти"
 
-#: ui/pkg-sources.scm:201 ui/pkg/html-messages.scm:8 ui/pkg/sources.scm:201
+#: ui/pkg/sources.scm:225 ui/pkg/html-messages.scm:7
 msgid "Reset"
 msgstr ""
 
-#: ui/pkg-sources.scm:204 ui/pkg/sources.scm:204
-msgid "Quit"
+#: ui/pkg/html-messages.scm:1 ui/pkg/html-messages.scm:8
+msgid "Update sources"
+msgstr "Джерела поновлень"
+
+#: ui/pkg/html-messages.scm:6
+msgid "Apply"
 msgstr ""
 
-#: ui/pkg-register.scm:28 ui/pkg/html-messages.scm:9 ui/pkg/register.scm:28
-msgid "Additional disks"
+#: ui/pkg/html-messages.scm:9
+msgid "Selected"
+msgstr "Виділені"
+
+#: ui/pkg/html-messages.scm:10
+msgid "OK"
 msgstr ""
 
-#: ui/pkg-register.scm:32 ui/pkg/register.scm:32
-#, fuzzy
-msgid "Available disks"
-msgstr "Доступні поновлення:"
-
-#: ui/pkg-register.scm:37 ui/pkg/html-messages.scm:5
-#: ui/pkg/html-messages.scm:12 ui/pkg/register.scm:37
+#: ui/pkg/html-messages.scm:16 ui/pkg/html-messages.scm:20
+#: ui/pkg/register.scm:44
 msgid "Add"
 msgstr "Додати"
 
-#: ui/pkg-register.scm:39 ui/pkg/html-messages.scm:13 ui/pkg/register.scm:39
+#: ui/pkg/html-messages.scm:17 ui/pkg/register.scm:28
+msgid "Additional disks"
+msgstr ""
+
+#: ui/pkg/html-messages.scm:18
+msgid ""
+"If you have any additional CDs or DVDs for this distribution\n"
+"    please insert them one by one and press \"Add\" button"
+msgstr ""
+
+#: ui/pkg/html-messages.scm:21 ui/pkg/register.scm:46
 msgid "Remove"
 msgstr ""
 
-#: ui/pkg-register.scm:43 ui/pkg/register.scm:43
-msgid ""
-"If you have any additional CDs or DVDs for this distribution<br>\n"
-"please insert them one by one and press 'Add' button"
+#: ui/pkg/html-messages.scm:22 ui/pkg/html-messages.scm:24
+#, fuzzy
+msgid "Updates"
+msgstr "Джерела поновлень"
+
+#: ui/pkg/html-messages.scm:23
+msgid "Return"
 msgstr ""
+
+#: ui/pkg/html-messages.scm:25
+msgid "view full log of the latest operation"
+msgstr ""
+
+#: ui/pkg/html-messages.scm:26 ui/pkg/upgrade.scm:47
+msgid "Check for updates"
+msgstr ""
+
+#: ui/pkg/html-messages.scm:27 ui/pkg/upgrade.scm:51
+#, fuzzy
+msgid "Update system"
+msgstr "Джерела поновлень"
+
+#: ui/pkg/html-messages.scm:28 ui/pkg/upgrade.scm:55
+msgid "Cancel"
+msgstr ""
+
+#: ui/pkg/html-messages.scm:29 ui/pkg/upgrade.scm:59
+msgid "Continue"
+msgstr ""
+
+#: ui/pkg/error.scm:7
+msgid "Critical error during install"
+msgstr ""
+
+#: ui/pkg/error.scm:8 ui/pkg/cdrom.scm:12 ui/pkg/cdrom.scm:14
+msgid "Unknown"
+msgstr ""
+
+#: ui/pkg/error.scm:9 ui/pkg/cdrom.scm:15
+msgid "Press 'Next' button to continue"
+msgstr ""
+
+#: ui/pkg/index.scm:70
+#, lisp-format
+msgid "Has conflict with ~S"
+msgstr ""
+
+#: ui/pkg/index.scm:81
+msgid "Required disk space"
+msgstr ""
+
+#: ui/pkg/index.scm:87
+#, fuzzy
+msgid "calculating..."
+msgstr "Підрахунок поновлень...."
+
+#: ui/pkg/index.scm:93
+msgid "unable to calculate"
+msgstr ""
+
+#: ui/pkg/index.scm:118
+msgid "Select packages you want to install"
+msgstr "Виберіть пакети для встановлення"
+
+#: ui/pkg/index.scm:129 ui/pkg/install.scm:81
+msgid "Preparing..."
+msgstr "Підготовка до встановлення..."
+
+#: ui/pkg/index.scm:148
+msgid "Please wait..."
+msgstr "Зачекайте, будь-ласка..."
+
+#: ui/pkg/cdrom.scm:11 backend3/pkg-upgrade:135
+msgid "Please insert CDROM labeled as"
+msgstr "Будь-ласка, вставте CD-ROM з іменем"
+
+#: ui/pkg/cdrom.scm:13
+#, fuzzy
+msgid "Into drive"
+msgstr "В привід:"
 
 #: ui/pkg/license.scm:10
 msgid "License agreement"
@@ -128,82 +217,16 @@ msgstr "Отримання пакетів..."
 msgid "Installing packages..."
 msgstr "Встановлення пакетів..."
 
-#: ui/pkg/install.scm:81 ui/pkg/index.scm:128
-msgid "Preparing..."
-msgstr "Підготовка до встановлення..."
-
-#: ui/pkg/html-messages.scm:1 ui/pkg/html-messages.scm:6
-msgid "Update sources"
-msgstr "Джерела поновлень"
-
-#: ui/pkg/html-messages.scm:2
-msgid "edit"
-msgstr ""
-
-#: ui/pkg/html-messages.scm:3
-msgid "Selected"
-msgstr "Виділені"
-
-#: ui/pkg/html-messages.scm:4
-msgid "OK"
-msgstr ""
-
-#: ui/pkg/html-messages.scm:7
-msgid "Apply"
-msgstr ""
-
-#: ui/pkg/html-messages.scm:10
+#: ui/pkg/register.scm:33
 msgid ""
-"If you have any additional CDs or DVDs for this distribution\n"
-"    please insert them one by one and press \"Add\" button"
+"If you have any additional CDs or DVDs for this distribution<br>\n"
+"please insert them one by one and press 'Add' button"
 msgstr ""
 
-#: ui/pkg/error.scm:7
-msgid "Critical error during install"
-msgstr ""
-
-#: ui/pkg/error.scm:8 ui/pkg/cdrom.scm:12 ui/pkg/cdrom.scm:14
-msgid "Unknown"
-msgstr ""
-
-#: ui/pkg/error.scm:9 ui/pkg/cdrom.scm:15
-msgid "Press 'Next' button to continue"
-msgstr ""
-
-#: ui/pkg/index.scm:70
-#, lisp-format
-msgid "Has conflict with ~S"
-msgstr ""
-
-#: ui/pkg/index.scm:81
-msgid "Required disk space"
-msgstr ""
-
-#: ui/pkg/index.scm:87
+#: ui/pkg/register.scm:39
 #, fuzzy
-msgid "calculating..."
-msgstr "Підрахунок поновлень...."
-
-#: ui/pkg/index.scm:92
-msgid "unable to calculate"
-msgstr ""
-
-#: ui/pkg/index.scm:117
-msgid "Select packages you want to install"
-msgstr "Виберіть пакети для встановлення"
-
-#: ui/pkg/index.scm:147
-msgid "Please wait..."
-msgstr "Зачекайте, будь-ласка..."
-
-#: ui/pkg/cdrom.scm:11
-msgid "Please insert CDROM labeled as"
-msgstr "Будь-ласка, вставте CD-ROM з іменем"
-
-#: ui/pkg/cdrom.scm:13
-#, fuzzy
-msgid "Into drive"
-msgstr "В привід:"
+msgid "Available disks"
+msgstr "Доступні поновлення:"
 
 #: backend3/pkg-register:62
 #, fuzzy
@@ -218,47 +241,125 @@ msgstr ""
 msgid "Invalid disk"
 msgstr ""
 
-#: backend3/pkg-sources:67
-msgid "on"
-msgstr "ввімкнено"
-
-#: backend3/pkg-sources:70
-msgid "off"
-msgstr "вимкнено"
-
-#: backend3/pkg-sources:153
+#: backend3/pkg-sources:154
 msgid "State"
 msgstr "Стан"
 
-#: backend3/pkg-sources:154
+#: backend3/pkg-sources:155
 msgid "Type"
 msgstr "Тип"
 
-#: backend3/pkg-sources:166
+#: backend3/pkg-sources:167
 msgid "No signature"
 msgstr "Без підпису"
 
-#: backend3/pkg-sources:178
+#: backend3/pkg-sources:179
 msgid "delete"
 msgstr "видалити"
 
-#: backend3/pkg-sources:179
+#: backend3/pkg-sources:180
 msgid "enable"
 msgstr "ввімкнути"
 
-#: backend3/pkg-sources:180
+#: backend3/pkg-sources:181
 msgid "disable"
 msgstr "вимкнути"
 
-#: backend3/pkg-sources:198
+#: backend3/pkg-sources:200
 #, fuzzy
 msgid "Empty components"
 msgstr "Компоненти"
 
-#: backend3/pkg-sources:200
+#: backend3/pkg-sources:202
 msgid "Invalid or unsupported protocol. Should be http, ftp or file"
 msgstr ""
 
-#: backend3/pkg-sources:202
+#: backend3/pkg-sources:204
 msgid "Same source already in list"
 msgstr "Подібне джерело вже є у списку"
+
+#: backend3/pkg-upgrade:50
+msgid "process already running"
+msgstr ""
+
+#: backend3/pkg-upgrade:119
+msgid "No updates available"
+msgstr ""
+
+#: backend3/pkg-upgrade:122
+msgid "Upgrade is complete"
+msgstr ""
+
+#: backend3/pkg-upgrade:125
+msgid "Fatal error"
+msgstr ""
+
+#: backend3/pkg-upgrade:141
+#, fuzzy
+msgid "Packages to install"
+msgstr "Виберіть пакети для встановлення"
+
+#: backend3/pkg-upgrade:145
+#, fuzzy
+msgid "Additional packages to install"
+msgstr "Виберіть пакети для встановлення"
+
+#: backend3/pkg-upgrade:149
+#, fuzzy
+msgid "Packages to upgrade"
+msgstr "Виберіть пакети для встановлення"
+
+#: backend3/pkg-upgrade:153
+#, fuzzy
+msgid "Packages to REMOVE"
+msgstr "Виберіть пакети для встановлення"
+
+#: backend3/pkg-upgrade:157
+msgid "Packages will be REPLACED"
+msgstr ""
+
+#: backend3/pkg-upgrade:161
+msgid "Packages have been kept back"
+msgstr ""
+
+#: backend3/pkg-upgrade:173
+#, fuzzy
+msgid "Start packages installation..."
+msgstr "Виберіть пакети для встановлення"
+
+#: backend3/pkg-upgrade:179
+#, fuzzy
+msgid "Acquiring packages"
+msgstr "Отримання пакетів..."
+
+#: backend3/pkg-upgrade:182
+#, fuzzy
+msgid "Acquiring package database..."
+msgstr "Отримання пакетів..."
+
+#: backend3/pkg-upgrade:187
+#, fuzzy
+msgid "Installing packages"
+msgstr "Встановлення пакетів..."
+
+#: backend3/pkg-upgrade:214
+msgid "Checking for updates..."
+msgstr ""
+
+#: backend3/pkg-upgrade:222
+msgid "Upgrade is starting..."
+msgstr ""
+
+#: backend3/pkg-upgrade:244
+msgid "No log available"
+msgstr ""
+
+#: backend3/pkg-upgrade:257
+msgid "No information available"
+msgstr ""
+
+#~ msgid "on"
+#~ msgstr "ввімкнено"
+
+#~ msgid "off"
+#~ msgstr "вимкнено"

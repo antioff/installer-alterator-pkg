@@ -1,11 +1,12 @@
 %define _altdata_dir %_datadir/alterator
 
 Name: alterator-pkg
-Version: 0.4
-Release: alt2
+Version: 1.0
+Release: alt1
 
 Packager: Stanislav Ievlev <inger@altlinux.org>
 BuildArch: noarch
+
 
 Source:%name-%version.tar
 
@@ -16,6 +17,9 @@ Group: System/Configuration/Other
 Requires: alterator-notes >= 1.0-alt3
 Requires: alterator >= 3.0 alterator-sh-functions libshell
 Requires: apt > 0.5.15lorg2-alt13
+
+Provides: alterator-apt = %version
+Obsoletes: alterator-apt
 
 Conflicts: alterator-fbi < 2.0-alt2
 
@@ -58,6 +62,10 @@ helpers to work with pkg profiles
 %_bindir/*
 
 %changelog
+* Mon Mar 31 2008 Stanislav Ievlev <inger@altlinux.org> 1.0-alt1
+- add 'System updates' dialog
+- update sources: reorder operations
+
 * Fri Mar 14 2008 Stanislav Ievlev <inger@altlinux.org> 0.4-alt2
 - improve "disk size" label text
 - update for latest alterator-notes
