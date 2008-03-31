@@ -1,0 +1,25 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
+<!-- simple system update interface -->
+<html wf="form?translate=alterator-pkg&amp;backend-url=%2fpkg-upgrade">
+  <head>
+    <title>Update sources - ALT Linux Console</title>
+  </head>
+  <body>
+    <h1><span translate="_">Updates</span></h1>
+    <table>
+	<tr><td><textarea name="msg"/></td></tr>
+	<tr>
+	    <form case="ready">
+		<input type="submit" name="check" value="Check for updates"/>&nbsp;
+		<input type="submit" name="upgrade" value="Update system"/>
+	    </form>
+	    <form case="progress">
+		<input type="submit" name="cancel" value="Cancel"/>
+	    </form>
+	    <form case="waiting">
+		<input type="submit" name="cancel" value="Continue"/>
+	    </form>
+	</tr>
+    </table>
+  </body>
+</html>
