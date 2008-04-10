@@ -2,11 +2,12 @@
 
 Name: alterator-pkg
 Version: 1.0
-Release: alt1
+Release: alt2
+
+%add_findreq_skiplist %_datadir/install2/preinstall.d/*
 
 Packager: Stanislav Ievlev <inger@altlinux.org>
 BuildArch: noarch
-
 
 Source:%name-%version.tar
 
@@ -55,6 +56,7 @@ helpers to work with pkg profiles
 %_datadir/alterator/templates/*
 %_datadir/alterator/ui/*
 %_datadir/alterator/help/*/*
+%_datadir/install2/preinstall.d/*
 %_datadir/%name
 %_alterator_backend3dir/*
 
@@ -62,6 +64,11 @@ helpers to work with pkg profiles
 %_bindir/*
 
 %changelog
+* Thu Apr 10 2008 Stanislav Ievlev <inger@altlinux.org> 1.0-alt2
+- fix checkbox usage
+- add preinstall.d script
+- remove html-messages.mak usage
+
 * Mon Mar 31 2008 Stanislav Ievlev <inger@altlinux.org> 1.0-alt1
 - add 'System updates' dialog
 - update sources: reorder operations

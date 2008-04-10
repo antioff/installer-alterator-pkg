@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2008-03-31 14:34+0400\n"
+"POT-Creation-Date: 2008-04-10 17:18+0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -23,7 +23,7 @@ msgstr "<Новый источник>"
 msgid "Create"
 msgstr "Создать"
 
-#: ui/pkg/sources.scm:90 ui/pkg/sources.scm:224
+#: ui/pkg/sources.scm:90 ui/pkg/sources.scm:229
 msgid "Change"
 msgstr "Изменить"
 
@@ -31,13 +31,13 @@ msgstr "Изменить"
 msgid "Are you sure to remove this source?"
 msgstr "Вы действительно хотите удалить этот источник?"
 
-#: ui/pkg/sources.scm:173 ui/pkg/sources.scm:208 ui/pkg/html-messages.scm:4
-#: ui/pkg/html-messages.scm:14 backend3/pkg-sources:158
+#: ui/pkg/sources.scm:173 ui/pkg/sources.scm:213 backend3/pkg-sources:158
+#: стандартный ввод:4 ввод:14
 msgid "URI"
 msgstr "Адрес"
 
-#: ui/pkg/sources.scm:174 ui/pkg/sources.scm:196 ui/pkg/html-messages.scm:2
-#: ui/pkg/html-messages.scm:12 backend3/pkg-sources:157
+#: ui/pkg/sources.scm:174 ui/pkg/sources.scm:201 backend3/pkg-sources:157
+#: стандартный ввод:2 ввод:12
 msgid "Architecture"
 msgstr "Архитектура"
 
@@ -45,88 +45,23 @@ msgstr "Архитектура"
 msgid "Delete"
 msgstr "удалить"
 
-#: ui/pkg/sources.scm:190 ui/pkg/html-messages.scm:11
+#: ui/pkg/sources.scm:191 стандартный ввод:11
 msgid "Active source"
 msgstr "Активный источник"
 
-#: ui/pkg/sources.scm:202 ui/pkg/html-messages.scm:3
-#: ui/pkg/html-messages.scm:13 backend3/pkg-sources:156
+#: ui/pkg/sources.scm:207 backend3/pkg-sources:156 стандартный
+#: ввод:3 ввод:13
 msgid "Signature"
 msgstr "Подпись"
 
-#: ui/pkg/sources.scm:214 ui/pkg/html-messages.scm:5
-#: ui/pkg/html-messages.scm:15 backend3/pkg-sources:159
+#: ui/pkg/sources.scm:219 backend3/pkg-sources:159 стандартный
+#: ввод:5 ввод:15
 msgid "Components"
 msgstr "Компоненты"
 
-#: ui/pkg/sources.scm:225 ui/pkg/html-messages.scm:7
+#: ui/pkg/sources.scm:230 стандартный ввод:7
 msgid "Reset"
 msgstr "Сброс"
-
-#: ui/pkg/html-messages.scm:1 ui/pkg/html-messages.scm:8
-msgid "Update sources"
-msgstr "Источники обновлений"
-
-#: ui/pkg/html-messages.scm:6
-msgid "Apply"
-msgstr "Применить"
-
-#: ui/pkg/html-messages.scm:9
-msgid "Selected"
-msgstr "Выделенные"
-
-#: ui/pkg/html-messages.scm:10
-msgid "OK"
-msgstr ""
-
-#: ui/pkg/html-messages.scm:16 ui/pkg/html-messages.scm:20
-#: ui/pkg/register.scm:44
-msgid "Add"
-msgstr "Добавить"
-
-#: ui/pkg/html-messages.scm:17 ui/pkg/register.scm:28
-msgid "Additional disks"
-msgstr "Дополнительные диски"
-
-#: ui/pkg/html-messages.scm:18
-msgid ""
-"If you have any additional CDs or DVDs for this distribution\n"
-"    please insert them one by one and press \"Add\" button"
-msgstr ""
-"Если у вас есть дополнительные CD или DVD диски для данного\n"
-"дистрибутива пожалуйста вставьте их и нажмите кнопку \"Добавить\""
-
-#: ui/pkg/html-messages.scm:21 ui/pkg/register.scm:46
-msgid "Remove"
-msgstr "Удалить"
-
-#: ui/pkg/html-messages.scm:22 ui/pkg/html-messages.scm:24
-msgid "Updates"
-msgstr "Обновления"
-
-#: ui/pkg/html-messages.scm:23
-msgid "Return"
-msgstr "Вернуться"
-
-#: ui/pkg/html-messages.scm:25
-msgid "view full log of the latest operation"
-msgstr "посмотреть подробный отчёт о последней выполненной операции"
-
-#: ui/pkg/html-messages.scm:26 ui/pkg/upgrade.scm:47
-msgid "Check for updates"
-msgstr "Проверить наличие обновлений"
-
-#: ui/pkg/html-messages.scm:27 ui/pkg/upgrade.scm:51
-msgid "Update system"
-msgstr "Обновить систему"
-
-#: ui/pkg/html-messages.scm:28 ui/pkg/upgrade.scm:55
-msgid "Cancel"
-msgstr "Отмена"
-
-#: ui/pkg/html-messages.scm:29 ui/pkg/upgrade.scm:59
-msgid "Continue"
-msgstr "Продолжить"
 
 #: ui/pkg/error.scm:7
 msgid "Critical error during install"
@@ -177,6 +112,22 @@ msgstr "Пожалуйста вставьте CD/DVD диск "
 msgid "Into drive"
 msgstr "В привод"
 
+#: ui/pkg/upgrade.scm:47 стандартный ввод:26
+msgid "Check for updates"
+msgstr "Проверить наличие обновлений"
+
+#: ui/pkg/upgrade.scm:51 стандартный ввод:27
+msgid "Update system"
+msgstr "Обновить систему"
+
+#: ui/pkg/upgrade.scm:55 стандартный ввод:28
+msgid "Cancel"
+msgstr "Отмена"
+
+#: ui/pkg/upgrade.scm:59 стандартный ввод:29
+msgid "Continue"
+msgstr "Продолжить"
+
 #: ui/pkg/license.scm:10
 msgid "License agreement"
 msgstr "Уведомление о правах"
@@ -213,6 +164,10 @@ msgstr "Получение пакетов..."
 msgid "Installing packages..."
 msgstr "Установка пакетов..."
 
+#: ui/pkg/register.scm:28 стандартный ввод:17
+msgid "Additional disks"
+msgstr "Дополнительные диски"
+
 #: ui/pkg/register.scm:33
 msgid ""
 "If you have any additional CDs or DVDs for this distribution<br>\n"
@@ -224,6 +179,14 @@ msgstr ""
 #: ui/pkg/register.scm:39
 msgid "Available disks"
 msgstr "Доступные диски"
+
+#: ui/pkg/register.scm:44 стандартный ввод:16 ввод:20
+msgid "Add"
+msgstr "Добавить"
+
+#: ui/pkg/register.scm:46 стандартный ввод:21
+msgid "Remove"
+msgstr "Удалить"
 
 #: backend3/pkg-register:62
 msgid "Please insert disk"
@@ -250,16 +213,16 @@ msgid "No signature"
 msgstr "Без подписи"
 
 #: backend3/pkg-sources:179
-msgid "delete"
-msgstr "удалить"
-
-#: backend3/pkg-sources:180
 msgid "enable"
 msgstr "включить"
 
-#: backend3/pkg-sources:181
+#: backend3/pkg-sources:180
 msgid "disable"
 msgstr "выключить"
+
+#: backend3/pkg-sources:181
+msgid "delete"
+msgstr "удалить"
 
 #: backend3/pkg-sources:200
 msgid "Empty components"
@@ -344,3 +307,39 @@ msgstr "Отчёт не найден"
 #: backend3/pkg-upgrade:257
 msgid "No information available"
 msgstr "Нет информации"
+
+#: стандартный ввод:1 ввод:8
+msgid "Update sources"
+msgstr "Источники обновлений"
+
+#: стандартный ввод:6
+msgid "Apply"
+msgstr "Применить"
+
+#: стандартный ввод:9
+msgid "Selected"
+msgstr "Выделенные"
+
+#: стандартный ввод:10
+msgid "OK"
+msgstr ""
+
+#: стандартный ввод:18
+msgid ""
+"If you have any additional CDs or DVDs for this distribution\n"
+"    please insert them one by one and press \"Add\" button"
+msgstr ""
+"Если у вас есть дополнительные CD или DVD диски для данного\n"
+"дистрибутива пожалуйста вставьте их и нажмите кнопку \"Добавить\""
+
+#: стандартный ввод:22 ввод:24
+msgid "Updates"
+msgstr "Обновления"
+
+#: стандартный ввод:23
+msgid "Return"
+msgstr "Вернуться"
+
+#: стандартный ввод:25
+msgid "view full log of the latest operation"
+msgstr "посмотреть подробный отчёт о последней выполненной операции"

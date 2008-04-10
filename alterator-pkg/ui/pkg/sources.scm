@@ -187,8 +187,13 @@
 	
 	;;
 	(spacer)
-	(label (_ "Active source") align "right")
-	(document:id source-active (checkbox ""))
+	(spacer)
+	(document:id source-active (checkbox (_ "Active source")))
+	(spacer)
+
+	;;
+	(spacer)
+	(label "" colspan 2)
 	(spacer)
 	
 	;;
