@@ -1,8 +1,8 @@
 %define _altdata_dir %_datadir/alterator
 
 Name: alterator-pkg
-Version: 1.0
-Release: alt2
+Version: 1.1
+Release: alt1
 
 %add_findreq_skiplist %_datadir/install2/preinstall.d/*
 
@@ -22,7 +22,7 @@ Requires: apt > 0.5.15lorg2-alt13
 Provides: alterator-apt = %version
 Obsoletes: alterator-apt
 
-Conflicts: alterator-fbi < 2.0-alt2
+Conflicts: alterator-fbi < 2.2-alt5
 
 BuildPreReq: alterator >= 3.1 alterator-fbi >= 0.16-alt2
 
@@ -64,6 +64,10 @@ helpers to work with pkg profiles
 %_bindir/*
 
 %changelog
+* Tue Apr 29 2008 Stanislav Ievlev <inger@altlinux.org> 1.1-alt1
+- update for new case-form algo
+- improve ui files layout
+
 * Thu Apr 10 2008 Stanislav Ievlev <inger@altlinux.org> 1.0-alt2
 - fix checkbox usage
 - add preinstall.d script

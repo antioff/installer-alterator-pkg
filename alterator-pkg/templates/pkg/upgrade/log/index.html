@@ -1,6 +1,6 @@
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
 <!-- simple system update interface -->
-<html wf="form?translate=alterator-pkg&amp;backend-url=%2fpkg-upgrade%2flog&amp;redirect=%2fpkg%2fupgrade">
+<html wf="form?translate=alterator-pkg&amp;backend-url=%2fpkg-upgrade%2flog&amp;redirect-url=%2fpkg%2fupgrade">
   <head>
     <title>Update sources - ALT Linux Console</title>
   </head>
@@ -10,8 +10,10 @@
 	<tr><td><textarea name="msg" cols="80" rows="20" readonly="yes"/></td></tr>
 	<tr>
 	  <td>
-	    <form method="POST" case="ready">
+	    <form method="POST">
+	      <div case="ready">
 		<input type="submit" value="Return" class="btn"/>&nbsp;
+	      </div>
 	    </form>
 	  </td>
 	</tr>

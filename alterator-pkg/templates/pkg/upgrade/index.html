@@ -7,27 +7,29 @@
   </head>
   <body>
     <h1><span translate="_">Updates</span></h1>
+    <form method="POST">
     <table>
 	<tr><td><textarea name="msg" cols="80" rows="10" readonly="yes"/></td></tr>
 	<tr>
 	   <td>
-	    <form method="POST" case="ready">
-	        <a href="/pkg/upgrade/log">
+		<div case="ready">
+		    <a href="/pkg/upgrade/log">
 		    <span translate="_">view full log of the latest operation</span>
-		</a>
-		<br/>
-		<br/>
-		<input type="submit" name="check" value="Check for updates" class="btn"/>&nbsp;
-		<input type="submit" name="upgrade" value="Update system" class="btn"/>
-	    </form>
-	    <form method="POST" case="check upgrade">
-		<input type="submit" name="cancel" value="Cancel" class="btn"/>
-	    </form>
-	    <form method="POST" case="waiting">
-		<input type="submit" name="continue" value="Continue" class="btn"/>
-	    </form>
+		    </a>
+		    <br/>
+		    <br/>
+		    <input type="submit" name="check" value="Check for updates" class="btn"/>&nbsp;
+		    <input type="submit" name="upgrade" value="Update system" class="btn"/>
+	        </div>
+	        <div case="check upgrade">
+		    <input type="submit" name="cancel" value="Cancel" class="btn"/>
+	        </div>
+	        <div case="waiting">
+		    <input type="submit" name="continue" value="Continue" class="btn"/>
+	        </div>
 	  </td>
 	</tr>
     </table>
+    </form>
   </body>
 </html>
