@@ -78,7 +78,7 @@
        (list-ref (string-cut str #\:) pos)))
 
 (define (pkg-size-label msg)
-  (size text (format #f "<b>~A</b>:~A" (_ "Required disk space") msg)))
+  (size text (format #f "~A:~A" (_ "Required disk space") msg)))
 
 (define (pkg-message-handler msg)
   (and-let* ((msg (cond-plistq 'message msg #f)))
@@ -112,22 +112,27 @@
 
 ;;; UI
 
-(gridbox columns "10;80;10"
-         ;;
-         (spacer)
-         (groupbox (_ "Select packages you want to install")
-		   (document:id packages (checklist
-					   (when clicked
-					     (let* ((num (packages current))
-						    (status (packages checklist-row-item num)))
-					       (and (check-pkg-license num status)
-						    (not (check-pkg-conflicts num status))
-						    (check-pkg-size)))))))
-         (spacer)
-         ;;
-         (spacer)
-         (document:id size (label (_ "Preparing...")))
-         (spacer))
+(gridbox
+  columns "10;80;10"
+
+  ;;
+  (spacer)
+  (label text (_ "Select packages you want to install:"))
+  (spacer)
+  ;;
+  (spacer)
+  (document:id packages (checklist
+			  (when clicked
+			    (let* ((num (packages current))
+				   (status (packages checklist-row-item num)))
+			      (and (check-pkg-license num status)
+				   (not (check-pkg-conflicts num status))
+				   (check-pkg-size))))))
+  (spacer)
+  ;;
+  (spacer)
+  (document:id size (label text (_ "Preparing...")))
+  (spacer))
                    
 
 ;;; Logic

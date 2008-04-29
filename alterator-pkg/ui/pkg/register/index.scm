@@ -25,25 +25,25 @@
 (gridbox columns "10;80;10"
          ;;
          (spacer)
-         (label (bold (_ "Additional disks")))
+         (label text (bold (_ "Additional disks")))
 	 (spacer)
 
          ;;
          (spacer)
-         (label (_ "If you have any additional CDs or DVDs for this distribution<br>
+         (label text (_ "If you have any additional CDs or DVDs for this distribution<br>
 please insert them one by one and press 'Add' button"))
          (spacer)
 
          ;;
          (spacer)
-         (document:id disk-list (listbox header (_ "Available disks")))
+         (document:id disk-list (listbox))
          (spacer)
          ;;
          (spacer)
          (hbox align "left"
-	       (document:id add-button (button (_ "Add") (when clicked (add-disk))))
+	       (document:id add-button (button text (_ "Add") (when clicked (add-disk))))
 	       (label "")
-	       (document:id del-button (button (_ "Remove") (when clicked (del-disk)))))
+	       (document:id del-button (button text (_ "Remove") (when clicked (del-disk)))))
          (spacer)
 	 )
 

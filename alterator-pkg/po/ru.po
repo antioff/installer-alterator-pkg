@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2008-04-10 17:18+0400\n"
+"POT-Creation-Date: 2008-04-29 13:11+0400\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -15,65 +15,130 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: ui/pkg/sources.scm:26
-msgid "<New source>"
-msgstr "<Новый источник>"
-
-#: ui/pkg/sources.scm:74
-msgid "Create"
-msgstr "Создать"
-
-#: ui/pkg/sources.scm:90 ui/pkg/sources.scm:229
-msgid "Change"
-msgstr "Изменить"
-
-#: ui/pkg/sources.scm:153
-msgid "Are you sure to remove this source?"
-msgstr "Вы действительно хотите удалить этот источник?"
-
-#: ui/pkg/sources.scm:173 ui/pkg/sources.scm:213 backend3/pkg-sources:158
-#: стандартный ввод:4 ввод:14
-msgid "URI"
-msgstr "Адрес"
-
-#: ui/pkg/sources.scm:174 ui/pkg/sources.scm:201 backend3/pkg-sources:157
-#: стандартный ввод:2 ввод:12
-msgid "Architecture"
-msgstr "Архитектура"
-
-#: ui/pkg/sources.scm:180
-msgid "Delete"
-msgstr "удалить"
-
-#: ui/pkg/sources.scm:191 стандартный ввод:11
-msgid "Active source"
-msgstr "Активный источник"
-
-#: ui/pkg/sources.scm:207 backend3/pkg-sources:156 стандартный
-#: ввод:3 ввод:13
-msgid "Signature"
-msgstr "Подпись"
-
-#: ui/pkg/sources.scm:219 backend3/pkg-sources:159 стандартный
-#: ввод:5 ввод:15
-msgid "Components"
-msgstr "Компоненты"
-
-#: ui/pkg/sources.scm:230 стандартный ввод:7
-msgid "Reset"
-msgstr "Сброс"
-
-#: ui/pkg/error.scm:7
+#: ui/pkg/error/index.scm:7
 msgid "Critical error during install"
 msgstr "Критическая ошибка установки"
 
-#: ui/pkg/error.scm:8 ui/pkg/cdrom.scm:12 ui/pkg/cdrom.scm:14
+#: ui/pkg/error/index.scm:8 ui/pkg/cdrom/index.scm:12
+#: ui/pkg/cdrom/index.scm:14
 msgid "Unknown"
 msgstr "Неизвестно"
 
-#: ui/pkg/error.scm:9 ui/pkg/cdrom.scm:15
+#: ui/pkg/error/index.scm:9 ui/pkg/cdrom/index.scm:15
 msgid "Press 'Next' button to continue"
 msgstr "Нажмите кнопку 'Далее' для продолжения"
+
+#: ui/pkg/sources/index.scm:26
+msgid "<New source>"
+msgstr "<Новый источник>"
+
+#: ui/pkg/sources/index.scm:74
+msgid "Create"
+msgstr "Создать"
+
+#: ui/pkg/sources/index.scm:90 ui/pkg/sources/index.scm:229
+msgid "Change"
+msgstr "Изменить"
+
+#: ui/pkg/sources/index.scm:153
+msgid "Are you sure to remove this source?"
+msgstr "Вы действительно хотите удалить этот источник?"
+
+#: ui/pkg/sources/index.scm:173 backend3/pkg-sources:158
+msgid "URI"
+msgstr "Адрес"
+
+#: ui/pkg/sources/index.scm:174 backend3/pkg-sources:157
+msgid "Architecture"
+msgstr "Архитектура"
+
+#: ui/pkg/sources/index.scm:180
+msgid "Delete"
+msgstr "удалить"
+
+#: ui/pkg/sources/index.scm:191 стандартный ввод:11
+msgid "Active source"
+msgstr "Активный источник"
+
+#: ui/pkg/sources/index.scm:199 стандартный ввод:2 ввод:12
+msgid "Architecture:"
+msgstr "Архитектура:"
+
+#: ui/pkg/sources/index.scm:205 стандартный ввод:3 ввод:13
+msgid "Signature:"
+msgstr "Подпись:"
+
+#: ui/pkg/sources/index.scm:211 стандартный ввод:4 ввод:14
+msgid "URI:"
+msgstr "Адрес:"
+
+#: ui/pkg/sources/index.scm:217 стандартный ввод:5 ввод:15
+msgid "Components:"
+msgstr "Компоненты:"
+
+#: ui/pkg/sources/index.scm:230 стандартный ввод:7
+msgid "Reset"
+msgstr "Вернуть"
+
+#: ui/pkg/license/index.scm:10
+msgid "License agreement"
+msgstr "Уведомление о правах"
+
+#: ui/pkg/license/index.scm:15
+msgid "This package has a non-free license that may restrict installation."
+msgstr "Данный пакет имеет лицензионные ограничения."
+
+#: ui/pkg/license/index.scm:20
+msgid "Please read the following license carefully:"
+msgstr "Пожалуйста, внимательно прочитайте текст:"
+
+#: ui/pkg/license/index.scm:30
+msgid "Install the package anyway?"
+msgstr "Установить данный пакет?"
+
+#: ui/pkg/license/index.scm:38
+msgid "Yes"
+msgstr "Да"
+
+#: ui/pkg/license/index.scm:39
+msgid "No"
+msgstr "Нет"
+
+#: ui/pkg/license/index.scm:46
+msgid "License file not found"
+msgstr "Файл лицензии не найден"
+
+#: ui/pkg/install/index.scm:62
+msgid "Acquiring packages..."
+msgstr "Получение пакетов..."
+
+#: ui/pkg/install/index.scm:68
+msgid "Installing packages..."
+msgstr "Установка пакетов..."
+
+#: ui/pkg/install/index.scm:81 ui/pkg/index.scm:134
+msgid "Preparing..."
+msgstr "Подготовка..."
+
+#: ui/pkg/register/index.scm:28 стандартный ввод:17
+msgid "Additional disks"
+msgstr "Дополнительные диски"
+
+#: ui/pkg/register/index.scm:33
+msgid ""
+"If you have any additional CDs or DVDs for this distribution<br>\n"
+"please insert them one by one and press 'Add' button"
+msgstr ""
+"Если у вас есть дополнительные CD или DVD диски для данного<br>\n"
+"дистрибутива пожалуйста вставьте их и нажмите кнопку 'Добавить'"
+
+#: ui/pkg/register/index.scm:44 стандартный ввод:16 ввод:20
+msgid "Add"
+msgstr "Добавить"
+
+#: ui/pkg/register/index.scm:46 стандартный ввод:21
+msgid "Remove"
+msgstr "Удалить"
 
 #: ui/pkg/index.scm:70
 #, lisp-format
@@ -92,101 +157,37 @@ msgstr "вычисление..."
 msgid "unable to calculate"
 msgstr "невозможно вычислить"
 
-#: ui/pkg/index.scm:118
-msgid "Select packages you want to install"
-msgstr "Выберите пакеты для установки"
+#: ui/pkg/index.scm:120
+msgid "Select packages you want to install:"
+msgstr "Выберите пакеты для установки:"
 
-#: ui/pkg/index.scm:129 ui/pkg/install.scm:81
-msgid "Preparing..."
-msgstr "Подготовка..."
-
-#: ui/pkg/index.scm:148
+#: ui/pkg/index.scm:153
 msgid "Please wait..."
 msgstr "Пожалуйста подождите"
 
-#: ui/pkg/cdrom.scm:11 backend3/pkg-upgrade:135
+#: ui/pkg/cdrom/index.scm:11 backend3/pkg-upgrade:135
 msgid "Please insert CDROM labeled as"
 msgstr "Пожалуйста вставьте CD/DVD диск "
 
-#: ui/pkg/cdrom.scm:13
+#: ui/pkg/cdrom/index.scm:13
 msgid "Into drive"
 msgstr "В привод"
 
-#: ui/pkg/upgrade.scm:47 стандартный ввод:26
+#: ui/pkg/upgrade/index.scm:47 стандартный ввод:26
 msgid "Check for updates"
 msgstr "Проверить наличие обновлений"
 
-#: ui/pkg/upgrade.scm:51 стандартный ввод:27
+#: ui/pkg/upgrade/index.scm:51 стандартный ввод:27
 msgid "Update system"
 msgstr "Обновить систему"
 
-#: ui/pkg/upgrade.scm:55 стандартный ввод:28
+#: ui/pkg/upgrade/index.scm:55 стандартный ввод:28
 msgid "Cancel"
 msgstr "Отмена"
 
-#: ui/pkg/upgrade.scm:59 стандартный ввод:29
+#: ui/pkg/upgrade/index.scm:59 стандартный ввод:29
 msgid "Continue"
 msgstr "Продолжить"
-
-#: ui/pkg/license.scm:10
-msgid "License agreement"
-msgstr "Уведомление о правах"
-
-#: ui/pkg/license.scm:16
-msgid ""
-"This package has a non-free license that may restrict installation.<br/"
-">Please read the following license carefully"
-msgstr ""
-"Данный пакет имеет лицензионные ограничения.<br/>Пожалуйста, внимательно "
-"прочитайте текст"
-
-#: ui/pkg/license.scm:27
-msgid "Install the package anyway?"
-msgstr "Установить данный пакет?"
-
-#: ui/pkg/license.scm:33
-msgid "Yes"
-msgstr "Да"
-
-#: ui/pkg/license.scm:34
-msgid "No"
-msgstr "Нет"
-
-#: ui/pkg/license.scm:41
-msgid "License file not found"
-msgstr "Файл лицензии не найден"
-
-#: ui/pkg/install.scm:62
-msgid "Acquiring packages..."
-msgstr "Получение пакетов..."
-
-#: ui/pkg/install.scm:68
-msgid "Installing packages..."
-msgstr "Установка пакетов..."
-
-#: ui/pkg/register.scm:28 стандартный ввод:17
-msgid "Additional disks"
-msgstr "Дополнительные диски"
-
-#: ui/pkg/register.scm:33
-msgid ""
-"If you have any additional CDs or DVDs for this distribution<br>\n"
-"please insert them one by one and press 'Add' button"
-msgstr ""
-"Если у вас есть дополнительные CD или DVD диски для данного<br>\n"
-"дистрибутива пожалуйста вставьте их и нажмите кнопку 'Добавить'"
-
-#: ui/pkg/register.scm:39
-msgid "Available disks"
-msgstr "Доступные диски"
-
-#: ui/pkg/register.scm:44 стандартный ввод:16 ввод:20
-msgid "Add"
-msgstr "Добавить"
-
-#: ui/pkg/register.scm:46 стандартный ввод:21
-msgid "Remove"
-msgstr "Удалить"
 
 #: backend3/pkg-register:62
 msgid "Please insert disk"
@@ -207,6 +208,14 @@ msgstr "Состояние"
 #: backend3/pkg-sources:155
 msgid "Type"
 msgstr "Тип"
+
+#: backend3/pkg-sources:156
+msgid "Signature"
+msgstr "Подпись"
+
+#: backend3/pkg-sources:159
+msgid "Components"
+msgstr "Компоненты"
 
 #: backend3/pkg-sources:167
 msgid "No signature"
@@ -317,8 +326,8 @@ msgid "Apply"
 msgstr "Применить"
 
 #: стандартный ввод:9
-msgid "Selected"
-msgstr "Выделенные"
+msgid "Selected:"
+msgstr "Выделенные:"
 
 #: стандартный ввод:10
 msgid "OK"

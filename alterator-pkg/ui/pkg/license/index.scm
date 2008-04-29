@@ -9,14 +9,17 @@ width 600
 height 400
 title (_ "License agreement")
 
-(gridbox columns "10;80;10"
+(gridbox columns "5;90;5"
 	 ;;
 	 (spacer)
-	 (label (string-append "<p><b>"
-			       (_ "This package has a non-free license that may restrict installation.<br/>Please read the following license carefully")
-			       "</b></p>"))
+	 (label text (_ "This package has a non-free license that may restrict installation."))
 	 (spacer)
-   
+
+	 ;;
+	 (spacer)
+	 (label text (_ "Please read the following license carefully:"))
+	 (spacer)
+
 	 ;;
 	 (spacer)
 	 (document:id license (textbox "<p></p>"))
@@ -24,14 +27,16 @@ title (_ "License agreement")
 
 	 ;;
 	 (spacer)
-	 (label (string-append "<b>" (_ "Install the package anyway?") "</b>"))
+	 (label text (_ "Install the package anyway?"))
 	 (spacer)
-   
+
+	 (label colspan 3)
+
 	 ;;
 	 (spacer)
-	 (hbox align "center"
-	       (button (_ "Yes") (when clicked (document:end #t)))
-	       (button (_ "No") (when clicked (document:end #f)))))
+	 (hbox align "left"
+	       (button text (_ "Yes") (when clicked (document:end #t)))
+	       (button text (_ "No") (when clicked (document:end #f)))))
 
 (document:root
   (when loaded

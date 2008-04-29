@@ -177,7 +177,7 @@
 	;;
 	(spacer)
 	(document:id delete-button
-	   (button (_ "Delete") colspan 2 align "left"))
+	   (button text (_ "Delete") colspan 2 align "left"))
 	(spacer)
 
 	;;
@@ -188,46 +188,46 @@
 	;;
 	(spacer)
 	(spacer)
-	(document:id source-active (checkbox (_ "Active source")))
+	(document:id source-active (checkbox text (_ "Active source")))
 	(spacer)
 
 	;;
-	(spacer)
-	(label "" colspan 2)
-	(spacer)
+	(label colspan 4)
 	
 	;;
 	(spacer)
-	(label (_ "Architecture") align "right")
+	(label text (_ "Architecture:") align "right")
 	(document:id source-arch (combobox))
 	(spacer)
 
 	;;
 	(spacer)
-	(label (_ "Signature") align "right")
+	(label text (_ "Signature:") align "right")
 	(document:id source-sign (combobox))
 	(spacer)
 
 	;;
 	(spacer)
-	(label (_ "URI") align "right")
-	(document:id source-uri (edit ""))
+	(label text (_ "URI:") align "right")
+	(document:id source-uri (edit))
 	(spacer)
 
 	;;
 	(spacer)	
-	(label (_ "Components") align "right")
-	(document:id source-components (edit ""))
+	(label text (_ "Components:") align "right")
+	(document:id source-components (edit))
 	(spacer)
-	
+
+	;;
+	(label colspan 4)
+
 	;;
 	(spacer)
 	(spacer)
-	(gridbox
-	   columns "50;50"
-	   align "right"
-	   (document:id apply-button (button (_ "Change")))
-	   (document:id reset-button (button (_ "Reset"))))
+	(hbox
+	   align "left"
+	   (document:id apply-button (button text (_ "Change")))
+	   (document:id reset-button (button text (_ "Reset"))))
 	(spacer))
 
 ;;; Logic

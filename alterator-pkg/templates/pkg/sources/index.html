@@ -31,13 +31,13 @@
 	  </tbody>
 	</table>
       </div>
-      <span translate="_">Selected</span>
+      <span translate="_">Selected:</span>
       <select name="action" optionlist="avail_action"/>
       <input type="submit" value="OK" class="btn"/>
     </form>
     <hr/>
     <form method="POST" action="?action=new">
-      <table>
+      <table class="form-table">
         <tr>
           <td>&nbsp;</td>
           <td><input type="checkbox" name="bstate"/><span translate="_">Active source</span></td>
@@ -46,19 +46,19 @@
           <td colspan="2">&nbsp;</td>
         </tr>
         <tr>
-          <td align="right"><span translate="_">Architecture</span></td>
+          <td><span translate="_">Architecture:</span></td>
           <td><select name="arch" optionlist="avail_arch"/></td>
         </tr>
         <tr>
-          <td align="right"><span translate="_">Signature</span></td>
+          <td><span translate="_">Signature:</span></td>
           <td><select name="sign" optionlist="avail_sign"/></td>
         </tr>
         <tr>
-          <td align="right"><span translate="_">URI</span></td>
+          <td><span translate="_">URI:</span></td>
           <td><input type="text" name="uri" size="60" class="text"/></td>
         </tr>
         <tr>
-          <td align="right"><span translate="_">Components</span></td>
+          <td><span translate="_">Components:</span></td>
           <td><input type="text" name="components" size="60" class="text"/></td>
         </tr>
       </table>

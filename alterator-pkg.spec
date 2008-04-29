@@ -18,6 +18,7 @@ Group: System/Configuration/Other
 Requires: alterator-notes >= 1.0-alt3
 Requires: alterator >= 3.0 alterator-sh-functions libshell
 Requires: apt > 0.5.15lorg2-alt13
+Conflicts: alterator-menu < 0.3-alt5
 
 Provides: alterator-apt = %version
 Obsoletes: alterator-apt
@@ -29,16 +30,11 @@ BuildPreReq: alterator >= 3.1 alterator-fbi >= 0.16-alt2
 # Automatically added by buildreq on Mon Jul 11 2005 (-bi)
 BuildRequires: alterator
 
+Provides: %name-tools = %version
+Obsoletes: %name-tools
+
 %description
 additional package installation
-
-%package tools
-Summary: helpers to work with pkg profiles
-License: GPL
-Group: System/Configuration/Other
-
-%description tools
-helpers to work with pkg profiles
 
 %prep
 %setup -q
@@ -60,13 +56,12 @@ helpers to work with pkg profiles
 %_datadir/%name
 %_alterator_backend3dir/*
 
-%files tools
-%_bindir/*
-
 %changelog
 * Tue Apr 29 2008 Stanislav Ievlev <inger@altlinux.org> 1.1-alt1
 - update for new case-form algo
 - improve ui files layout
+- improve ui according alterator HIG
+- drop tools subpackage
 
 * Thu Apr 10 2008 Stanislav Ievlev <inger@altlinux.org> 1.0-alt2
 - fix checkbox usage
