@@ -155,7 +155,6 @@
 
 	          ;;update cache
                   (woo-write "/pkg-update")
-                  (woo-write "/autoinstall/pkg-update")
 
 	          (make-pkg-lists pkg-groups)
 	          (make-pkg-conflicts pkg-groups)
