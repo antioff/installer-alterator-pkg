@@ -82,6 +82,7 @@ make_apt()
 	    stderr_handler &
 	    echo "n"|apt-get --simple-output install --manifest "$tmpfile" 2>"$errpipe" || rc=$?
 	fi
+	rm -f "$tmpfile"
 	echo "pkg-size:finish:$rc"
 }
 

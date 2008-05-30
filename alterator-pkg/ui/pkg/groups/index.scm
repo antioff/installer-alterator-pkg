@@ -1,6 +1,11 @@
 (document:surround "/std/frame")
 (document:envelop with-translation _ "alterator-pkg")
 
+(document:envelop with-container-presentations
+                  ((checklist '/pkg/checklist)))
+
+(document:envelop with-attributes (checklist-rows checklist-active-rows (checklist-row-item 2)
+                                   checklist-policy checklist-append-row))
 
 ;;; Features
 
@@ -133,7 +138,7 @@
   (spacer)
   (document:id size (label text (_ "Preparing...")))
   (spacer))
-                   
+
 
 ;;; Logic
 
@@ -141,6 +146,8 @@
                       (or (null? (cell-ref *pkg-lists*))
 		          (begin (frame:replace "/pkg/install" 'lists (pkg-install-list))
 		                 'cancel))))
+
+(frame:on-back (thunk (remove-pkg-size)))
 
 (document:root
  (when loaded

@@ -93,6 +93,7 @@ make_apt()
 	    stderr_handler &
 	    apt-get --simple-output install --manifest "$tmpfile"  2>"$errpipe" || rc=$?
 	fi
+	rm -f "$tmpfile"
 	echo "pkg-install:finish:$rc"
 }
 

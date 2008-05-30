@@ -2,7 +2,7 @@
 
 Name: alterator-pkg
 Version: 1.2
-Release: alt1
+Release: alt2
 
 %add_findreq_skiplist %_datadir/install2/preinstall.d/*
 
@@ -25,7 +25,7 @@ Obsoletes: alterator-apt
 
 Conflicts: alterator-fbi < 2.2-alt5
 
-BuildPreReq: alterator >= 3.1 alterator-fbi >= 0.16-alt2
+BuildPreReq: alterator >= 3.1 alterator-fbi >= 0.16-alt2, alterator-l10n
 
 # Automatically added by buildreq on Mon Jul 11 2005 (-bi)
 BuildRequires: alterator
@@ -57,6 +57,12 @@ additional package installation
 %_alterator_backend3dir/*
 
 %changelog
+* Fri May 30 2008 Stanislav Ievlev <inger@altlinux.org> 1.2-alt2
+- use own checklist widget description
+- improve tempfile cleanup
+- finally rename /pkg -> /pkg/groups
+- join to common translation database
+
 * Thu May 22 2008 Stanislav Ievlev <inger@altlinux.org> 1.2-alt1
 - rename /pkg -> /pkg/groups
 - add help for pkg-groups

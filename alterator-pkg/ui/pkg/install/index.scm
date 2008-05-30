@@ -74,7 +74,7 @@
 
 ;;; UI
 
-(frame:on-back (thunk (frame:replace "/pkg") 'cancel))
+(frame:on-back (thunk (frame:replace "/pkg/groups") 'cancel))
 
 (vbox max-height 150
 	(spacer)
