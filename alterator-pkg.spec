@@ -1,8 +1,8 @@
 %define _altdata_dir %_datadir/alterator
 
 Name: alterator-pkg
-Version: 1.2
-Release: alt2
+Version: 1.3
+Release: alt1
 
 %add_findreq_skiplist %_datadir/install2/preinstall.d/*
 
@@ -57,6 +57,9 @@ additional package installation
 %_alterator_backend3dir/*
 
 %changelog
+* Fri Jun 06 2008 Stanislav Ievlev <inger@altlinux.org> 1.3-alt1
+- replace old checklist with common checklistbox
+
 * Fri May 30 2008 Stanislav Ievlev <inger@altlinux.org> 1.2-alt2
 - use own checklist widget description
 - improve tempfile cleanup
