@@ -25,7 +25,7 @@ function langlist_find()
 
 function do_output()
 {
-    if (fname) print fname,required,list,conflicts,license,langlist_find();
+    if (fname) print fname,required,list,conflicts,langlist_find();
 }
 
 function do_reset()
@@ -34,7 +34,6 @@ function do_reset()
     required="no";
     list="notfound";
     conflicts="notfound";
-    license="notfound";
     for(i in name) delete name[i];
 }
 
@@ -43,7 +42,6 @@ BEGIN { FS="[[:space:]]*=[[:space:]]*"; OFS="\t"; langlist_init(); do_reset() }
 /^X-Alterator-PackageList[[:space:]]*=/ { list=$2 }
 /^X-Alterator-Conflicts[[:space:]]*=/ { conflicts=$2 }
 /^X-Alterator-Required[[:space:]]*=/ { required=$2 }
-/^X-Alterator-License[[:space:]]*=/ { license=$2 }
 
 /^Name[[:space:]]*=/ { name["en_US"]=$2; }
 /^Name\[[a-zA-Z_]+\][[:space:]]*=/  { name[gensub(/Name\[([^\]]+)\]/,"\\1","",$1)]=$2; }

@@ -71,20 +71,6 @@
 		       (format #f (_ "Has conflict with ~S") (pkg-conflicts-name c-num)))
 		     #t)))))
 
-;;; Features: License
-(define *pkg-licenses* (make-cell '()))
-
-(define (make-pkg-licenses pkg-groups)
-  (cell-set! *pkg-licenses* (map (lambda(x) (woo-get-option x 'license)) pkg-groups)))
-
-(define (pkg-license-name num)
-  (list-ref (cell-ref *pkg-licenses*) num))
-
-(define (check-pkg-license num)
-  (let ((name (pkg-license-name num)))
-    (or (string-null? name)
-	(document:popup "/pkg/license" 'name name))))
-
 ;;; Features: Disk usage
 
 (define (string-prefix-at-pos str prefix pos)
@@ -140,7 +126,7 @@
 			  (when selected
 			    (let ((num (checklistbox-current)))
 			      (cond
-				(num (if (and (check-pkg-license num) (check-pkg-conflicts num))
+				(num (if (check-pkg-conflicts num)
 				       (begin (checklistbox-update-current) (check-pkg-size))
 				       (checklistbox-revert-current)))
 				(else (begin (checklistbox-update-current) (check-pkg-size))))))))
@@ -175,10 +161,8 @@
 
 	      (make-pkg-lists pkg-groups)
 	      (make-pkg-conflicts pkg-groups)
-	      (make-pkg-licenses pkg-groups)
 	      (make-pkg-size)
 	      (packages checklist-rows (map label+required pkg-groups))
 	      (check-pkg-size)
 
 	      (splash-message ""))))))))
-

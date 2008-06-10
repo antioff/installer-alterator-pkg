@@ -37,13 +37,12 @@ print_notfound()
 print_directory()
 {
     local IFS='	'
-    while read id required lists conflicts license name; do
-	printf '("%s" required %s lists "%s" conflicts "%s" license "%s" label "%s")\n' \
+    while read id required lists conflicts name; do
+	printf '("%s" required %s lists "%s" conflicts "%s" label "%s")\n' \
 	    "$id" \
 	    "$(print_required "$required")" \
 	    "$(print_notfound $lists)" \
 	    "$(print_notfound $conflicts)" \
-	    "$(print_notfound $license)" \
 	    "$name"
     done
 }

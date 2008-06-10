@@ -2,7 +2,7 @@
 
 Name: alterator-pkg
 Version: 1.3
-Release: alt1
+Release: alt2
 
 %add_findreq_skiplist %_datadir/install2/preinstall.d/*
 
@@ -57,6 +57,9 @@ additional package installation
 %_alterator_backend3dir/*
 
 %changelog
+* Tue Jun 10 2008 Stanislav Ievlev <inger@altlinux.org> 1.3-alt2
+- remove support for groups with licenses
+
 * Fri Jun 06 2008 Stanislav Ievlev <inger@altlinux.org> 1.3-alt1
 - replace old checklist with common checklistbox
 
