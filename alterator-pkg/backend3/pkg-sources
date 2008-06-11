@@ -1,252 +1,283 @@
 #!/bin/sh
 
 po_domain="alterator-pkg"
+datadir=/etc/alterator/pkg-sources/
+sourcelist="/etc/apt/sources.list /etc/apt/sources.list.d/*"
 
-sources_list="/etc/apt/sources.list /etc/apt/sources.list.d"
-vendors_list="/etc/apt/vendors.list /etc/apt/vendors.list.d"
-
-sp='[[:space:]]'
-nsp='[^[:space:]]'
-br='	'
-
-#turn off auto expansion
-set -f
+uri_re='^\(ftp\|http\|file\)://[a-zA-Z0-9._-/]\+$'
+prefix_re="[[:space:]]*rpm[[:space:]]\+\([^[:space:]]\+[[:space:]]\+\)\?"
+base_re="$prefix_re\([^[:space:]]\+\)"
+all_re="^#\?$base_re"
 
 . alterator-sh-functions
+. shell-quote
 
-escape_string()
+### desktop-like files
+desktop_awk()
 {
-    sed -e 's,_,_5f,g' \
-        -e 's,/,_2f,g' \
-        -e 's, ,_20,g' \
-        -e "s,$br,_09,g" \
-        -e 's,:,_3a,g' \
-	-e 's,?,_3f,g' \
-	-e 's,&,_26,g' \
-	-e 's,=,_3d,g'
+    awk -f /usr/share/alterator-menu/desktop.awk \
+	-v lang="$in_language" \
+	"$@"
 }
 
-quote_string()
+desktop_list()
 {
-    sed -e 's,[][)(.^$|/\\+?*-],\\&,g'
+    find $datadir -name '*.desktop'
 }
 
-unescape_string()
+desktop_first()
 {
-    sed -e 's,_3a,:,g' \
-	-e "s,_09,$br,g" \
-	-e 's,_20, ,g' \
-	-e 's,_2f,/,g' \
-	-e 's,_5f,_,g' \
-	-e 's,_3f,?,g' \
-	-e 's,_26,&,g' \
-	-e 's,_3d,=,g'
+    local v="$(desktop_list|head -n1)"
+    v="${v##*/}"
+    echo "${v%.desktop}"
 }
 
-parse_source()
+### uri work
+
+decode_uri()
 {
-    sed -r\
-    -e '\,#* *rpm,!d' \
-    -e '\,^[[:space:]]*$,d'|
-    while read -r line; do
-	if printf %s "$line" |egrep -qs "(rpm|rpm-src)($sp+\[([^]]+)\])?$sp+cdrom:"; then #skip cdrom
-	    continue
-	elif printf %s "$line" |egrep -qs "^(#+)?$sp*rpm-src$sp+"; then #skip sources
-	    continue
-	else
-	    printf %s\\n "$line" |sed -r "s,^(#+)?$sp*rpm($sp+\[([^]]+)\])?$sp+($nsp+)$sp+($nsp+)$sp+(.+)\$,\"\1\"$br\"\3\"$br\4$br\5$br\6,"
-	fi
+    echo "$1"|
+	sed \
+	    -e 's,%20, ,g'
+}
+
+has_uri()
+{
+    local pattern="$pattern";shift
+
+    local OLD_IFS="$IFS"
+    local IFS=";"
+
+    for i in $pattern; do
+	    IFS="$OLD_IFS"
+	    local postfix="$(decode_uri "$i")"
+	    grep -qs "$all_re$(quote_sed_regexp "$postfix")\$" $sourcelist || return 1
+    done
+    return 0
+}
+
+has_uri1()
+{
+    local pattern="$1";shift
+    local new_uri="$1";shift
+    local postfix="$(decode_uri "${pattern##*;}")"
+
+    postfix="$(quote_sed_regexp "$postfix")"
+    new_uri="$(quote_sed_regexp "$new_uri")"
+
+    grep -qs "^#\?$prefix_re$new_uri$postfix\$" $sourcelist
+}
+
+add_uri()
+{
+    local pattern="$1";shift
+    local new_uri="$1";shift
+
+    [ -n "${new_uri##/*}" ] || new_uri="file://$new_uri"
+
+    if echo "$new_uri"|grep -qvs "$uri_re"; then
+	write_error "`_ "Invalid or unsupported protocol. Should be http, ftp or file"`"
+	return 1
+    elif has_uri1 "$pattern" "$new_uri"; then
+	write_error "`_ "Same source already exists"`"
+	return 1
+    fi
+
+    local IFS=";"
+    for i in $pattern; do
+	local postfix="$(decode_uri "$i")"
+	printf '#rpm %s%s\n' "$new_uri" "$postfix" >>/etc/apt/sources.list
+    done
+
+    return 0
+}
+
+delete_uri()
+{
+    local pattern="$1";shift
+    local uri="$(quote_sed_regexp "$1")";shift
+
+    local OLD_IFS="$IFS"
+    local IFS=";"
+
+    for i in $pattern; do
+	    IFS="$OLD_IFS"
+	    local postfix="$(decode_uri "$i")"
+	    postfix="$(quote_sed_regexp "$postfix")"
+
+	    sed "/^#\?$prefix_re$uri$postfix\$/ d" -i $sourcelist
     done
 }
 
-print_source()
+off_uri()
 {
-    local IFS="$br"
-    while read state sign uri arch components;do
-	if [ "$state" = '""' ] ;then
-	    state="on"
-	    bstate='#t'
-	else
-	    state="off"
-	    bstate='#f'
-	fi
+    local pattern="$1";shift
 
-	printf '("%s" state "%s" bstate %s sign %s uri "%s" arch "%s" components "%s")\n' \
-		"$(printf "%s$br%s$br%s" "$uri" "$arch" "$components"|escape_string)" \
-		"$state" "$bstate" \
-		"$sign" "$uri" "$arch" "$components"
+    local OLD_IFS="$IFS"
+    local IFS=";"
+
+    for i in $pattern; do
+	    IFS="$OLD_IFS"
+	    local postfix="$(decode_uri "$i")"
+	    postfix="$(quote_sed_regexp "$postfix")"
+	    sed "s/^$base_re$postfix\$/#rpm \1\2$postfix/" -i $sourcelist
     done
 }
 
-print_source2()
+on_uri()
 {
-    local IFS="$br"
-    while read state sign uri arch components;do
-	[ "$state" = '""' ] && bstate='#t' || bstate='#f'
+    local pattern="$1";shift
+    local new_uri="$1";shift
+    new_uri="$(quote_sed_regexp "$new_uri")"
 
-	printf 'sign %s uri "%s" arch "%s" components "%s" bstate %s\n' \
-	    "$sign" "$uri" "$arch" "$components" "$bstate"
+    local OLD_IFS="$IFS"
+    local IFS=";"
+
+    for i in $pattern; do
+	    IFS="$OLD_IFS"
+	    local postfix="$(decode_uri "$i")"
+	    postfix="$(quote_sed_regexp "$postfix")"
+	    sed "s/^#$prefix_re$new_uri$postfix\$/rpm \1$new_uri$postfix/" -i $sourcelist
     done
 }
 
-print_arch()
+read_uri()
 {
-    echo "$in__objects"|
-    unescape_string|
-	(
-	    IFS="$br"
-	    read -r type uri arch components
-	    if [ "${uri#cdrom:}" = "$uri" ]; then
-		for i in noarch i386 i586 i686 x86_64;do
-		    printf '("%s")' "$i"
-		done
-	    else
-		printf '("%s")' "$arch"
-	    fi
-	)
+    local pattern="$1";shift
+    local postfix="$(decode_uri ${pattern##*;})" #use only one pattern
+    local v="$(sed -n "s/^$base_re$(quote_sed_regexp "$postfix")\$/\2/p" $sourcelist|head -n1)" #"
+
+    [ -n "$v" ] || v="inactive"
+    echo "$v"
 }
 
-regex_source()
+list_uri()
 {
-    printf "$sp*rpm($sp+\[([^]]+)\])?$sp+%s$sp+%s$sp+%s\n" "$@"
+    local pattern="$1";shift
+    local postfix="$(decode_uri ${pattern##*;})" #use only one pattern
+
+    sed -n "s/$all_re$(quote_sed_regexp "$postfix")\$/\2/p" $sourcelist
 }
 
-regex_source2()
+### list/read
+
+
+write_repository_item()
 {
-    local key="${in_key:-$in__objects}"
-    local IFS="$br"
-    echo "$key"|
-	unescape_string|
-	quote_string |
-	(read -r uri arch components
-         regex_source "$uri" "$arch" "$components")
+    local name="$1";shift
+    local label="$1";shift
+    local pattern="$1";shift
+
+    has_uri "$pattern" || continue
+
+    local uri="$(read_uri "$pattern")"
+
+    [ "$uri" != "inactive" ] || uri="`_ "inactive"`"
+
+    printf '(name "%s" label "%s" uri "%s")' "$name" "$label" "$uri"
 }
 
-regex_process()
+list_repository()
 {
-    find $sources_list \
-	-type f \
-	-name '*.list' \
-	-exec sed -i -r "$1" \{\} \+
+    desktop_list|
+	while read i; do
+	local name="${i%%.desktop}"
+	desktop_awk "$i"|
+	    (read weight pattern help icon description; write_repository_item "${name##*/}" "$description" "$pattern")
+    done
 }
 
-parse_vendor()
+
+list_mirror()
 {
-    awk 'BEGIN { RS="simple-key"; }
-	/Name/ && ! /Group/ {  if ($1 == "") next;
-			       name=gensub(/"/, "", "g", $1);
-			       desc=gensub(/.+Name[[:blank:]]+"([^"]+)".+$/, "\\1", "", $0);
-    			       printf "(\"%s\" label \"(%s) %s\")\n",name,name,desc;
-	}' $*
+    [ -f "$datadir/$1.desktop" ] || return
+
+    write_enum_item "inactive" "`_ "inactive"`"
+    desktop_awk "$datadir/$1.desktop"|
+	(read weight pattern help icon description;
+	    list_uri "$pattern"|write_enum_item)
 }
 
+read_mirror()
+{
+    [ -f "$datadir/$1.desktop" ] || return;
+
+    desktop_awk "$datadir/$1.desktop"|
+	(read weight pattern help icon description;
+	    write_string_param label "$description"
+	    write_string_param uri "$(read_uri "$pattern")")
+}
+
+write_mirror()
+{
+    local name="$1";shift
+    local new_uri="$1";shift
+
+    [ -n "$name" -a -n "$new_uri" ] || return
+    [ -f "$datadir/$name.desktop" ] || return
+
+    desktop_awk "$datadir/$name.desktop"|
+	(read weight pattern help icon description;
+	 off_uri "$pattern"
+	 [ "$new_uri" = "inactive" ] || on_uri "$pattern" "$new_uri")
+}
+
+new_mirror()
+{
+    local name="$1";shift
+    local new_uri="$1";shift
+
+    [ -n "$name" -a -n "$new_uri" ] || return
+    [ -f "$datadir/$name.desktop" ] || return
+
+    desktop_awk "$datadir/$name.desktop"|
+	(read weight pattern help icon description;
+	 add_uri "$pattern" "$new_uri")
+}
+
+delete_mirror()
+{
+    local name="$1";shift
+    local uri="$1";shift
+
+    [ "$uri" != "inactive" ] || return
+
+    [ -n "$name" -a -n "$uri" ] || return
+    [ -f "$datadir/$name.desktop" ] || return
+
+    desktop_awk "$datadir/$name.desktop"|
+	(read weight pattern help icon description;
+	 delete_uri "$pattern" "$uri")
+}
 
 on_message()
 {
 	case "$in_action" in
-		constraints)
-			echo '('
-			if [ "$in_orig_action" = "new" ]; then
-				req="#t"
-			else
-				req="#f"
-			fi
-			printf 'state (label "%s")' "`_ "State"`"
-			printf 'type (label "%s")' "`_ "Type"`"
-			printf 'sign (label "%s")' "`_ "Signature"`"
-			printf 'arch (label "%s")' "`_ "Architecture"`"
-			printf 'uri (required %s label "%s")' "$req" "`_ "URI"`"
-			printf 'components (required %s label "%s")' "$req" "`_ "Components"`"
-			echo ')'
-			;;
 		list)
+			[ -n "$in_name" ] || in_name="$(desktop_first)"
 			echo '('
-			case "${in__objects##*/}" in
-			    avail_sign)
-				local list=
-				printf '("none" label "%s")' "`_ "No signature"`"
-				find $vendors_list \
-					-type f \
-					-name '*.list' | 
-				while read list ; do
-				    parse_vendor "$list"
-				done
-				;;
-			    avail_arch)
-				print_arch
-				;;
-			    avail_action)
-				printf '("enable" label "%s")' "`_ "enable"`"
-				printf '("disable" label "%s")' "`_ "disable"`"
-				printf '("delete" label "%s")' "`_ "delete"`"
-				;;
-			    *)
-				LANG=C
-				find $sources_list \
-					-type f \
-					-name '*.list' \
-					-exec sort -rb \{\} \+|
-				    parse_source|
-				    sort -k1,1 -k3,3|
-				    print_source
-				;;
+			case "${in__objects}" in
+			    avail_repository) list_repository;;
+			    avail_mirror) [ -n "$in_name" ] && list_mirror "$in_name" ;;
 			esac
 			echo ')'
 			;;
-		new)
-			local re="$(regex_source "$in_uri" "$in_arch" "$in_components")"
-			local comment=
-			if [ -z "$in_components" ];then
-			    write_error "`_ "Empty components"`"
-			elif echo "$in_uri"| egrep -qsv '^(http|ftp|file):';then
-			    write_error "`_ "Invalid or unsupported protocol. Should be http, ftp or file"`"
-			elif egrep -qs -r "^(#+)?$re" $sources_list;then
-			    write_error "`_ "Same source already in list"`"
-			else
-			    [ "$in_sign" = "none" ] && in_sign="" || in_sign=" [$in_sign]"
-			    test_bool "$in_bstate" || comment='#'
-
-			    echo "${comment}rpm$in_sign $in_uri $in_arch $in_components" >>/etc/apt/sources.list
-			    write_nop
-			fi
-			;;
 		read)
+			[ -n "$in_name" ] || in_name="$(desktop_first)"
 			echo '('
-			if [ -n "$in_key" -o "$in__objects" != "/" ];then
-			    egrep -hr "^(#+)?$(regex_source2)" $sources_list|
-				head -n1|
-				parse_source |
-				print_source2
-			fi
+			write_string_param name "$in_name"
+			[ -n "$in_name" ] && read_mirror "$in_name"
 			echo ')'
-		    ;;
+			;;
 		write)
-			if [ -n "$in_key" -o "$in__objects" != "/" ];then
-			    local re="$(regex_source2)"
-			    [ "$in_sign" = "none" ] && in_sign="" || in_sign=" [$in_sign]"
-			    regex_process "s,^(#+)?$re,\1rpm$in_sign $in_uri $in_arch $in_components,"
+			if test_bool "$in_new"; then
+			    new_mirror "$in_name" "$in_new_uri" || return
+			elif test_bool "$in_delete"; then
+			    delete_mirror "$in_name" "$in_uri"
+			else
+			    write_mirror "$in_name" "$in_uri"
 			fi
-			write_nop
-			;;
-		delete)
-			if [ -n "$in_key" -o "$in__objects" != "/" ];then
-			    local re="$(regex_source2)"
-			    regex_process "\,^(#+)?$re, d"
-			fi
-			write_nop
-			;;
-		enable)
-			if [ -n "$in_key" -o "$in__objects" != "/" ];then
-			    local re="$(regex_source2)"
-			    regex_process "s,^#+($re),\1,"
-			fi
-			write_nop
-			;;
-		disable)
-			if [ -n "$in_key" -o "$in__objects" != "/" ];then
-			    local re="$(regex_source2)"
-			    regex_process "s,^($re),#\1,"
-			fi
+
 			write_nop
 			;;
 		*)

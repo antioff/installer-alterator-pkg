@@ -1,8 +1,8 @@
 %define _altdata_dir %_datadir/alterator
 
 Name: alterator-pkg
-Version: 1.3
-Release: alt2
+Version: 1.4
+Release: alt1
 
 %add_findreq_skiplist %_datadir/install2/preinstall.d/*
 
@@ -41,12 +41,14 @@ additional package installation
 
 %build
 %make_build
+subst -p "s/@arch@/$RPM_ARCH/g" pkg-sources/*.desktop
 
 %install
 %makeinstall HTMLROOT=%buildroot%_var/www/
 %find_lang %name
 
 %files -f %name.lang
+%_sysconfdir/alterator/pkg-sources
 %_datadir/alterator/applications/*
 %_datadir/alterator/design/*/*
 %_datadir/alterator/templates/*
@@ -57,6 +59,10 @@ additional package installation
 %_alterator_backend3dir/*
 
 %changelog
+* Wed Jun 11 2008 Stanislav Ievlev <inger@altlinux.org> 1.4-alt1
+- rewrite pkg-sources ui (qt)
+- finally remove /pkg/license
+
 * Tue Jun 10 2008 Stanislav Ievlev <inger@altlinux.org> 1.3-alt2
 - remove support for groups with licenses
 

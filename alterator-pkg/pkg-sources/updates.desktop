@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Icon=sisyphus
+Terminal=false
+Name=ALT Linux 4.1 (updates)
+Name[ru]=ALT Linux 4.1 (обновления)
+X-Alterator-URI=/updates/4.1%20@arch@%20updates

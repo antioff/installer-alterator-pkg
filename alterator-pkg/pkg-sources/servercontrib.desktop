@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Icon=sisyphus
+Terminal=false
+Name=ALT Linux 4.1 Server (main)
+Name[ru]=ALT Linux 4.1 Server (с дополнениями)
+X-Alterator-URI=/4.1/Server/current%20@arch@%20main%20contrib

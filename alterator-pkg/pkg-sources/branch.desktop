@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Icon=sisyphus
+Terminal=false
+Name=ALT Linux 4.1 (stable branch)
+Name[ru]=ALT Linux 4.1 (стабильная ветка)
+X-Alterator-URI=/4.1/branch%20@arch@%20classic;/4.1/branch%20noarch%20classic
