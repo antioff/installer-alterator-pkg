@@ -2,7 +2,7 @@
 
 Name: alterator-pkg
 Version: 1.4
-Release: alt2
+Release: alt3
 
 %add_findreq_skiplist %_datadir/install2/preinstall.d/*
 
@@ -59,6 +59,9 @@ subst -p "s/@arch@/$RPM_ARCH/g" pkg-sources/*.desktop
 %_alterator_backend3dir/*
 
 %changelog
+* Wed Jun 11 2008 Stanislav Ievlev <inger@altlinux.org> 1.4-alt3
+- fix backend: add empty url
+
 * Wed Jun 11 2008 Stanislav Ievlev <inger@altlinux.org> 1.4-alt2
 - update translations
 - use single module.mak

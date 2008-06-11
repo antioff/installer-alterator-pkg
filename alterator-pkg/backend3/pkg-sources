@@ -190,7 +190,7 @@ list_repository()
 
 list_mirror()
 {
-    [ -f "$datadir/$1.desktop" ] || return
+    [ -f "$datadir/$1.desktop" ] || return 0
 
     write_enum_item "inactive" "`_ "inactive"`"
     desktop_awk "$datadir/$1.desktop"|
@@ -200,7 +200,7 @@ list_mirror()
 
 read_mirror()
 {
-    [ -f "$datadir/$1.desktop" ] || return;
+    [ -f "$datadir/$1.desktop" ] || return 0
 
     desktop_awk "$datadir/$1.desktop"|
 	(read weight pattern help icon description;
@@ -213,8 +213,8 @@ write_mirror()
     local name="$1";shift
     local new_uri="$1";shift
 
-    [ -n "$name" -a -n "$new_uri" ] || return
-    [ -f "$datadir/$name.desktop" ] || return
+    [ -n "$name" -a -n "$new_uri" ] || return 0
+    [ -f "$datadir/$name.desktop" ] || return 0
 
     desktop_awk "$datadir/$name.desktop"|
 	(read weight pattern help icon description;
@@ -227,8 +227,8 @@ new_mirror()
     local name="$1";shift
     local new_uri="$1";shift
 
-    [ -n "$name" -a -n "$new_uri" ] || return
-    [ -f "$datadir/$name.desktop" ] || return
+    [ -n "$name" -a -n "$new_uri" ] || return 0
+    [ -f "$datadir/$name.desktop" ] || return 0
 
     desktop_awk "$datadir/$name.desktop"|
 	(read weight pattern help icon description;
@@ -240,10 +240,10 @@ delete_mirror()
     local name="$1";shift
     local uri="$1";shift
 
-    [ "$uri" != "inactive" ] || return
+    [ "$uri" != "inactive" ] || return 0
 
-    [ -n "$name" -a -n "$uri" ] || return
-    [ -f "$datadir/$name.desktop" ] || return
+    [ -n "$name" -a -n "$uri" ] || return 0
+    [ -f "$datadir/$name.desktop" ] || return 0
 
     desktop_awk "$datadir/$name.desktop"|
 	(read weight pattern help icon description;
@@ -271,7 +271,7 @@ on_message()
 			;;
 		write)
 			if test_bool "$in_new"; then
-			    new_mirror "$in_name" "$in_new_uri" || return
+			    new_mirror "$in_name" "$in_new_uri" || return 0
 			elif test_bool "$in_delete"; then
 			    delete_mirror "$in_name" "$in_uri"
 			else
