@@ -4,7 +4,6 @@ Terminal=false
 Categories=X-Alterator-Pkg
 Icon=pkg-register
 Name=Additional disks
-Name[ru]=Дополнительные диски
 X-Alterator-URI=/pkg/register
 X-Alterator-Help=pkg-register
 X-Alterator-Weight=0

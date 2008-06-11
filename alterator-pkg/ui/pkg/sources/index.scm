@@ -48,7 +48,7 @@
 	 (document:id repositories
 		      (listbox columns 2
 			       colspan 2
-			       header (vector (_ "Name") (_ "URI"))
+			       header (vector (_ "Repository") (_ "URI"))
 			       (when selected (read-repository))))
 	 ;;
 	 (hbox

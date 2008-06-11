@@ -2,7 +2,7 @@
 
 Name: alterator-pkg
 Version: 1.4
-Release: alt1
+Release: alt2
 
 %add_findreq_skiplist %_datadir/install2/preinstall.d/*
 
@@ -25,7 +25,7 @@ Obsoletes: alterator-apt
 
 Conflicts: alterator-fbi < 2.2-alt5
 
-BuildPreReq: alterator >= 3.1 alterator-fbi >= 0.16-alt2, alterator-l10n
+BuildPreReq: alterator >= 3.5-alt1 alterator-fbi >= 0.16-alt2, alterator-l10n
 
 # Automatically added by buildreq on Mon Jul 11 2005 (-bi)
 BuildRequires: alterator
@@ -59,6 +59,10 @@ subst -p "s/@arch@/$RPM_ARCH/g" pkg-sources/*.desktop
 %_alterator_backend3dir/*
 
 %changelog
+* Wed Jun 11 2008 Stanislav Ievlev <inger@altlinux.org> 1.4-alt2
+- update translations
+- use single module.mak
+
 * Wed Jun 11 2008 Stanislav Ievlev <inger@altlinux.org> 1.4-alt1
 - rewrite pkg-sources ui (qt)
 - finally remove /pkg/license
