@@ -4,66 +4,43 @@
 (document:envelop with-translation _ "alterator-pkg")
 
 ;;; Functions
-
-(define *repositories* (make-cell '()))
-
-(define (make-row x)
-  (vector (woo-get-option x 'label)
-	  (woo-get-option x 'uri)))
-
-(define (make-name x)
-  (woo-get-option x 'name))
-
-(define (current-repository)
-   (let ((c (repositories current)))
-     (if (>= c 0) (list-ref (cell-ref *repositories*) c) "")))
-
-(define (init-repository)
+(define (read-repository repository-name)
   (woo-catch/message
     (thunk
-      (let ((lst (woo-list "/pkg-sources/avail_repository")))
-	(repositories rows (map make-row lst))
-	(cell-set! *repositories* (map make-name lst))))))
-
-(define (read-repository)
-  (woo-catch/message
-    (thunk
-      (let* ((name (current-repository))
-	     (data (woo-read-first "/pkg-sources" 'name name)))
-	(uri enumref (list "/pkg-sources/avail_mirror" 'name name)
+      (let* ((data (woo-read-first "/pkg-sources" 'name repository-name)))
+        (repositories value (woo-get-option data 'name))
+	(uri enumref (list "/pkg-sources/avail_mirror" 'name (woo-get-option data 'name))
 	     value (woo-get-option data 'uri))))))
 
 (define (write-repository)
   (woo-catch/message
     (thunk
-      (woo-write "/pkg-sources" 'name (current-repository) 'uri (uri value))
-      (let ((c (repositories current)))
-	(init-repository)
-	(repositories current c selected)))))
+      (woo-write "/pkg-sources" 'name (repositories value) 'uri (uri value))
+      (read-repository (repositories value)))))
 
 ;;; UI
 
 (gridbox columns "100;0"
 	 ;;
 	 (document:id repositories
-		      (listbox columns 2
-			       colspan 2
-			       header (vector (_ "Repository") (_ "URI"))
-			       (when selected (read-repository))))
+		      (listbox colspan 2
+			       (when selected (read-repository (repositories value)))))
 	 ;;
 	 (hbox
 	       (label text (_ "Source URI:") align "right")
 	       (document:id uri (combobox rows)))
-	 (button text (_ "Change") align "left" (when clicked (write-repository)))
+	 (button text (_ "Change") align "left" (when clicked (let ((name (repositories value)))
+	                                                        (write-repository)
+	                                                        (repositories enumref "/pkg-sources/avail_repository")
+	                                                        (read-repository name))))
 	 (label colspan 2)
 	 ;;
 	 (spacer)
 	 (button text (_ "Anvanced...") align "right"
-	         (when clicked (frame:replace "/pkg/sources/mirrors" 'name (current-repository)))))
+	         (when clicked (frame:replace "/pkg/sources/mirrors" 'name (repositories value)))))
 
 ;;; Logic
 (document:root
- (when loaded
-    (init-repository)
-     (and (positive? (repositories count))
-          (repositories current 0 selected))))
+ (when loaded 
+       (repositories enumref "/pkg-sources/avail_repository")
+       (read-repository "")))

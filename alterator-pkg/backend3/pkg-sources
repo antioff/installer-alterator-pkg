@@ -174,7 +174,7 @@ write_repository_item()
 
     [ "$uri" != "inactive" ] || uri="`_ "inactive"`"
 
-    printf '(name "%s" label "%s" uri "%s")' "$name" "$label" "$uri"
+    write_enum_item "$name" "$label ($uri)"
 }
 
 list_repository()
@@ -195,7 +195,7 @@ list_mirror()
     write_enum_item "inactive" "`_ "inactive"`"
     desktop_awk "$datadir/$1.desktop"|
 	(read weight pattern help icon description;
-	    list_uri "$pattern"|write_enum_item)
+	    list_uri "$pattern"|write_enum)
 }
 
 read_mirror()
