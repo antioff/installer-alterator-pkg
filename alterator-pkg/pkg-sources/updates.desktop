@@ -2,6 +2,6 @@
 Type=Application
 Icon=sisyphus
 Terminal=false
-Name=ALT Linux 4.1 (updates)
-Name[ru]=ALT Linux 4.1 (обновления)
+Name=Updates for ALT Linux 4.1
+Name[ru]=Обновления для ALT Linux 4.1
 X-Alterator-URI=/updates/4.1%20@arch@%20updates
