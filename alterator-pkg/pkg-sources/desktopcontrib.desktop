@@ -2,6 +2,6 @@
 Type=Application
 Icon=sisyphus
 Terminal=false
-Name=ALT Linux 4.1 Desktop with addons
-Name[ru]=ALT Linux 4.1 Desktop с дополнениями
-X-Alterator-URI=/4.1/Desktop/current%20@arch@%20classic
+Name=ALT Linux @version@ Desktop with addons
+Name[ru]=ALT Linux @version@ Desktop с дополнениями
+X-Alterator-URI=/@version@/Desktop/current%20@arch@%20classic

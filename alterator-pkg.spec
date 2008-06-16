@@ -1,3 +1,5 @@
+%define distro_version 4.1
+
 %define _altdata_dir %_datadir/alterator
 
 Name: alterator-pkg
@@ -41,7 +43,9 @@ additional package installation
 
 %build
 %make_build
-subst -p "s/@arch@/$RPM_ARCH/g" pkg-sources/*.desktop
+sed -e "s/@arch@/$RPM_ARCH/g" \
+    -e "s/@version@/%distro_version/g" \
+    -i pkg-sources/*.desktop
 
 %install
 %makeinstall HTMLROOT=%buildroot%_var/www/

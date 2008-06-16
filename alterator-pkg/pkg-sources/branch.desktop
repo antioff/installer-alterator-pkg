@@ -2,6 +2,6 @@
 Type=Application
 Icon=sisyphus
 Terminal=false
-Name=ALT Linux 4.1 stable branch
-Name[ru]=Стабильная ветка ALT Linux 4.1
-X-Alterator-URI=/4.1/branch%20@arch@%20classic;/4.1/branch%20noarch%20classic
+Name=ALT Linux @version@ stable branch
+Name[ru]=Стабильная ветка ALT Linux @version@
+X-Alterator-URI=/@version@/branch%20@arch@%20classic;/@version@/branch%20noarch%20classic
