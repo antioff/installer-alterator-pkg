@@ -4,7 +4,7 @@
 
 Name: alterator-pkg
 Version: 1.4
-Release: alt3
+Release: alt4
 
 %add_findreq_skiplist %_datadir/install2/preinstall.d/*
 
@@ -63,6 +63,11 @@ sed -e "s/@arch@/$RPM_ARCH/g" \
 %_alterator_backend3dir/*
 
 %changelog
+* Mon Jun 16 2008 Stanislav Ievlev <inger@altlinux.org> 1.4-alt4
+- resurrect html ui
+- add @version@ parameter
+- use single column listbox
+
 * Wed Jun 11 2008 Stanislav Ievlev <inger@altlinux.org> 1.4-alt3
 - fix backend: add empty url
 

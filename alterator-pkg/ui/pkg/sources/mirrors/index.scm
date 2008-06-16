@@ -35,6 +35,7 @@
   (woo-catch/message
     (thunk
       (woo-write "/pkg-sources"
+		 'commit #t
 		 'name *name*
 		 'uri (mirrors value)))))
 

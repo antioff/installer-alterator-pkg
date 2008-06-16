@@ -3,67 +3,41 @@
 <html wf="form?translate=alterator-pkg&amp;backend-url=%2fpkg-sources">
   <head>
     <title>Update sources - ALT Linux Console</title>
-    <link type="text/css" rel="stylesheet" href="/design/styles/pkg.css"/>
+    <script src="/design/scripts/submit.js"/>
+    <script src="/design/scripts/select.js"/>
   </head>
   <body>
     <h1><span translate="_">Update sources</span></h1>
-    <form method="POST" highlight-required="no">
-      <div class="sources-list">
-	<table class="frame-table">
-	  <thead>
+    <form method="POST" id="ajax-select">
+	<table>
 	    <tr>
-              <th><label for="uri"/></th>
-              <th><label for="arch"/></th>
-	      <th>&nbsp;</th>
+		<td colspan="2"><span translate="_">Repositories:</span></td>
 	    </tr>
-	  </thead>
-	  <tbody optionlist="" class="alterator-list" id="auto-select">
 	    <tr>
-	      <td nowrap="yes">
-	        <img class="alterator-img" name="state"/>
-	        <a href="/pkg/sources/item?key=" class="alterator-ref2">
-	          <span class="alterator-label" name="uri"/>
-	        </a>
-	      </td>
-	      <td nowrap="yes"><span class="alterator-label" name="arch"/></td>
-	      <td><input type="checkbox" name="delete" auto-select="yes"/></td>
+		<td colspan="2" valign="top" style="width:100%">
+		    <select size="5"  style="width:98%" name="name" enumref="/pkg-sources/avail_repository"/>
+		    <input type="submit" name="select" value="Select" class="btn"/>
+		</td>
 	    </tr>
-	  </tbody>
+	    <tr>
+		<td>
+		    <span translate="_">Source URI:</span>
+		    <select name="uri" enumref="/pkg-sources/avail_mirror"/>
+		</td>
+		<td align="right"><input type="submit" class="btn" name="commit" value="Change"/></td>
+	    </tr>
+	    <tr>
+		<td colspan="2">&nbsp;</td>
+	    </tr>
+	    <tr>
+		<td>&nbsp;</td>
+		<td align="right">
+		    <a href="/pkg/sources/mirrors?name=" class="alterator-ref2">
+			<span translate="_">Anvanced...</span>
+		    </a>
+		</td>
+	    </tr>
 	</table>
-      </div>
-      <span translate="_">Selected:</span>
-      <select name="action" optionlist="avail_action"/>
-      <input type="submit" value="OK" class="btn"/>
-    </form>
-    <hr/>
-    <form method="POST" action="?action=new">
-      <table class="form-table">
-        <tr>
-          <td>&nbsp;</td>
-          <td><input type="checkbox" name="bstate"/><span translate="_">Active source</span></td>
-        </tr>
-        <tr>
-          <td colspan="2">&nbsp;</td>
-        </tr>
-        <tr>
-          <td><span translate="_">Architecture:</span></td>
-          <td><select name="arch" optionlist="avail_arch"/></td>
-        </tr>
-        <tr>
-          <td><span translate="_">Signature:</span></td>
-          <td><select name="sign" optionlist="avail_sign"/></td>
-        </tr>
-        <tr>
-          <td><span translate="_">URI:</span></td>
-          <td><input type="text" name="uri" size="60" class="text"/></td>
-        </tr>
-        <tr>
-          <td><span translate="_">Components:</span></td>
-          <td><input type="text" name="components" size="60" class="text"/></td>
-        </tr>
-      </table>
-      <br/>
-      <input type="submit" value="Add" class="btn"/>
     </form>
   </body>
 </html>

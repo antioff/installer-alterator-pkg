@@ -4,7 +4,7 @@ po_domain="alterator-pkg"
 datadir=/etc/alterator/pkg-sources/
 sourcelist="/etc/apt/sources.list /etc/apt/sources.list.d/*"
 
-uri_re='^\(ftp\|http\|file\)://[a-zA-Z0-9._-/]\+$'
+uri_re='^\(ftp\|http\|file\)://[a-zA-Z0-9._/-]\+$'
 prefix_re="[[:space:]]*rpm[[:space:]]\+\([^[:space:]]\+[[:space:]]\+\)\?"
 base_re="$prefix_re\([^[:space:]]\+\)"
 all_re="^#\?$base_re"
@@ -270,11 +270,11 @@ on_message()
 			echo ')'
 			;;
 		write)
-			if test_bool "$in_new"; then
+			if [ -n "$in_new" ]; then
 			    new_mirror "$in_name" "$in_new_uri" || return 0
-			elif test_bool "$in_delete"; then
+			elif [ -n "$in_delete" ]; then
 			    delete_mirror "$in_name" "$in_uri"
-			else
+			elif [ -n "$in_commit" ]; then
 			    write_mirror "$in_name" "$in_uri"
 			fi
 

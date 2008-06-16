@@ -15,12 +15,14 @@
 (define (write-repository)
   (woo-catch/message
     (thunk
-      (woo-write "/pkg-sources" 'name (repositories value) 'uri (uri value))
+      (woo-write "/pkg-sources" 'commit #t 'name (repositories value) 'uri (uri value))
       (read-repository (repositories value)))))
 
 ;;; UI
 
-(gridbox columns "100;0"
+(gridbox columns "0;100"
+	 ;;
+	 (label text (_ "Repositories:") colspan 2)
 	 ;;
 	 (document:id repositories
 		      (listbox colspan 2
@@ -36,7 +38,7 @@
 	 (label colspan 2)
 	 ;;
 	 (spacer)
-	 (button text (_ "Anvanced...") align "right"
+	 (button text (_ "Anvanced...") align "left"
 	         (when clicked (frame:replace "/pkg/sources/mirrors" 'name (repositories value)))))
 
 ;;; Logic
