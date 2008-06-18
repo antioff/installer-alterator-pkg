@@ -25,12 +25,6 @@ desktop_list()
     find $datadir -name '*.desktop'
 }
 
-desktop_first()
-{
-    local v="$(desktop_list|head -n1)"
-    v="${v##*/}"
-    echo "${v%.desktop}"
-}
 
 ### uri work
 
@@ -168,13 +162,24 @@ write_repository_item()
     local label="$1";shift
     local pattern="$1";shift
 
-    has_uri "$pattern" || continue
+    has_uri "$pattern" || return
 
     local uri="$(read_uri "$pattern")"
 
     [ "$uri" != "inactive" ] || uri="`_ "inactive"`"
 
     write_enum_item "$name" "$label ($uri)"
+}
+
+first_repository()
+{
+    desktop_list|
+	while read i; do
+	local name="${i%%.desktop}"
+	desktop_awk "$i"|
+	    (read weight pattern help icon description; has_uri "$pattern" && echo "${name##*/}")
+	done|
+	head -n1
 }
 
 list_repository()
@@ -254,7 +259,7 @@ on_message()
 {
 	case "$in_action" in
 		list)
-			[ -n "$in_name" ] || in_name="$(desktop_first)"
+			[ -n "$in_name" ] || in_name="$(first_repository)"
 			echo '('
 			case "${in__objects}" in
 			    avail_repository) list_repository;;
@@ -263,7 +268,7 @@ on_message()
 			echo ')'
 			;;
 		read)
-			[ -n "$in_name" ] || in_name="$(desktop_first)"
+			[ -n "$in_name" ] || in_name="$(first_repository)"
 			echo '('
 			write_string_param name "$in_name"
 			[ -n "$in_name" ] && read_mirror "$in_name"

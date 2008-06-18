@@ -4,7 +4,7 @@
 
 Name: alterator-pkg
 Version: 1.4
-Release: alt4
+Release: alt5
 
 %add_findreq_skiplist %_datadir/install2/preinstall.d/*
 
@@ -63,6 +63,9 @@ sed -e "s/@arch@/$RPM_ARCH/g" \
 %_alterator_backend3dir/*
 
 %changelog
+* Wed Jun 18 2008 Stanislav Ievlev <inger@altlinux.org> 1.4-alt5
+- fix default repository calculation
+
 * Mon Jun 16 2008 Stanislav Ievlev <inger@altlinux.org> 1.4-alt4
 - resurrect html ui
 - add @version@ parameter
