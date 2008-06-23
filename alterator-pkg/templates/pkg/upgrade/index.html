@@ -1,32 +1,46 @@
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
 <!-- simple system update interface -->
-<html wf="form?translate=alterator-pkg&amp;backend-url=%2fpkg-upgrade&amp;case-attribute=state">
+<html wf="form?translate=alterator-pkg&amp;backend-url=%2fpkg-upgrade">
   <head>
     <title>Update sources - ALT Linux Console</title>
-    <meta http-equiv="refresh" content="2" case="check upgrade"/>
+    <meta http-equiv="refresh" content="2"/>
+    <script>
+	effectShow("buttongroup1","state","ready");
+	effectShow("log","state","ready");
+
+	effectShow("cancel","state","check");
+	effectShow("cancel","state","upgrade");
+
+	effectShow("continue","state","waiting");
+    </script>
   </head>
   <body>
     <h1><span translate="_">Updates</span></h1>
     <form method="POST">
+    <input type="hidden" name="state"/>
     <table>
 	<tr><td><textarea name="msg" cols="80" rows="10" readonly="yes"/></td></tr>
 	<tr>
-	   <td>
-		<div case="ready">
+	    <td>
+		<span name="log" style="display:none">
 		    <a href="/pkg/upgrade/log">
-		    <span translate="_">view full log of the latest operation</span>
+			<span translate="_">view full log of the latest operation</span>
 		    </a>
-		    <br/>
-		    <br/>
-		    <input type="submit" name="check" value="Check for updates" class="btn"/>&nbsp;
+		</span>
+	    </td>
+	</tr>
+	<tr>
+	    <td>&nbsp;</td>
+	</tr>
+	<tr>
+	   <td>
+		<span name="buttongroup1" style="display:none">
+		    <input type="submit" name="check" value="Check for updates" class="btn"/>
+		    &nbsp;
 		    <input type="submit" name="upgrade" value="Update system" class="btn"/>
-	        </div>
-	        <div case="check upgrade">
-		    <input type="submit" name="cancel" value="Cancel" class="btn"/>
-	        </div>
-	        <div case="waiting">
-		    <input type="submit" name="continue" value="Continue" class="btn"/>
-	        </div>
+		</span>
+		<input style="display:none" type="submit" name="cancel" value="Cancel" class="btn"/>
+		<input style="display:none" type="submit" name="continue" value="Continue" class="btn"/>
 	  </td>
 	</tr>
     </table>

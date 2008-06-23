@@ -8,23 +8,10 @@
 (define (message-handler . args)
   (woo-catch/ignore
     (thunk
-      (let* ((data (woo-read-first "/pkg-upgrade"))
-	     (data-msg (woo-get-option data 'msg))
-	     (data-state (woo-get-option data 'state)))
-	(msg text data-msg)
-	((widgets check-button
-		  cancel-button
-		  continue-button
-		  update-button) visibility #f)
-	(cond
-	  ((string=? data-state "ready")
-	   ((widgets check-button update-button)
-	    visibility #t))
-	  ((member data-state '("upgrade" "check"))
-	   (cancel-button visibility #t))
-	  ((string=? data-state "waiting")
-	   (continue-button visibility #t)))))))
-
+      (let* ((data (woo-read-first "/pkg-upgrade")))
+	(msg text (woo-get-option data 'msg))
+	(state value (woo-get-option data 'state))
+	(update-effect)))))
 
 (define (do-pkg button-name)
   (woo-catch/message
@@ -32,42 +19,61 @@
 
 ;;; UI
 
-(gridbox 
+;;hidden
+(document:id state (edit visibility #f name "state"))
+
+(gridbox
   columns "10;80;10"
 
   ;;
   (spacer)
-  (document:id msg (textbox ""))
+  (document:id msg (textbox alterability #f))
   (spacer)
 
   ;;
   (spacer)
   (hbox align "left"
     (document:id check-button
-		 (button (_ "Check for updates")
+		 (button text (_ "Check for updates")
 		         align "left"
+		         name "check"
+		         visibility #f
 			 (when clicked (do-pkg 'check))))
     (document:id update-button
-	       (button (_ "Update system")
+	       (button text (_ "Update system")
 	               align "left"
+	               name "upgrade"
+	               visibility #f
 		       (when clicked (do-pkg 'upgrade))))
     (document:id cancel-button
-		 (button (_ "Cancel")
+		 (button text (_ "Cancel")
 		         align "left"
+		         name "cancel"
+		         visibility #f
 			 (when clicked (do-pkg 'cancel) (message-handler))))
     (document:id continue-button
-		 (button (_ "Continue")
+		 (button text (_ "Continue")
 		         align "left"
+		         name "continue"
+		         visibility #f
 			 (when clicked (do-pkg 'continue)))))
 
   (spacer))
 
 (frame:on-leave (thunk (remove-mailbox message-handler)))
 
+(effect-show "check" "state" "ready")
+(effect-show "upgrade" "state" "ready")
+
+(effect-show "cancel" "state" "check")
+(effect-show "cancel" "state" "upgrade")
+
+(effect-show "continue" "state" "waiting")
+
 (document:root
   (when loaded
     (woo-catch/message
       (thunk
 	(add-mailbox message-handler)
-	(message-handler)))))
-
+	(message-handler)
+	(init-effect)))))

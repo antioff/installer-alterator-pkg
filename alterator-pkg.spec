@@ -4,7 +4,7 @@
 
 Name: alterator-pkg
 Version: 1.4
-Release: alt5
+Release: alt6
 
 %add_findreq_skiplist %_datadir/install2/preinstall.d/*
 
@@ -17,10 +17,11 @@ Summary: additional package installation
 License: GPL
 Group: System/Configuration/Other
 
-Requires: alterator-notes >= 1.0-alt3
 Requires: alterator >= 3.0 alterator-sh-functions libshell
 Requires: apt > 0.5.15lorg2-alt13
 Conflicts: alterator-menu < 0.3-alt5
+Conflicts: alterator-fbi < 2.6-alt9
+Conflicts: alterator-lookout < 1.1-alt9
 
 Provides: alterator-apt = %version
 Obsoletes: alterator-apt
@@ -63,6 +64,10 @@ sed -e "s/@arch@/$RPM_ARCH/g" \
 %_alterator_backend3dir/*
 
 %changelog
+* Mon Jun 23 2008 Stanislav Ievlev <inger@altlinux.org> 1.4-alt6
+- use effectShow
+- remove requires for alterator-notes
+
 * Wed Jun 18 2008 Stanislav Ievlev <inger@altlinux.org> 1.4-alt5
 - fix default repository calculation
 
