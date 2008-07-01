@@ -1,8 +1,6 @@
 (document:surround "/std/frame")
 (document:insert "/std/functions")
 
-(document:envelop with-translation _ "alterator-pkg")
-
 (define (stop)
   (remove-mailbox message-handler)
   (remove-mailbox error-handler)

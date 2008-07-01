@@ -1,6 +1,4 @@
 (document:surround "/std/frame")
-(document:envelop with-translation _ "alterator-pkg")
-
 
 ;;; Helpers for checklistbox
 

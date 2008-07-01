@@ -3,8 +3,6 @@
 
 (define *name* (global 'name))
 
-(document:envelop with-translation _ "alterator-pkg")
-
 (define (read-mirror)
   (woo-catch/message
     (thunk

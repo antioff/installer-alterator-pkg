@@ -1,9 +1,6 @@
 (document:surround "/std/frame")
 (document:insert "/std/functions")
 
-(document:envelop with-translation _ "alterator-pkg")
-
-
 (define *total* (global 'total))
 (define *error-text* (global 'error-text))
 
