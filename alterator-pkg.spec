@@ -4,7 +4,7 @@
 
 Name: alterator-pkg
 Version: 1.4
-Release: alt7
+Release: alt8
 
 %add_findreq_skiplist %_datadir/install2/preinstall.d/*
 
@@ -17,9 +17,8 @@ Summary: additional package installation
 License: GPL
 Group: System/Configuration/Other
 
-Requires: alterator >= 3.0 alterator-sh-functions libshell
+Requires: alterator >= 3.6-alt7 alterator-sh-functions libshell
 Requires: apt > 0.5.15lorg2-alt13
-Conflicts: alterator-menu < 0.3-alt5
 Conflicts: alterator-fbi < 2.8-alt1
 Conflicts: alterator-lookout < 1.2-alt1
 
@@ -64,6 +63,9 @@ sed -e "s/@arch@/$RPM_ARCH/g" \
 %_alterator_backend3dir/*
 
 %changelog
+* Thu Jul 24 2008 Stanislav Ievlev <inger@altlinux.org> 1.4-alt8
+- replace desktop.awk with alterator-read-desktop
+
 * Tue Jul 01 2008 Stanislav Ievlev <inger@altlinux.org> 1.4-alt7
 - simplify i18n declarations
 

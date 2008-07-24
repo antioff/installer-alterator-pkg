@@ -15,7 +15,7 @@ all_re="^#\?$base_re"
 ### desktop-like files
 desktop_awk()
 {
-    awk -f /usr/share/alterator-menu/desktop.awk \
+    alterator-read-desktop \
 	-v lang="$in_language" \
 	"$@"
 }
