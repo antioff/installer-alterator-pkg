@@ -59,7 +59,6 @@ sed -e "s/@arch@/$RPM_ARCH/g" \
 %_datadir/alterator/ui/*
 %_datadir/alterator/help/*/*
 %_datadir/install2/preinstall.d/*
-%_datadir/%name
 %_alterator_backend3dir/*
 
 %changelog

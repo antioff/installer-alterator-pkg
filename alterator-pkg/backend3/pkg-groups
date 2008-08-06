@@ -11,8 +11,10 @@ testsdir="$profiledir/tests"
 
 directory_awk()
 {
-    awk -f "$datadir/directory.awk" \
+    alterator-dump-desktop \
 	-v lang="$in_language" \
+	-v out="X-Alterator-Required;X-Alterator-PackageList;X-Alterator-Conflicts;Name" \
+	-v def="no;notfound;notfound;" \
 	"$@"
 }
 
@@ -49,9 +51,11 @@ print_directory()
 
 list_groups()
 {
-    directory_awk $groupsdir/*.directory |
-	sort -r -g -k1,1 |
-	print_directory
+    for f in $groupsdir/*.directory; do
+	local name="${f##*/}"
+	printf '%s\t' "${name%%.directory}"
+	directory_awk "$f"
+    done | print_directory
 }
 
 on_message()
