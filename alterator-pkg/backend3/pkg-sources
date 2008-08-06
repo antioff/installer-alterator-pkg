@@ -15,8 +15,10 @@ all_re="^#\?$base_re"
 ### desktop-like files
 desktop_awk()
 {
-    alterator-read-desktop \
-	-v lang="$in_language" \
+    alterator-dump-desktop \
+        -v lang="$in_language" \
+        -v out="X-Alterator-URI;Name" \
+        -v def="/notfound;" \
 	"$@"
 }
 
@@ -177,7 +179,7 @@ first_repository()
 	while read i; do
 	local name="${i%%.desktop}"
 	desktop_awk "$i"|
-	    (read weight pattern help icon description; has_uri "$pattern" && echo "${name##*/}")
+	    (read pattern description; has_uri "$pattern" && echo "${name##*/}")
 	done|
 	head -n1
 }
@@ -188,7 +190,7 @@ list_repository()
 	while read i; do
 	local name="${i%%.desktop}"
 	desktop_awk "$i"|
-	    (read weight pattern help icon description; write_repository_item "${name##*/}" "$description" "$pattern")
+	    (read pattern description; write_repository_item "${name##*/}" "$description" "$pattern")
     done
 }
 
@@ -199,7 +201,7 @@ list_mirror()
 
     write_enum_item "inactive" "`_ "inactive"`"
     desktop_awk "$datadir/$1.desktop"|
-	(read weight pattern help icon description;
+	(read pattern description;
 	    list_uri "$pattern"|write_enum)
 }
 
@@ -208,7 +210,7 @@ read_mirror()
     [ -f "$datadir/$1.desktop" ] || return 0
 
     desktop_awk "$datadir/$1.desktop"|
-	(read weight pattern help icon description;
+	(read pattern description;
 	    write_string_param label "$description"
 	    write_string_param uri "$(read_uri "$pattern")")
 }
@@ -222,7 +224,7 @@ write_mirror()
     [ -f "$datadir/$name.desktop" ] || return 0
 
     desktop_awk "$datadir/$name.desktop"|
-	(read weight pattern help icon description;
+	(read pattern description;
 	 off_uri "$pattern"
 	 [ "$new_uri" = "inactive" ] || on_uri "$pattern" "$new_uri")
 }
@@ -236,7 +238,7 @@ new_mirror()
     [ -f "$datadir/$name.desktop" ] || return 0
 
     desktop_awk "$datadir/$name.desktop"|
-	(read weight pattern help icon description;
+	(read pattern description;
 	 add_uri "$pattern" "$new_uri")
 }
 
@@ -251,7 +253,7 @@ delete_mirror()
     [ -f "$datadir/$name.desktop" ] || return 0
 
     desktop_awk "$datadir/$name.desktop"|
-	(read weight pattern help icon description;
+	(read pattern description;
 	 delete_uri "$pattern" "$uri")
 }
 
