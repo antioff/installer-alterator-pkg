@@ -3,8 +3,8 @@
 %define _altdata_dir %_datadir/alterator
 
 Name: alterator-pkg
-Version: 1.4
-Release: alt8
+Version: 1.5
+Release: alt1
 
 %add_findreq_skiplist %_datadir/install2/preinstall.d/*
 
@@ -17,7 +17,7 @@ Summary: additional package installation
 License: GPL
 Group: System/Configuration/Other
 
-Requires: alterator >= 3.6-alt7 alterator-sh-functions libshell
+Requires: alterator >= 3.9-alt2 alterator-sh-functions libshell
 Requires: apt > 0.5.15lorg2-alt13
 Conflicts: alterator-fbi < 2.8-alt1
 Conflicts: alterator-lookout < 1.2-alt1
@@ -62,6 +62,9 @@ sed -e "s/@arch@/$RPM_ARCH/g" \
 %_alterator_backend3dir/*
 
 %changelog
+* Wed Aug 06 2008 Stanislav Ievlev <inger@altlinux.org> 1.5-alt1
+- replace alterator-read-desktop and own library with alterator-dump-desktop
+
 * Thu Jul 24 2008 Stanislav Ievlev <inger@altlinux.org> 1.4-alt8
 - replace desktop.awk with alterator-read-desktop
 
