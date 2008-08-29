@@ -4,7 +4,7 @@
 
 Name: alterator-pkg
 Version: 1.5
-Release: alt1
+Release: alt2
 
 %add_findreq_skiplist %_datadir/install2/preinstall.d/*
 
@@ -19,7 +19,7 @@ Group: System/Configuration/Other
 
 Requires: alterator >= 3.9-alt2 alterator-sh-functions libshell
 Requires: apt > 0.5.15lorg2-alt13
-Conflicts: alterator-fbi < 2.8-alt1
+Conflicts: alterator-fbi < 2.10-alt6
 Conflicts: alterator-lookout < 1.2-alt1
 
 Provides: alterator-apt = %version
@@ -62,6 +62,9 @@ sed -e "s/@arch@/$RPM_ARCH/g" \
 %_alterator_backend3dir/*
 
 %changelog
+* Fri Aug 29 2008 Stanislav Ievlev <inger@altlinux.org> 1.5-alt2
+- use empty redirect-url attribute instead of name-attribute hack
+
 * Wed Aug 06 2008 Stanislav Ievlev <inger@altlinux.org> 1.5-alt1
 - replace alterator-read-desktop and own library with alterator-dump-desktop
 
