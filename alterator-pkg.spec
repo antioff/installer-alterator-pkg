@@ -4,12 +4,14 @@
 
 Name: alterator-pkg
 Version: 1.5
-Release: alt2
+Release: alt3
 
 %add_findreq_skiplist %_datadir/install2/preinstall.d/*
 
 Packager: Stanislav Ievlev <inger@altlinux.org>
-BuildArch: noarch
+
+#package contains arch depended configs for pkg-sources
+#BuildArch: noarch
 
 Source:%name-%version.tar
 
@@ -62,6 +64,9 @@ sed -e "s/@arch@/$RPM_ARCH/g" \
 %_alterator_backend3dir/*
 
 %changelog
+* Mon Sep 22 2008 Stanislav Ievlev <inger@altlinux.org> 1.5-alt3
+- fix buildarch: package contains arch depended configs for pkg-sources
+
 * Fri Aug 29 2008 Stanislav Ievlev <inger@altlinux.org> 1.5-alt2
 - use empty redirect-url attribute instead of name-attribute hack
 
