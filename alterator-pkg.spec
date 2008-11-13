@@ -4,7 +4,7 @@
 
 Name: alterator-pkg
 Version: 1.5
-Release: alt3
+Release: alt4
 
 %add_findreq_skiplist %_datadir/install2/preinstall.d/*
 
@@ -64,6 +64,9 @@ sed -e "s/@arch@/$RPM_ARCH/g" \
 %_alterator_backend3dir/*
 
 %changelog
+* Thu Nov 13 2008 Stanislav Ievlev <inger@altlinux.org> 1.5-alt4
+- fix http ui work in non javascript mode
+
 * Mon Sep 22 2008 Stanislav Ievlev <inger@altlinux.org> 1.5-alt3
 - fix buildarch: package contains arch depended configs for pkg-sources
 
