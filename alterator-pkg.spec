@@ -4,7 +4,7 @@
 
 Name: alterator-pkg
 Version: 1.5
-Release: alt4
+Release: alt5
 
 %add_findreq_skiplist %_datadir/install2/preinstall.d/*
 
@@ -64,6 +64,9 @@ sed -e "s/@arch@/$RPM_ARCH/g" \
 %_alterator_backend3dir/*
 
 %changelog
+* Mon Nov 24 2008 Vladislav Zavjalov <slazav@altlinux.org> 1.5-alt5
+- add new help
+
 * Thu Nov 13 2008 Stanislav Ievlev <inger@altlinux.org> 1.5-alt4
 - fix http ui work in non javascript mode
 

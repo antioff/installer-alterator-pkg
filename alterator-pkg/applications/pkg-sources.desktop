@@ -5,4 +5,5 @@ Icon=pkg-sources
 Terminal=false
 Name=Update sources
 X-Alterator-URI=/pkg/sources
+X-Alterator-Help=pkg-sources
 X-Alterator-Weight=0
