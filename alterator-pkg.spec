@@ -4,7 +4,7 @@
 
 Name: alterator-pkg
 Version: 1.5
-Release: alt5
+Release: alt6
 
 %add_findreq_skiplist %_datadir/install2/preinstall.d/*
 
@@ -64,6 +64,9 @@ sed -e "s/@arch@/$RPM_ARCH/g" \
 %_alterator_backend3dir/*
 
 %changelog
+* Fri Dec 05 2008 Vladislav Zavjalov <slazav@altlinux.org> 1.5-alt6
+- rebuild with new l10n
+
 * Mon Nov 24 2008 Vladislav Zavjalov <slazav@altlinux.org> 1.5-alt5
 - add new help
 
