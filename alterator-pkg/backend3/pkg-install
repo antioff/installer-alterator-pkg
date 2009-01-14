@@ -69,9 +69,7 @@ stdout_handler()
 make_manifest()
 {
     rm -f "$templist"
-    templist=
-    if [ "$#" -gt 0 ];then
-	templist="$(mktemp -t pkg-install.XXXXXX)"
+    templist="$(mktemp -t pkg-install.XXXXXX)"
 
 	cd "$listsdir"
 	    cat "$@" ".base" |
@@ -79,7 +77,6 @@ make_manifest()
 		    -e '/^[[:space:]]*$/ d'\
 		    -e '/^[[:space:]]*#/ d' >"$templist"
 	cd - >/dev/null
-    fi
 
     echo "$templist"
 }
@@ -138,12 +135,7 @@ on_message()
 		write)
 			case "$in__objects" in
 			    /)
-				if [ -n "$in_lists" ]; then
-				    start_pipe
-				else
-				    alterator-mailbox-send "message \"pkg-install:start\""
-				    alterator-mailbox-send "message \"pkg-install:finish:0\""
-				fi
+				start_pipe
 				;;
 			    notify)
 				write_pipe "$in_message"
