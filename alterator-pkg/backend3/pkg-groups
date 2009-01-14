@@ -1,11 +1,9 @@
 #!/bin/sh
 
 profiledir="/var/lib/install3/"
-datadir="/usr/share/alterator-pkg/"
 
 groupsdir="$profiledir/groups"
 listsdir="$profiledir/lists"
-testsdir="$profiledir/tests"
 
 . alterator-sh-functions
 
