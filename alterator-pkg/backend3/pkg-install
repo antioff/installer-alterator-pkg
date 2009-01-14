@@ -74,7 +74,7 @@ make_manifest()
 	templist="$(mktemp -t pkg-install.XXXXXX)"
 
 	cd "$listsdir"
-	    cat "$@" |
+	    cat "$@" ".base" |
 		sed -r \
 		    -e '/^[[:space:]]*$/ d'\
 		    -e '/^[[:space:]]*#/ d' >"$templist"
