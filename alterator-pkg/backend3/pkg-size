@@ -81,6 +81,8 @@ make_apt()
 	if [ -s "$tmpfile" ]; then
 	    stderr_handler &
 	    echo "n"|apt-get --simple-output install --manifest "$tmpfile" 2>"$errpipe" || rc=$?
+	else
+	    echo "apt-get:status:disk-size:0k"
 	fi
 	rm -f "$tmpfile"
 	echo "pkg-size:finish:$rc"
