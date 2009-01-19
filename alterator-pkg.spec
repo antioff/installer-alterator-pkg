@@ -7,6 +7,7 @@ Version: 1.5
 Release: alt6
 
 %add_findreq_skiplist %_datadir/install2/preinstall.d/*
+%add_findreq_skiplist %_datadir/install2/postinstall.d/*
 
 Packager: Stanislav Ievlev <inger@altlinux.org>
 
@@ -61,6 +62,7 @@ sed -e "s/@arch@/$RPM_ARCH/g" \
 %_datadir/alterator/ui/*
 %_datadir/alterator/help/*/*
 %_datadir/install2/preinstall.d/*
+%_datadir/install2/postinstall.d/*
 %_alterator_backend3dir/*
 
 %changelog
