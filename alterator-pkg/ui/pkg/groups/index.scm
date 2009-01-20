@@ -137,9 +137,8 @@
 ;;; Logic
 
 (frame:on-next (thunk (remove-pkg-size)
-		      (or (null? (cell-ref *pkg-lists*))
-			  (begin (frame:replace "/pkg/install" 'lists (pkg-install-list))
-				 'cancel))))
+		      (frame:replace "/pkg/install" 'lists (pkg-install-list))
+		      'cancel))
 
 (frame:on-back (thunk (remove-pkg-size)))
 
@@ -149,18 +148,10 @@
       (thunk
 	(let* ((pkg-groups (woo-list "/pkg-groups")))
 	  (if (null? pkg-groups)
-	    (frame:skip)
+	    (frame:replace "/pkg/install")
 	    (begin
-	      (splash-message (_ "Please wait..."))
-	      (document:release)
-
-	      ;;update cache
-	      (woo-write "/pkg-update")
-
 	      (make-pkg-lists pkg-groups)
 	      (make-pkg-conflicts pkg-groups)
 	      (make-pkg-size)
 	      (packages checklist-rows (map label+required pkg-groups))
-	      (check-pkg-size)
-
-	      (splash-message ""))))))))
+	      (check-pkg-size))))))))

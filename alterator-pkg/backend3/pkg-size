@@ -102,6 +102,9 @@ start_pipe()
     make_pipe&
 }
 
+# initial actions
+apt-get update
+
 on_message()
 {
 	case "$in_action" in
