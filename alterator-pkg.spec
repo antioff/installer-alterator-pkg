@@ -6,6 +6,7 @@ Name: alterator-pkg
 Version: 1.5
 Release: alt6
 
+%add_findreq_skiplist %_libexecdir/alterator/backend3/pkg-base
 %add_findreq_skiplist %_datadir/install2/initinstall.d/*
 %add_findreq_skiplist %_datadir/install2/preinstall.d/*
 %add_findreq_skiplist %_datadir/install2/postinstall.d/*

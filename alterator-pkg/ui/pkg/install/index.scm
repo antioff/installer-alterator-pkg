@@ -3,9 +3,7 @@
 
 (define (stop)
   (remove-mailbox message-handler)
-  (remove-mailbox error-handler)
-  (frame:next-activity #t)
-  (frame:back-activity #t))
+  (remove-mailbox error-handler))
 
 ;;; Feature: counter
 (define *total* (make-cell 0))
