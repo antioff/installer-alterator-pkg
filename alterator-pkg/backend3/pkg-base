@@ -1,0 +1,64 @@
+#!/bin/sh
+
+alterator_api_version=1
+
+. install2-sh-functions
+. alterator-sh-functions
+
+init_chroot()
+{
+    # check chroot state
+    rpmquery --dbpath "$destdir/var/lib/rpm" rpm >/dev/null 2>/dev/null && return 0
+
+    # create apt/rpm skeleton directories
+    mkdir -p -- "$destdir"
+    cd "$destdir"
+	mkdir -p -- \
+	    ./dev \
+	    ./etc/apt/{apt.conf,{sources,vendors}.list}.d \
+	    ./var/cache/apt/archives/partial \
+	    ./var/lib/apt/lists/partial \
+	    ./var/lib/rpm >&2
+    cd - >/dev/null
+
+    # create a new rpm database
+    rpmdb --initdb --dbpath "$destdir/var/lib/rpm"
+
+    # create minimum device set
+    cp -at "$destdir/dev" -- \
+	/dev/null \
+	/dev/zero \
+	/dev/full \
+	/dev/random \
+	/dev/urandom \
+	/dev/console \
+	/dev/tty \
+	/dev/ptmx
+
+    # bind virtual filesystems
+    mount --bind "/dev" "$destdir/dev"
+    mount --bind "/dev/pts" "$destdir/dev/pts"
+    mount --bind "/proc" "$destdir/proc"
+    mount --bind "/sys" "$destdir/sys"
+
+    if [ -d /tmp/alterator ];then
+	mkdir -p -- "$destdir/tmp/alterator"
+	mount --bind /tmp/alterator "$destdir/tmp/alterator"
+    fi
+
+    apt-get update
+    apt-get --simple-output install -y rpm
+}
+
+### initial actions
+
+on_message()
+{
+	case "$in_action" in
+	    write)
+		init_chroot
+		;;
+	esac
+}
+
+message_loop
