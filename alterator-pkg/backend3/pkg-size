@@ -103,7 +103,7 @@ start_pipe()
 }
 
 # initial actions
-apt-get update
+apt-get update >&2
 
 on_message()
 {

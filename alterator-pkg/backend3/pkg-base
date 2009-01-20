@@ -1,9 +1,15 @@
 #!/bin/sh -efu
 
+pid=
 alterator_api_version=1
 
 . install2-sh-functions
 . alterator-sh-functions
+
+notify()
+{
+    alterator-mailbox-send "message \"$(write_string "$1")\""
+}
 
 init_chroot()
 {
@@ -36,27 +42,40 @@ init_chroot()
 	/dev/ptmx
 
     # bind virtual filesystems
-    mount --bind "/dev" "$destdir/dev"
-    mount --bind "/dev/pts" "$destdir/dev/pts"
-    mount --bind "/proc" "$destdir/proc"
-    mount --bind "/sys" "$destdir/sys"
-
-    if [ -d /tmp/alterator ];then
-	mkdir -p -- "$destdir/tmp/alterator"
-	mount --bind /tmp/alterator "$destdir/tmp/alterator"
-    fi
+    for i in /dev /dev/pts /proc /sys /tmp/alterator; do
+	[ -d "$i" ] || continue
+	mkdir -p -- "$destdir/$i"
+	mount --bind "$i" "$destdir/$i"
+    done
 
     apt-get update
     apt-get --simple-output install -y rpm
 }
 
-### initial actions
+run_init_chroot()
+{
+    local err=
+
+    notify "pkg-base:begin"
+    if err="$(init_chroot 2>&1)"; then
+	notify "pkg-base:end"
+    else
+	notify "pkg-base:error:$err"
+    fi
+}
+
+export LANG=C
 
 on_message()
 {
 	case "$in_action" in
 	    write)
-		init_chroot || write_error "problem initialize system"
+		if [ -z "$pid" ] || ! kill -0 "$pid"; then
+		    run_init_chroot&
+		    pid=$!
+		else
+		    write_error "process is running"
+		fi
 		;;
 	esac
 }
