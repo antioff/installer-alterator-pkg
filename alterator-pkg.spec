@@ -6,6 +6,7 @@ Name: alterator-pkg
 Version: 1.5
 Release: alt6
 
+%add_findreq_skiplist %_datadir/install2/initinstall.d/*
 %add_findreq_skiplist %_datadir/install2/preinstall.d/*
 %add_findreq_skiplist %_datadir/install2/postinstall.d/*
 
@@ -61,6 +62,7 @@ sed -e "s/@arch@/$RPM_ARCH/g" \
 %_datadir/alterator/templates/*
 %_datadir/alterator/ui/*
 %_datadir/alterator/help/*/*
+%_datadir/install2/initinstall.d/*
 %_datadir/install2/preinstall.d/*
 %_datadir/install2/postinstall.d/*
 %_alterator_backend3dir/*
