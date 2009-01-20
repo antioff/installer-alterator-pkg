@@ -13,7 +13,7 @@ case "$METHOD" in
 		;;
 	http|ftp)
 		url="$image_url"
-		comps="base disk"
+		comps="base"
 		;;
 esac
 printf 'rpm %s ALTLinux %s\n' "$url" "${comps% }" >/etc/apt/sources.list
