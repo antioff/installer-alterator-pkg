@@ -5,7 +5,7 @@
 #create sources.list
 case "$METHOD" in
 	cdrom|disk|nfs)
-		url="file:/$image_dir"
+		url="file:$image_dir"
 		comps="$(find "$image_dir"/ALTLinux \
 			    -mindepth 1 -maxdepth 1 -type d -name 'RPMS.*' -printf '%f\n' |
 			    sed -e 's/^RPMS\.//' |
