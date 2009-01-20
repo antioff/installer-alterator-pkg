@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/sh -efu
 
 alterator_api_version=1
 
@@ -56,7 +56,7 @@ on_message()
 {
 	case "$in_action" in
 	    write)
-		init_chroot
+		init_chroot || write_error "problem initialize system"
 		;;
 	esac
 }
