@@ -146,6 +146,7 @@
   (when loaded
     (woo-catch/message
       (thunk
+        (woo-write "pkg-init")
 	(let* ((pkg-groups (woo-list "/pkg-groups")))
 	  (if (null? pkg-groups)
 	    (frame:replace "/pkg/install")

@@ -30,7 +30,7 @@ exit_handler()
 	trap - EXIT
 	
 	rm -f "$templist"
-	killall apt-get >/dev/null 2>/dev/null ||:
+	killall -9 apt-get >/dev/null 2>/dev/null ||:
 	exit $rc
 }
 
@@ -93,7 +93,7 @@ make_pipe()
 
 stop_pipe()
 {
-    killall -9 apt-get >&2
+    killall -9 apt-get >/dev/null 2>/dev/null ||:
 }
 
 start_pipe()

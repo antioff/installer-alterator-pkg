@@ -21,9 +21,22 @@
   (and-let* ((txt (cond-plistq 'error msg #f)))
             (cell-set! *error-text* (append1 (cell-ref *error-text*) txt))))
 
+(define (stage v)
+  (cell-set! *total* 0)
+  (progress maximum 0 value 0)
+  (stage-l text v))
+
 (define (message-handler args)
   (and-let* ((msg (cond-plistq 'message args #f)))
             (cond
+             ;;stages
+             ((string=? "pkg-install:stage-index")
+              (stage (_ "Indices update")))
+             ((string=? "pkg-install:stage-rpm")
+              (stage (_ "Base system")))
+             ((string=? "pkg-install:stage-install")
+              (stage (_ "Installation")))
+
              ;;yesno/finish/change
 	     ((string-prefix? "apt-get:media-change:" msg)
               (stop)
@@ -74,6 +87,7 @@
 
 (vbox max-height 150
 	(spacer)
+	(document:id stage-l (label ""))
 	(document:id progress (progressbar maximum 1 value 1 text (_ "Preparing...")))
 	(document:id status-l (label ""))
 	(spacer))

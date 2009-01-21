@@ -59,7 +59,7 @@ process_start()
 process_stop()
 {
     echo "ready" >"$state_log"
-    killall apt-get >/dev/null 2>/dev/null
+    killall -9 apt-get >/dev/null 2>/dev/null ||:
     stdin_write "q"
 }
 

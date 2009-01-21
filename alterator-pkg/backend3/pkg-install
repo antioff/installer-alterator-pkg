@@ -81,6 +81,7 @@ make_manifest()
     echo "$templist"
 }
 
+#note first install rpm to have correct package install order (setup and filesystem should be first packages)
 make_apt()
 {
 	local rc=0
@@ -88,7 +89,12 @@ make_apt()
 	local tmpfile="$(make_manifest $in_lists)"
 	if [ -s "$tmpfile" ] ;then
 	    stderr_handler &
-	    apt-get --simple-output install --manifest "$tmpfile"  2>"$errpipe" || rc=$?
+	    echo "pkg-install:stage-index"
+	    apt-get update
+	    echo "pkg-install:stage-rpm"
+	    apt-get -y install rpm
+	    echo "pkg-install:stage-install"
+	    apt-get -y --simple-output install --manifest "$tmpfile"  2>"$errpipe" || rc=$?
 	fi
 	rm -f "$tmpfile"
 	echo "pkg-install:finish:$rc"
@@ -113,7 +119,7 @@ write_pipe()
 stop_pipe()
 {
     write_pipe "q"
-    killall -9 apt-get >&2
+    killall -9 apt-get >/dev/null 2>/dev/null ||:
     rm -f "$errpipe" "$inpipe"
 }
 
