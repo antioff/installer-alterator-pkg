@@ -6,7 +6,7 @@ Name: alterator-pkg
 Version: 2.0
 Release: alt1
 
-%add_findreq_skiplist %_libexecdir/alterator/backend3/pkg-base
+%add_findreq_skiplist %_libexecdir/alterator/backend3/pkg-init
 %add_findreq_skiplist %_datadir/install2/initinstall.d/*
 %add_findreq_skiplist %_datadir/install2/postinstall.d/*
 
@@ -22,7 +22,7 @@ License: GPL
 Group: System/Configuration/Other
 
 Requires: alterator >= 3.9-alt2 alterator-sh-functions libshell
-Requires: apt > 0.5.15lorg2-alt13
+Requires: apt >= 0.5.15lorg2-alt23
 Conflicts: alterator-fbi < 2.10-alt6
 Conflicts: alterator-lookout < 1.2-alt1
 
