@@ -9,7 +9,7 @@ alterator_api_version=1
 init_chroot()
 {
     # check chroot state
-    rpmquery --dbpath "$destdir/var/lib/rpm" rpm >/dev/null 2>/dev/null && return 0
+    [ -s "$destdir/var/lib/rpm/Packages" ] && return 0
 
     # create apt/rpm skeleton directories
     mkdir -p -- "$destdir"
@@ -42,6 +42,8 @@ init_chroot()
 	mkdir -p -- "$destdir/$i"
 	mount --bind "$i" "$destdir/$i"
     done
+
+    apt-get update
 }
 
 export LANG=C

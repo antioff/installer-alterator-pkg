@@ -24,18 +24,18 @@
 (define (stage v)
   (cell-set! *total* 0)
   (progress maximum 0 value 0)
-  (stage-l text v))
+  (stage-l text (bold v)))
 
 (define (message-handler args)
   (and-let* ((msg (cond-plistq 'message args #f)))
             (cond
              ;;stages
-             ((string=? "pkg-install:stage-index")
-              (stage (_ "Indices update")))
-             ((string=? "pkg-install:stage-rpm")
-              (stage (_ "Base system")))
-             ((string=? "pkg-install:stage-install")
-              (stage (_ "Installation")))
+             ((string=? "pkg-install:stage-index" msg)
+              (stage (_ "Building packages list")))
+             ((string=? "pkg-install:stage-rpm" msg)
+              (stage (_ "Installing base system")))
+             ((string=? "pkg-install:stage-install" msg)
+              (stage (_ "Installing software")))
 
              ;;yesno/finish/change
 	     ((string-prefix? "apt-get:media-change:" msg)
@@ -55,8 +55,8 @@
                 (stop)
                 (if (string=? result "0")
 		    (frame:next)
-		    (frame:replace "/pkg/error" 
-		                   'message 
+		    (frame:replace "/pkg/error"
+		                   'message
 		                   (string-join (reverse (cell-ref *error-text*)) (string #\newline) )))))
              ;;status collection
              ((string-prefix-at-pos msg "apt-get:status:upgrade:" 3) =>

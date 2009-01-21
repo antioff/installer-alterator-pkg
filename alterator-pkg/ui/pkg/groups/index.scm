@@ -116,7 +116,7 @@
 
   ;;
   (spacer)
-  (label text (_ "Select packages you want to install:"))
+  (label text (_ "Select groups you want to install:"))
   (spacer)
   ;;
   (spacer)

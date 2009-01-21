@@ -92,7 +92,7 @@ make_apt()
 	    echo "pkg-install:stage-index"
 	    apt-get update
 	    echo "pkg-install:stage-rpm"
-	    apt-get -y install rpm
+	    apt-get -y --simple-output install rpm
 	    echo "pkg-install:stage-install"
 	    apt-get -y --simple-output install --manifest "$tmpfile"  2>"$errpipe" || rc=$?
 	fi
