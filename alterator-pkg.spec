@@ -3,8 +3,8 @@
 %define _altdata_dir %_datadir/alterator
 
 Name: alterator-pkg
-Version: 1.5
-Release: alt6
+Version: 2.0
+Release: alt1
 
 %add_findreq_skiplist %_libexecdir/alterator/backend3/pkg-base
 %add_findreq_skiplist %_datadir/install2/initinstall.d/*
@@ -67,6 +67,9 @@ sed -e "s/@arch@/$RPM_ARCH/g" \
 %_alterator_backend3dir/*
 
 %changelog
+* Wed Jan 21 2009 Stanislav Ievlev <inger@altlinux.org> 2.0-alt1
+- add support for chroot initialization and basesystem installation
+
 * Fri Dec 05 2008 Vladislav Zavjalov <slazav@altlinux.org> 1.5-alt6
 - rebuild with new l10n
 
