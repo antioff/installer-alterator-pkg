@@ -24,7 +24,8 @@
 (define (stage v)
   (cell-set! *total* 0)
   (progress maximum 0 value 0)
-  (stage-l text (bold v)))
+  (stage-l text (bold v))
+  (status-l text ""))
 
 (define (message-handler args)
   (and-let* ((msg (cond-plistq 'message args #f)))

@@ -1,9 +1,9 @@
 #!/bin/sh -efu
 
-. install2-sh-functions
+. install2-init-functions
 
 # clean apt cache
-exec_chroot apt-get clean
+run_chroot apt-get clean
 
 # setup apt sources
 sources_list()
@@ -15,13 +15,18 @@ sources_list()
 	printf 'rpm %s ALTLinux %s\n' "$url" "${comps% }" > "$destdir/etc/apt/sources.list.d/sources.installer.list"
 }
 
+sources_cdrom()
+{
+    run_chroot mount "$cdrom_stage3"
+    run_chroot apt-cdrom --cdrom "$cdrom_stage3" --no-mount -o dir::etc=/etc/apt/sources.list.d add
+    run_chroot umount "$cdrom_stage3"
+}
+
 case "$METHOD" in
 	cdrom)
 		printf '%s\t%s\t%s\t%s\t%s\n' "$CDROMDEV" "$cdrom_stage3" "udf,iso9660" "ro,noauto,user,utf8" "0 0" >> "$destdir/etc/fstab"
 		mkdir -p -- "$destdir/$cdrom_stage3"
-		mount --bind "$image_dir" "$destdir/$cdrom_stage3"
-		run_chroot apt-cdrom --cdrom "$cdrom_stage3" --no-mount -o dir::etc=/etc/apt/sources.list.d add
-		umount "$destdir/$cdrom_stage3"
+		sources_cdrom
 		;;
 	http|ftp)
 		sources_list "$image_url" "base"
