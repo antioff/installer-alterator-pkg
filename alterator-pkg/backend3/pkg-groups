@@ -5,8 +5,6 @@ profiledir="/var/lib/install3/"
 groupsdir="$profiledir/groups"
 listsdir="$profiledir/lists"
 
-alterator_api_version=1
-
 . alterator-sh-functions
 
 directory_awk()
@@ -62,7 +60,12 @@ on_message()
 {
 	case "$in_action" in
 	    list)
+		echo '('
 		list_groups
+		echo ')'
+		;;
+	    *)
+		echo '#f'
 		;;
 	esac
 }
