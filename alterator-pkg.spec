@@ -59,7 +59,6 @@ sed -e "s/@arch@/$RPM_ARCH/g" \
 %_sysconfdir/alterator/pkg-sources
 %_datadir/alterator/applications/*
 %_datadir/alterator/design/*/*
-%_datadir/alterator/templates/*
 %_datadir/alterator/ui/*
 %_datadir/alterator/help/*/*
 %_datadir/install2/initinstall.d/*
