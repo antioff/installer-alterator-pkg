@@ -21,7 +21,7 @@ Summary: additional package installation
 License: GPL
 Group: System/Configuration/Other
 
-Requires: alterator >= 4.6-alt3 alterator-sh-functions libshell
+Requires: alterator >= 4.6-alt3 alterator-sh-functions libshell alterator-l10n >= 0.17-alt1
 Requires: apt >= 0.5.15lorg2-alt23
 Conflicts: alterator-fbi < 5.5-alt3
 Conflicts: alterator-lookout < 1.5-alt2
@@ -31,7 +31,7 @@ Obsoletes: alterator-apt
 
 Conflicts: alterator-fbi < 2.2-alt5
 
-BuildPreReq: alterator >= 4.6-alt3 alterator-fbi >= 5.5-alt3, alterator-l10n
+BuildPreReq: alterator >= 4.6-alt3 alterator-fbi >= 5.5-alt3, alterator-l10n >= 0.17-alt1
 
 # Automatically added by buildreq on Mon Jul 11 2005 (-bi)
 BuildRequires: alterator
@@ -60,7 +60,6 @@ sed -e "s/@arch@/$RPM_ARCH/g" \
 %_datadir/alterator/applications/*
 %_datadir/alterator/design/*/*
 %_datadir/alterator/ui/*
-%_datadir/alterator/help/*/*
 %_datadir/install2/initinstall.d/*
 %_datadir/install2/postinstall.d/*
 %_alterator_backend3dir/*
