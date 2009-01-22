@@ -12,6 +12,8 @@ pipedir="/var/run/alterator-pkg/"
 errpipe="$pipedir/stderr.fifo"
 inpipe="$pipedir/stdin.fifo"
 
+alterator_api_version=1
+
 pipe_pid=
 templist=
 
@@ -147,10 +149,7 @@ on_message()
 				write_pipe "$in_message"
 				;;
 			esac
-			write_nop
 			;;
-		*)
-			echo '#f'
 	esac
 }
 

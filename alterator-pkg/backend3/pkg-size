@@ -13,6 +13,8 @@ errpipe="$pipedir/stderr.fifo"
 
 templist=
 
+alterator_api_version=1
+
 . alterator-sh-functions
 
 ### initial actions
@@ -110,10 +112,7 @@ on_message()
 	case "$in_action" in
 		write)
 			start_pipe
-			write_nop
 			;;
-		*)
-			echo '#f'
 	esac
 }
 

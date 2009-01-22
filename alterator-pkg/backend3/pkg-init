@@ -1,6 +1,5 @@
 #!/bin/sh -efu
 
-pid=
 alterator_api_version=1
 
 . install2-sh-functions
