@@ -1,4 +1,4 @@
-%define distro_version 4.1
+%define distro_version 5.0
 
 %define _altdata_dir %_datadir/alterator
 
