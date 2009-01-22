@@ -4,7 +4,7 @@
 
 Name: alterator-pkg
 Version: 2.0
-Release: alt1
+Release: alt2
 
 %add_findreq_skiplist %_libexecdir/alterator/backend3/pkg-init
 %add_findreq_skiplist %_datadir/install2/initinstall.d/*
@@ -65,6 +65,10 @@ sed -e "s/@arch@/$RPM_ARCH/g" \
 %_alterator_backend3dir/*
 
 %changelog
+* Thu Jan 22 2009 Stanislav Ievlev <inger@altlinux.org> 2.0-alt2
+- update some backends up to alterator_api_version = 1
+- use help directly from alterator-l10n
+
 * Wed Jan 21 2009 Stanislav Ievlev <inger@altlinux.org> 2.0-alt1
 - add support for chroot initialization and basesystem installation
 
