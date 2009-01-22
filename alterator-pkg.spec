@@ -21,17 +21,17 @@ Summary: additional package installation
 License: GPL
 Group: System/Configuration/Other
 
-Requires: alterator >= 3.9-alt2 alterator-sh-functions libshell
+Requires: alterator >= 4.6-alt3 alterator-sh-functions libshell
 Requires: apt >= 0.5.15lorg2-alt23
-Conflicts: alterator-fbi < 2.10-alt6
-Conflicts: alterator-lookout < 1.2-alt1
+Conflicts: alterator-fbi < 5.5-alt3
+Conflicts: alterator-lookout < 1.5-alt2
 
 Provides: alterator-apt = %version
 Obsoletes: alterator-apt
 
 Conflicts: alterator-fbi < 2.2-alt5
 
-BuildPreReq: alterator >= 3.5-alt1 alterator-fbi >= 0.16-alt2, alterator-l10n
+BuildPreReq: alterator >= 4.6-alt3 alterator-fbi >= 5.5-alt3, alterator-l10n
 
 # Automatically added by buildreq on Mon Jul 11 2005 (-bi)
 BuildRequires: alterator
