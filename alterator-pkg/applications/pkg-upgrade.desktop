@@ -1,9 +1,0 @@
-[Desktop Entry]
-Type=Application
-Categories=X-Alterator-Pkg
-Icon=pkg-upgrade
-Terminal=false
-Name=Updates
-X-Alterator-URI=/pkg/upgrade
-X-Alterator-Help=pkg-upgrade
-X-Alterator-Weight=1

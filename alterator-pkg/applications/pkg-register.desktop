@@ -1,9 +1,11 @@
 [Desktop Entry]
 Type=Application
 Terminal=false
-Categories=X-Alterator-Pkg
+Categories=X-Alterator-Hidden
 Icon=pkg-register
 Name=Additional disks
 X-Alterator-URI=/pkg/register
 X-Alterator-Help=pkg-register
 X-Alterator-Weight=0
+Name[ru]=Дополнительные диски
+Name[uk]=Додаткові диски
