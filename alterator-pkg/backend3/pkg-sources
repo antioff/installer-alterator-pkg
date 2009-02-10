@@ -1,7 +1,7 @@
 #!/bin/sh
 
 po_domain="alterator-pkg"
-datadir=/etc/alterator/pkg-sources/
+repository_dir=/etc/apt/repositories
 sourcelist="/etc/apt/sources.list /etc/apt/sources.list.d/*"
 
 uri_re='^\(ftp\|http\|file\)://[a-zA-Z0-9._/-]\+$'
@@ -9,22 +9,36 @@ prefix_re="[[:space:]]*rpm[[:space:]]\+\([^[:space:]]\+[[:space:]]\+\)\?"
 base_re="$prefix_re\([^[:space:]]\+\)"
 all_re="^#\?$base_re"
 
+rpm_arch="$(rpm --eval '%_host_cpu')"
+
 . alterator-sh-functions
 . shell-quote
+
+### special hackaround for backward compatibility
+make_pattern()
+{
+    local r_path="$1";shift
+    local r_noarch="$1";shift
+    local r_comps="$1";shift
+
+    printf '%s%%20%s%%20%s' "$r_path" "$rpm_arch" "$r_comps"
+    [ "$r_noarch" = "no" ] ||
+	printf ';%s%%20noarch%%20%s' "$r_path" "$r_comps"
+}
 
 ### desktop-like files
 desktop_awk()
 {
     alterator-dump-desktop \
         -v lang="$in_language" \
-        -v out="X-Alterator-URI;Name" \
-        -v def="/notfound;" \
+        -v out="X-Path;X-Has-Noarch;X-Components;Name" \
+        -v def="/notfound;no;classic;" \
 	"$@"
 }
 
 desktop_list()
 {
-    find $datadir -name '*.desktop'
+    find $repository_dir -name '*.desktop'
 }
 
 
@@ -179,7 +193,9 @@ first_repository()
 	while read i; do
 	local name="${i%%.desktop}"
 	desktop_awk "$i"|
-	    (read pattern description; has_uri "$pattern" && echo "${name##*/}")
+	    (read r_path r_noarch r_comps description;
+		pattern="$(make_pattern "$r_path" "$r_noarch" "$r_comps")"
+		has_uri "$pattern" && echo "${name##*/}")
 	done|
 	head -n1
 }
@@ -190,27 +206,32 @@ list_repository()
 	while read i; do
 	local name="${i%%.desktop}"
 	desktop_awk "$i"|
-	    (read pattern description; write_repository_item "${name##*/}" "$description" "$pattern")
+	    (read r_path r_noarch r_comps description;
+		pattern="$(make_pattern "$r_path" "$r_noarch" "$r_comps")"
+		write_repository_item "${name##*/}" "$description" "$pattern")
     done
 }
 
 
 list_mirror()
 {
-    [ -f "$datadir/$1.desktop" ] || return 0
+
+    [ -f "$repository_dir/$1.desktop" ] || return 0
 
     write_enum_item "inactive" "`_ "inactive"`"
-    desktop_awk "$datadir/$1.desktop"|
-	(read pattern description;
+    desktop_awk "$repository_dir/$1.desktop"|
+	(read r_path r_noarch r_comps description;
+	    pattern="$(make_pattern "$r_path" "$r_noarch" "$r_comps")"
 	    list_uri "$pattern"|write_enum)
 }
 
 read_mirror()
 {
-    [ -f "$datadir/$1.desktop" ] || return 0
+    [ -f "$repository_dir/$1.desktop" ] || return 0
 
-    desktop_awk "$datadir/$1.desktop"|
-	(read pattern description;
+    desktop_awk "$repository_dir/$1.desktop"|
+	(read r_path r_noarch r_comps description;
+	    pattern="$(make_pattern "$r_path" "$r_noarch" "$r_comps")"
 	    write_string_param label "$description"
 	    write_string_param uri "$(read_uri "$pattern")")
 }
@@ -221,12 +242,13 @@ write_mirror()
     local new_uri="$1";shift
 
     [ -n "$name" -a -n "$new_uri" ] || return 0
-    [ -f "$datadir/$name.desktop" ] || return 0
+    [ -f "$repository_dir/$name.desktop" ] || return 0
 
-    desktop_awk "$datadir/$name.desktop"|
-	(read pattern description;
-	 off_uri "$pattern"
-	 [ "$new_uri" = "inactive" ] || on_uri "$pattern" "$new_uri")
+    desktop_awk "$repository_dir/$name.desktop"|
+	(read r_path r_noarch r_comps description;
+	    pattern="$(make_pattern "$r_path" "$r_noarch" "$r_comps")"
+	    off_uri "$pattern"
+	    [ "$new_uri" = "inactive" ] || on_uri "$pattern" "$new_uri")
 }
 
 new_mirror()
@@ -235,11 +257,12 @@ new_mirror()
     local new_uri="$1";shift
 
     [ -n "$name" -a -n "$new_uri" ] || return 0
-    [ -f "$datadir/$name.desktop" ] || return 0
+    [ -f "$repository_dir/$name.desktop" ] || return 0
 
-    desktop_awk "$datadir/$name.desktop"|
-	(read pattern description;
-	 add_uri "$pattern" "$new_uri")
+    desktop_awk "$repository_dir/$name.desktop"|
+	(read r_path r_noarch r_comps description;
+	    pattern="$(make_pattern "$r_path" "$r_noarch" "$r_comps")"
+	    add_uri "$pattern" "$new_uri")
 }
 
 delete_mirror()
@@ -250,11 +273,12 @@ delete_mirror()
     [ "$uri" != "inactive" ] || return 0
 
     [ -n "$name" -a -n "$uri" ] || return 0
-    [ -f "$datadir/$name.desktop" ] || return 0
+    [ -f "$repository_dir/$name.desktop" ] || return 0
 
-    desktop_awk "$datadir/$name.desktop"|
-	(read pattern description;
-	 delete_uri "$pattern" "$uri")
+    desktop_awk "$repository_dir/$name.desktop"|
+	(read r_path r_noarch r_comps description;
+	    pattern="$(make_pattern "$r_path" "$r_noarch" "$r_comps")"
+	    delete_uri "$pattern" "$uri")
 }
 
 on_message()

@@ -1,7 +1,0 @@
-[Desktop Entry]
-Type=Application
-Icon=sisyphus
-Terminal=false
-Name=Updates for ALT Linux @version@
-Name[ru]=Обновления для ALT Linux @version@
-X-Alterator-URI=/updates/@version@%20@arch@%20updates

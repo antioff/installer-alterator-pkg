@@ -12,8 +12,7 @@ Release: alt2
 
 Packager: Stanislav Ievlev <inger@altlinux.org>
 
-#package contains arch depended configs for pkg-sources
-#BuildArch: noarch
+BuildArch: noarch
 
 Source:%name-%version.tar
 
@@ -47,16 +46,12 @@ additional package installation
 
 %build
 %make_build
-sed -e "s/@arch@/$RPM_ARCH/g" \
-    -e "s/@version@/%distro_version/g" \
-    -i pkg-sources/*.desktop
 
 %install
 %makeinstall HTMLROOT=%buildroot%_var/www/
 %find_lang %name
 
 %files -f %name.lang
-%_sysconfdir/alterator/pkg-sources
 %_datadir/alterator/applications/*
 %_datadir/alterator/design/*/*
 %_datadir/alterator/ui/*

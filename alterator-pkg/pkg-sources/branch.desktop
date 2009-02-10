@@ -1,7 +1,0 @@
-[Desktop Entry]
-Type=Application
-Icon=sisyphus
-Terminal=false
-Name=ALT Linux @version@ stable branch
-Name[ru]=Стабильная ветка ALT Linux @version@
-X-Alterator-URI=/@version@/branch%20@arch@%20classic;/@version@/branch%20noarch%20classic

@@ -1,6 +1,0 @@
-[Desktop Entry]
-Type=Application
-Icon=sisyphus
-Terminal=false
-Name=ALT Linux @version@ Server
-X-Alterator-URI=/@version@/Server/current%20@arch@%20main

@@ -1,7 +1,0 @@
-[Desktop Entry]
-Type=Application
-Icon=sisyphus
-Terminal=false
-Name=ALT Linux @version@ Server with addons
-Name[ru]=ALT Linux @version@ Server с дополнениями
-X-Alterator-URI=/@version@/Server/current%20@arch@%20main%20contrib
