@@ -4,7 +4,7 @@
 
 Name: alterator-pkg
 Version: 2.1
-Release: alt1
+Release: alt2
 
 %add_findreq_skiplist %_libexecdir/alterator/backend3/pkg-init
 %add_findreq_skiplist %_datadir/install2/initinstall.d/*
@@ -20,7 +20,7 @@ Summary: additional package installation
 License: GPL
 Group: System/Configuration/Other
 
-Requires: alterator >= 4.6-alt3 alterator-sh-functions libshell alterator-l10n >= 1.6-alt1
+Requires: alterator >= 4.6-alt3 alterator-sh-functions libshell alterator-l10n >= 1.6-alt6
 Requires: apt >= 0.5.15lorg2-alt23
 Conflicts: alterator-fbi < 5.5-alt3
 Conflicts: alterator-lookout < 1.5-alt2
@@ -58,6 +58,9 @@ additional package installation
 %_alterator_backend3dir/*
 
 %changelog
+* Tue Feb 17 2009 Stanislav Ievlev <inger@altlinux.org> 2.1-alt2
+- improve pkg-sources ui: replace magic url with ajax button
+
 * Tue Feb 10 2009 Stanislav Ievlev <inger@altlinux.org> 2.1-alt1
 - use repository database from apt-conf
 - use translations directly from alterator-l10n
