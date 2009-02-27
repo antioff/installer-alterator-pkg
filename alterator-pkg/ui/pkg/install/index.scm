@@ -86,12 +86,16 @@
 
 (frame:on-back (thunk (frame:replace "/pkg/groups") 'cancel))
 
-(vbox max-height 150
-	(spacer)
-	(document:id stage-l (label ""))
-	(document:id progress (progressbar maximum 1 value 1 text (_ "Preparing...")))
-	(document:id status-l (label ""))
-	(spacer))
+(define slideshow (make-widget "slideshow"))
+
+(gridbox
+  columns "100"
+  margin 10
+  (slideshow text "/usr/share/install2/slideshow" width 650 height 300 align "center")
+  (label)
+  (document:id stage-l (label ""))
+  (document:id progress (progressbar maximum 1 value 1 text (_ "Preparing...")))
+  (document:id status-l (label "")))
 
 ;;; Logic
 (document:root (when loaded
