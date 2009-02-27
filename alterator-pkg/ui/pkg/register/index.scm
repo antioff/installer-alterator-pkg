@@ -40,7 +40,7 @@ please insert them one by one and press 'Add' button"))
          (spacer)
          (hbox align "left"
 	       (document:id add-button (button text (_ "Add") (when clicked (add-disk))))
-	       (label "")
+	       (label)
 	       (document:id del-button (button text (_ "Remove") (when clicked (del-disk)))))
          (spacer)
 	 )
