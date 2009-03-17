@@ -2,6 +2,8 @@
 
 . install2-init-functions
 
+cdrom_dir="/media/cdrom"
+
 # clean apt cache
 run_chroot apt-get clean
 
@@ -17,15 +19,15 @@ sources_list()
 
 sources_cdrom()
 {
-    run_chroot mount "$cdrom_stage3"
-    run_chroot apt-cdrom --cdrom "$cdrom_stage3" --no-mount -o dir::etc=/etc/apt/sources.list.d add
-    run_chroot umount "$cdrom_stage3"
+    run_chroot mount "$cdrom_dir"
+    run_chroot apt-cdrom --cdrom "$cdrom_dir" --no-mount -o dir::etc=/etc/apt/sources.list.d add
+    run_chroot umount "$cdrom_dir"
 }
 
 case "$METHOD" in
 	cdrom)
-		printf '%s\t%s\t%s\t%s\t%s\n' "$CDROMDEV" "$cdrom_stage3" "udf,iso9660" "ro,noauto,user,utf8" "0 0" >> "$destdir/etc/fstab"
-		mkdir -p -- "$destdir/$cdrom_stage3"
+		printf '%s\t%s\t%s\t%s\t%s\n' "$CDROMDEV" "$cdrom_dir" "udf,iso9660" "ro,noauto,user,utf8" "0 0" >> "$destdir/etc/fstab"
+		mkdir -p -- "$destdir/$cdrom_dir"
 		sources_cdrom
 		;;
 	http|ftp)
