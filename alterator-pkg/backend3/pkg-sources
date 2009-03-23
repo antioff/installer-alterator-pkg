@@ -281,6 +281,11 @@ delete_mirror()
 	    delete_uri "$pattern" "$uri")
 }
 
+### normalize sources
+sed  \
+    -e "s/^\(#\?\)$prefix_re\([^[:space:]]\+\)\/\([[:space:]]\+\)\(noarch\|$rpm_arch\)/\1rpm \2\3\4\5/" \
+    -i $sourcelist
+
 on_message()
 {
 	case "$in_action" in
