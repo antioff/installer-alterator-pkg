@@ -36,7 +36,8 @@
              ((string=? "pkg-install:stage-rpm" msg)
               (stage (_ "Installing base system")))
              ((string=? "pkg-install:stage-install" msg)
-              (stage (_ "Installing software")))
+              (stage (_ "Installing software"))
+              (status-l text (_ "Loading package information...")))
 
              ;;yesno/finish/change
 	     ((string-prefix? "apt-get:media-change:" msg)
