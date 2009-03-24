@@ -285,6 +285,9 @@ delete_mirror()
 sed  \
     -e "s/^\(#\?\)$prefix_re\([^[:space:]]\+\)\/\([[:space:]]\+\)\(noarch\|$rpm_arch\)/\1rpm \2\3\4\5/" \
     -i $sourcelist
+sed \
+    -e 's/[[:space:]]\+$//' \
+    -i $sourcelist
 
 on_message()
 {
