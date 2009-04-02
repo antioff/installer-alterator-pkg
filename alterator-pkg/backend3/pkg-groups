@@ -1,20 +1,9 @@
 #!/bin/sh
 
-profiledir="/var/lib/install3/"
-
-groupsdir="$profiledir/groups"
-listsdir="$profiledir/lists"
+profile_dir="/var/lib/install3/"
+groups_dir="$profile_dir/groups"
 
 . alterator-sh-functions
-
-directory_awk()
-{
-    alterator-dump-desktop \
-	-v lang="$in_language" \
-	-v out="X-Alterator-Required;X-Alterator-PackageList;X-Alterator-Conflicts;Name" \
-	-v def="no;notfound;notfound;" \
-	"$@"
-}
 
 print_required()
 {
@@ -34,26 +23,30 @@ print_notfound()
     fi
 }
 
-print_directory()
+print_groups()
 {
     local IFS='	'
     while read id required lists conflicts name; do
+	id="${id##*/}"
+	id="${id%%.directory}"
 	printf '("%s" required %s lists "%s" conflicts "%s" label "%s")\n' \
 	    "$id" \
 	    "$(print_required "$required")" \
-	    "$(print_notfound $lists)" \
-	    "$(print_notfound $conflicts)" \
+	    "$(print_notfound "$lists")" \
+	    "$(print_notfound "$conflicts")" \
 	    "$name"
     done
 }
 
 list_groups()
 {
-    for f in $groupsdir/*.directory; do
-	local name="${f##*/}"
-	printf '%s\t' "${name%%.directory}"
-	directory_awk "$f"
-    done | print_directory
+    [ ! -d "$groups_dir" ] ||
+	find "$groups_dir" -type f -name "*.directory"|
+	    xargs alterator-dump-desktop \
+		-v lang="$in_language" \
+		-v out="Filename;X-Alterator-Required;X-Alterator-PackageList;X-Alterator-Conflicts;Name" \
+		-v def="notfound;no;notfound;notfound;" |
+	    print_groups
 }
 
 on_message()
