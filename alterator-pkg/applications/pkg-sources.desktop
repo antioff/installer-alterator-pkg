@@ -6,5 +6,4 @@ Terminal=false
 Name=Install sources
 X-Alterator-URI=/pkg/sources
 X-Alterator-Help=pkg-sources
-X-Alterator-Weight=0
 Name[ru]=Источники для установки ПО

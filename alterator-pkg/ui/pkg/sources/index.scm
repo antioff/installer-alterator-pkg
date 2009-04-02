@@ -19,6 +19,7 @@
 ;;; UI
 
 (gridbox columns "0;100"
+	 margin "10"
 	 ;;
 	 (label text (_ "Repositories:") colspan 2)
 	 ;;
@@ -36,7 +37,7 @@
 	 (label colspan 2)
 	 ;;
 	 (spacer)
-	 (button text (_ "Anvanced...") align "left"
+	 (button text (_ "Advanced...") align "left"
 	         (when clicked (frame:replace "/pkg/sources/mirrors" 'name (repositories value)))))
 
 ;;; Logic
