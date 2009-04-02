@@ -4,7 +4,7 @@
 
 Name: alterator-pkg
 Version: 2.1
-Release: alt5
+Release: alt6
 
 %add_findreq_skiplist %_libexecdir/alterator/backend3/pkg-init
 %add_findreq_skiplist %_datadir/install2/initinstall.d/*
@@ -58,6 +58,10 @@ additional package installation
 %_alterator_backend3dir/*
 
 %changelog
+* Thu Apr 02 2009 Stanislav Ievlev <inger@altlinux.org> 2.1-alt6
+- pkg-sources: little ui improvements (fix typo, add margin)
+- pkg-groups: improve backend work with nonexistent or empty groups directory
+
 * Tue Mar 24 2009 Stanislav Ievlev <inger@altlinux.org> 2.1-alt5
 - normalize sources lists after synaptic work
 - more information for users when apt loading package information
