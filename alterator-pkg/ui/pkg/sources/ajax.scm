@@ -3,7 +3,7 @@
 	       :export (init))
 
 (define (advanced)
-  (form-replace (format #f "/pkg/sources/mirrors?name=~A" (form-value "name"))))
+  (form-replace "/pkg/sources/mirrors" 'name (form-value "name")))
 
 (define (init)
   (form-bind "advanced" "click" advanced))
