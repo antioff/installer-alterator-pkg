@@ -53,6 +53,7 @@ message_quote()
 stderr_handler()
 {
     while read -r n; do
+	printf >&2 '%s\n' "$n"
 	alterator-mailbox-send "error \"$(message_quote "$n")\""
     done <"$errpipe"
 }
@@ -60,6 +61,8 @@ stderr_handler()
 stdout_handler()
 {
     while read -r n;do
+	[ -z "${DURING_INSTALL-}" ] ||
+		printf >&2 '%s\n' "$n"
 	alterator-mailbox-send "message \"$(message_quote "$n")\""
     done
     write_pipe "q"
@@ -89,14 +92,14 @@ make_apt()
 	local rc=0
 	echo "pkg-install:start"
 	local tmpfile="$(make_manifest $in_lists)"
-	if [ -s "$tmpfile" ] ;then
+	if [ -s "$tmpfile" ]; then
 	    stderr_handler &
 	    echo "pkg-install:stage-index"
 	    apt-get update
 	    echo "pkg-install:stage-rpm"
 	    apt-get -y --simple-output install rpm
 	    echo "pkg-install:stage-install"
-	    apt-get -y --simple-output install --manifest "$tmpfile"  2>"$errpipe" || rc=$?
+	    apt-get -y --simple-output install --manifest "$tmpfile" 2>"$errpipe" || rc=$?
 	fi
 	rm -f "$tmpfile"
 	echo "pkg-install:finish:$rc"
