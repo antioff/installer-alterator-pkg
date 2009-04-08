@@ -4,7 +4,7 @@
 
 Name: alterator-pkg
 Version: 2.1
-Release: alt6
+Release: alt7
 
 %add_findreq_skiplist %_libexecdir/alterator/backend3/pkg-init
 %add_findreq_skiplist %_datadir/install2/initinstall.d/*
@@ -22,7 +22,7 @@ Group: System/Configuration/Other
 
 Requires: alterator >= 4.6-alt3 alterator-sh-functions libshell alterator-l10n >= 2.1-alt8
 Requires: apt >= 0.5.15lorg2-alt23
-Conflicts: alterator-fbi < 5.5-alt3
+Conflicts: alterator-fbi < 5.10-alt1
 Conflicts: alterator-lookout < 1.5-alt2
 
 Provides: alterator-apt = %version
@@ -58,6 +58,9 @@ additional package installation
 %_alterator_backend3dir/*
 
 %changelog
+* Wed Apr 08 2009 Stanislav Ievlev <inger@altlinux.org> 2.1-alt7
+- little improvements in ajax code
+
 * Thu Apr 02 2009 Stanislav Ievlev <inger@altlinux.org> 2.1-alt6
 - pkg-sources: little ui improvements (fix typo, add margin)
 - pkg-groups: improve backend work with nonexistent or empty groups directory
