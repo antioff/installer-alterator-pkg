@@ -4,7 +4,7 @@
 
 Name: alterator-pkg
 Version: 2.1
-Release: alt7
+Release: alt8
 
 %add_findreq_skiplist %_libexecdir/alterator/backend3/pkg-init
 %add_findreq_skiplist %_datadir/install2/initinstall.d/*
@@ -58,6 +58,9 @@ additional package installation
 %_alterator_backend3dir/*
 
 %changelog
+* Fri Apr 10 2009 Dmitry V. Levin <ldv@altlinux.org> 2.1-alt8
+- backend3/pkg-install: Forward apt-get messages to stderr.
+
 * Wed Apr 08 2009 Stanislav Ievlev <inger@altlinux.org> 2.1-alt7
 - little improvements in ajax code
 
