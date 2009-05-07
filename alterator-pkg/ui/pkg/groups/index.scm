@@ -160,6 +160,7 @@
   (when loaded
     (woo-catch/message
       (thunk
+        (frame:back-activity #f)
         (woo-write "pkg-init")
 	(let* ((pkg-groups (woo-list "/pkg-groups")))
 	  (if (null? pkg-groups)
