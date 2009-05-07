@@ -130,7 +130,7 @@
 
   ;;
   (spacer)
-  (label text (_ "Additional packages:"))
+  (label text (_ "Additional applications:"))
   (spacer)
   ;;
   (spacer)
