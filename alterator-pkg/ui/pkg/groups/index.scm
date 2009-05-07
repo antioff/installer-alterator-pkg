@@ -75,17 +75,31 @@
   (and (string-prefix? prefix str)
        (list-ref (string-cut str #\:) pos)))
 
+(define (pkg-size-string msg)
+  (if (string-null? msg)
+    msg
+    (let* ((len (- (string-length msg) 1))
+	   (first-msg (substring msg 0 (- len 1)))
+	   (last-msg (string-ref msg len)))
+      (string-append
+	first-msg
+	(case last-msg
+	  ((#\k) (_ "kB"))
+	  ((#\M) (_ "MB"))
+	  ((#\G) (_ "GB"))
+	  ((#\T) (_ "TB"))
+	  (else (string last-msg)))))))
+	
 (define (pkg-size-label msg)
-  (size text (format #f "~A:~A" (_ "Required disk space") msg)))
+  (size text (format #f "~A: ~A" (_ "Required disk space") (pkg-size-string msg))))
 
 (define (pkg-message-handler msg)
   (and-let* ((msg (cond-plistq 'message msg #f)))
 	    (cond
 	      ((string=? msg "pkg-size:start")
 	       (pkg-size-label (_ "calculating...")))
-	      ((string-prefix-at-pos msg "apt-get:status:disk-size:" 3) =>
-		(lambda(result)
-		  (pkg-size-label (string-append result "B"))))
+	      ((string-prefix-at-pos msg "apt-get:status:disk-size:" 3)
+	        => pkg-size-label)
 	      ((string-prefix-at-pos msg "pkg-size:finish" 2) =>
 	        (lambda(result)
 		  (and (string=? result "100") (pkg-size-label (_ "unable to calculate"))))))))
@@ -112,11 +126,11 @@
 ;;; UI
 
 (gridbox
-  columns "10;80;10"
+  columns "20;50;20"
 
   ;;
   (spacer)
-  (label text (_ "Select groups you want to install:"))
+  (label text (_ "Additional packages:"))
   (spacer)
   ;;
   (spacer)
