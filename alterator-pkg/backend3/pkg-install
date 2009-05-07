@@ -130,6 +130,7 @@ stop_pipe()
 
 start_pipe()
 {
+    run-parts /usr/lib/alterator/hooks/pkg-preinstall.d
     stop_pipe
     make_pipe&
     pipe_pid=$!

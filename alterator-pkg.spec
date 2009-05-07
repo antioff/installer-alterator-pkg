@@ -53,6 +53,7 @@ additional package installation
 %_datadir/alterator/applications/*
 %_datadir/alterator/design/*/*
 %_datadir/alterator/ui/*
+%_libexecdir/alterator/hooks/pkg-preinstall.d
 %_datadir/install2/initinstall.d/*
 %_datadir/install2/postinstall.d/*
 %_alterator_backend3dir/*
