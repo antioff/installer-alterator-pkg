@@ -91,7 +91,7 @@
 	  (else (string last-msg)))))))
 	
 (define (pkg-size-label msg)
-  (size text (format #f "~A: ~A" (_ "Required disk space") (pkg-size-string msg))))
+  (size text (format #f "~A: ~A" (_ "Required disk space") msg)))
 
 (define (pkg-message-handler msg)
   (and-let* ((msg (cond-plistq 'message msg #f)))
@@ -99,7 +99,7 @@
 	      ((string=? msg "pkg-size:start")
 	       (pkg-size-label (_ "calculating...")))
 	      ((string-prefix-at-pos msg "apt-get:status:disk-size:" 3)
-	        => pkg-size-label)
+	        => (lambda(msg) (pkg-size-label (pkg-size-string msg))))
 	      ((string-prefix-at-pos msg "pkg-size:finish" 2) =>
 	        (lambda(result)
 		  (and (string=? result "100") (pkg-size-label (_ "unable to calculate"))))))))
