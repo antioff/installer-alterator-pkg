@@ -4,7 +4,7 @@
 
 Name: alterator-pkg
 Version: 2.1
-Release: alt9
+Release: alt10
 
 %add_findreq_skiplist %_libexecdir/alterator/backend3/pkg-init
 %add_findreq_skiplist %_datadir/install2/initinstall.d/*
@@ -20,7 +20,7 @@ Summary: additional package installation
 License: GPL
 Group: System/Configuration/Other
 
-Requires: alterator >= 4.6-alt3 alterator-sh-functions libshell alterator-l10n >= 2.1-alt8
+Requires: alterator >= 4.6-alt3 alterator-sh-functions libshell alterator-l10n >= 2.3-alt6
 Requires: apt >= 0.5.15lorg2-alt23
 Conflicts: alterator-fbi < 5.10-alt1
 Conflicts: alterator-lookout < 1.5-alt2
@@ -59,6 +59,12 @@ additional package installation
 %_alterator_backend3dir/*
 
 %changelog
+* Thu May 07 2009 Stanislav Ievlev <inger@altlinux.org> 2.1-alt10
+- disable button 'previous' (closes: #19814)
+- add pkg-preinstall.d hook (closes: #19814)
+- translate size units (closes: #19504)
+- little ui improvements (closes: #19608)
+
 * Wed Apr 15 2009 Stanislav Ievlev <inger@altlinux.org> 2.1-alt9
 - fix name of default apt component
 
