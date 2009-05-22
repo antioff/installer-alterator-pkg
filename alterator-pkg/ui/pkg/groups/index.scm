@@ -79,7 +79,7 @@
   (if (string-null? msg)
     msg
     (let* ((len (- (string-length msg) 1))
-	   (first-msg (substring msg 0 (- len 1)))
+	   (first-msg (substring msg 0 len))
 	   (last-msg (string-ref msg len)))
       (string-append
 	first-msg
