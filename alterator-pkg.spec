@@ -4,7 +4,7 @@
 
 Name: alterator-pkg
 Version: 2.1
-Release: alt10
+Release: alt11
 
 %add_findreq_skiplist %_libexecdir/alterator/backend3/pkg-init
 %add_findreq_skiplist %_datadir/install2/initinstall.d/*
@@ -59,6 +59,9 @@ additional package installation
 %_alterator_backend3dir/*
 
 %changelog
+* Fri May 22 2009 Stanislav Ievlev <inger@altlinux.org> 2.1-alt11
+- fix installation size displaying
+
 * Thu May 07 2009 Stanislav Ievlev <inger@altlinux.org> 2.1-alt10
 - disable button 'previous' (closes: #19814)
 - add pkg-preinstall.d hook (closes: #19814)
