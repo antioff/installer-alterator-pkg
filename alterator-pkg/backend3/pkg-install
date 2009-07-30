@@ -73,11 +73,12 @@ stdout_handler()
 
 make_manifest()
 {
-    rm -f "$templist"
+    [ "$#" -gt 0 ] || return
+
     templist="$(mktemp -t pkg-install.XXXXXX)"
 
 	cd "$listsdir"
-	    cat "$@" ".base" |
+	    cat "$@"|
 		sed -r \
 		    -e '/^[[:space:]]*$/ d'\
 		    -e '/^[[:space:]]*#/ d' >"$templist"
@@ -91,17 +92,32 @@ make_apt()
 {
 	local rc=0
 	echo "pkg-install:start"
-	local tmpfile="$(make_manifest $in_lists)"
-	if [ -s "$tmpfile" ]; then
-	    stderr_handler &
+	local base_tmpfile="$(make_manifest .base)"
+	local rest_tmpfile="$(make_manifest $in_lists)"
+
+	echo "base_tmpfile=$base_tmpfile" >&2
+	echo "rest_tmpfile=$rest_tmpfile" >&2
+
+	if [ -s "$base_tmpfile" -o -s "$rest_tmpfile" ]; then
 	    echo "pkg-install:stage-index"
 	    apt-get update
+
 	    echo "pkg-install:stage-rpm"
 	    apt-get -y --simple-output install rpm
-	    echo "pkg-install:stage-install"
-	    apt-get -y --simple-output install --manifest "$tmpfile" 2>"$errpipe" || rc=$?
+
+	    echo "pkg-install:stage-install-base"
+	    if [ -s "$base_tmpfile" ]; then
+		stderr_handler &
+		apt-get -y --simple-output install --manifest "$base_tmpfile" 2>"$errpipe" || rc=$?
+	    fi
+
+	    echo "pkg-install:stage-install-rest"
+	    if [ "$rc" = "0" -a -s "$rest_tmpfile" ]; then
+		stderr_handler &
+		apt-get -y --simple-output install --manifest "$rest_tmpfile" 2>"$errpipe" || rc=$?
+	    fi
 	fi
-	rm -f "$tmpfile"
+	rm -f -- "$base_tmpfile" "$rest_tmpfile"
 	echo "pkg-install:finish:$rc"
 }
 

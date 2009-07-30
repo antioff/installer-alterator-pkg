@@ -35,8 +35,11 @@
               (stage (_ "Building packages list")))
              ((string=? "pkg-install:stage-rpm" msg)
               (stage (_ "Installing base system")))
-             ((string=? "pkg-install:stage-install" msg)
-              (stage (_ "Installing software"))
+             ((string=? "pkg-install:stage-install-base" msg)
+              (stage (_ "Installing software (base)"))
+              (status-l text (_ "Loading package information...")))
+             ((string=? "pkg-install:stage-install-rest" msg)
+              (stage (_ "Installing software (additional)"))
               (status-l text (_ "Loading package information...")))
 
              ;;yesno/finish/change
