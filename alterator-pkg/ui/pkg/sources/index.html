@@ -1,12 +1,8 @@
 <!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0//EN" "http://www.w3.org/TR/REC-html40/strict.dtd">
 <!-- sources.list administration module -->
-<html wf="form?backend-url=%2fpkg-sources&amp;redirect-url=">
-  <head>
-    <script src="/design/scripts/submit.js"/>
-    <script src="/design/scripts/select.js"/>
-  </head>
+<html wf="none">
   <body>
-    <form method="POST" id="ajax-select">
+    <form method="POST">
 	<table>
 	    <tr>
 		<td colspan="2"><span translate="_">Repositories:</span></td>
@@ -14,15 +10,14 @@
 	    <tr>
 		<td colspan="2" valign="top" style="width:100%">
 		    <select size="5"  style="width:98%" name="name" enumref="/pkg-sources/avail_repository"/>
-		    <input type="submit" name="select" value="Select" class="btn"/>
 		</td>
 	    </tr>
 	    <tr>
 		<td>
 		    <span translate="_">Source URI:</span>
-		    <select name="uri" enumref="/pkg-sources/avail_mirror"/>
+		    <select name="uri"/>
 		</td>
-		<td align="right"><input type="submit" class="btn" name="commit" value="Change"/></td>
+		<td align="right"><input type="button" class="btn" name="change_button" value="Change"/></td>
 	    </tr>
 	    <tr>
 		<td colspan="2">&nbsp;</td>
@@ -30,7 +25,7 @@
 	    <tr>
 		<td>&nbsp;</td>
 		<td align="right">
-		    <input type="button" class="btn" name="advanced" value="Advanced..."/>
+		    <input type="button" class="btn" name="advanced_button" value="Advanced..."/>
 		</td>
 	    </tr>
 	</table>
