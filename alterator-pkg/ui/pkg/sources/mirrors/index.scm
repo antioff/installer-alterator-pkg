@@ -1,5 +1,4 @@
 (document:surround "/std/frame")
-(document:insert "/std/functions")
 
 (define *name* (global 'name))
 

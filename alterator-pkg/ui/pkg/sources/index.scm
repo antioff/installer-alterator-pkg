@@ -1,5 +1,4 @@
 (document:surround "/std/frame")
-(document:insert "/std/functions")
 
 ;;; Functions
 (define (read-repository repository-name)

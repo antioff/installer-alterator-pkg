@@ -1,5 +1,4 @@
 (document:surround "/std/frame")
-(document:insert "/std/functions")
 
 (define (stop)
   (remove-mailbox message-handler)
