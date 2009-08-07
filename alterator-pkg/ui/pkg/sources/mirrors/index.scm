@@ -1,62 +1,72 @@
 (document:surround "/std/frame")
 
+;; Functions
+
 (define *name* (global 'name))
 
-(define (read-mirror)
-  (woo-catch/message
-    (thunk
-      (let ((data (woo-read-first "/pkg-sources" 'name *name*)))
-	(h1 text (bold (string-append (_ "Repository:") (woo-get-option data 'label))))
-	(mirrors enumref (list "/pkg-sources/avail_mirror" 'name *name*)
-		 value (woo-get-option data 'uri))))))
+(define (ui-read)
+  (catch/message
+    (lambda()
+      (form-update-enum
+	"uri"
+	(woo-list "/pkg-sources/avail_mirror"
+		  'name *name*
+		  'language (form-value "language")))
+      (form-update-value-list
+	'("label" "uri")
+	(woo-read-first "/pkg-sources"
+			'name *name*)))))
 
-(define (new-mirror)
-  (woo-catch/message
-    (thunk
+(define (ui-add)
+  (catch/message
+    (lambda()
       (woo-write "/pkg-sources"
 		 'new #t
 		 'name *name*
-		 'new_uri (new_uri value))
-      (read-mirror))))
+		 'language (form-value "language")
+		 'new_uri (form-value "new_uri"))
+      (form-update-value "new_uri" "")
+      (ui-read))))
 
-(define (delete-mirror)
-  (woo-catch/message
-    (thunk
+(define (ui-del)
+  (catch/message
+    (lambda()
       (woo-write "/pkg-sources"
 		 'delete #t
 		 'name *name*
-		 'uri (mirrors value))
-      (read-mirror))))
+		 'language (form-value "language")
+		 'uri (form-value "uri"))
+      (ui-read))))
 
-(define (write-mirror)
-  (woo-catch/message
-    (thunk
-      (woo-write "/pkg-sources"
-		 'commit #t
-		 'name *name*
-		 'uri (mirrors value)))))
+(define (ui-return)
+  (form-replace "/pkg/sources"))
 
-(define (return)
-  (frame:replace "/pkg/sources"))
+;; UI
 
 (gridbox
   columns "100;0"
+  margin "10"
 
-  (document:id h1 (label colspan 2))
+  (hbox align "left"
+       (label text (bold (_ "Repository:")))
+       (label colspan 2 name "label"))
   (label colspan 2)
 
   (label text  (_ "New source:") colspan 2)
-  (document:id new_uri (edit))
-  (button text (_ "Add") (when clicked (new-mirror)))
+  (edit name "new_uri")
+  (button text (_ "Add") name "add_button")
 
   (label text (_ "Available sources:") colspan 2)
-  (document:id mirrors (listbox colspan))
-  (button text (_ "Delete") align "top" (when clicked (delete-mirror)))
+  (listbox name "uri")
+  (button text (_ "Delete") name "del_button" align "top")
 
   (label colspan 2)
   (hbox colspan 2 align "left"
-    (button text (_ "OK") align "left" (when clicked (write-mirror) (return)))
-    (button text (_ "Cancel") align "left" (when clicked (return)))))
+	(button text (_ "Return") align "left" name "ret_button")))
 
-(document:root (when loaded (read-mirror)))
-
+(document:root
+  (when loaded
+    (ui-read)
+    (form-bind "add_button"    "click" ui-add)
+    (form-bind "del_button"    "click" ui-del)
+    (form-bind "ret_button"     "click" ui-return)))
