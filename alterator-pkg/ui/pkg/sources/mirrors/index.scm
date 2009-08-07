@@ -15,7 +15,8 @@
       (form-update-value-list
 	'("label" "uri")
 	(woo-read-first "/pkg-sources"
-			'name *name*)))))
+			'name *name*
+			'language (form-value "language"))))))
 
 (define (ui-add)
   (catch/message
