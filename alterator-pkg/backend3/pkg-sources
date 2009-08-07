@@ -6,7 +6,7 @@ po_domain="alterator-pkg"
 repository_dir=/etc/apt/repositories
 sourcelist="/etc/apt/sources.list /etc/apt/sources.list.d/*"
 
-uri_re='^\(ftp\|http\|file\)://[a-zA-Z0-9._/-]\+$'
+uri_re='^\(ftp://\|http://\|rsync://\|file:/\)[a-zA-Z0-9._/:@-]\+$'
 prefix_re="[[:space:]]*rpm[[:space:]]\+\([^[:space:]]\+[[:space:]]\+\)\?"
 base_re="$prefix_re\([^[:space:]]\+\)"
 all_re="^#\?$base_re"
@@ -85,10 +85,10 @@ add_uri()
     local pattern="$1";shift
     local new_uri="$1";shift
 
-    [ -n "${new_uri##/*}" ] || new_uri="file://$new_uri"
+    [ -n "${new_uri##/*}" ] || new_uri="file:$new_uri"
 
     if echo "$new_uri"|grep -qvs "$uri_re"; then
-	write_error "`_ "Invalid or unsupported protocol. Should be http, ftp or file"`"
+	write_error "`_ "Invalid or unsupported protocol. Should be http://, ftp://, rsync:// or file:"`"
 	return 1
     elif has_uri1 "$pattern" "$new_uri"; then
 	write_error "`_ "Same source already exists"`"
