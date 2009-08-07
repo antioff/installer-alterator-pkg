@@ -1,5 +1,7 @@
 #!/bin/sh
 
+alterator_api_version=1
+
 po_domain="alterator-pkg"
 repository_dir=/etc/apt/repositories
 sourcelist="/etc/apt/sources.list /etc/apt/sources.list.d/*"
@@ -187,19 +189,6 @@ write_repository_item()
     write_enum_item "$name" "$label ($uri)"
 }
 
-first_repository()
-{
-    desktop_list|
-	while read i; do
-	local name="${i%%.desktop}"
-	desktop_awk "$i"|
-	    (read r_path r_noarch r_comps description;
-		pattern="$(make_pattern "$r_path" "$r_noarch" "$r_comps")"
-		has_uri "$pattern" && echo "${name##*/}")
-	done|
-	head -n1
-}
-
 list_repository()
 {
     desktop_list|
@@ -293,35 +282,24 @@ on_message()
 {
 	case "$in_action" in
 		list)
-			[ -n "$in_name" ] || in_name="$(first_repository)"
-			echo '('
-			case "${in__objects}" in
-			    avail_repository) list_repository;;
-			    avail_mirror) [ -n "$in_name" ] && list_mirror "$in_name" ;;
-			esac
-			echo ')'
-			;;
+		    case "${in__objects}" in
+			avail_repository) list_repository;;
+			avail_mirror) [ -z "$in_name" ] || list_mirror "$in_name" ;;
+		    esac
+		    ;;
 		read)
-			[ -n "$in_name" ] || in_name="$(first_repository)"
-			echo '('
-			write_string_param name "$in_name"
-			[ -n "$in_name" ] && read_mirror "$in_name"
-			echo ')'
-			;;
+		    [ -z "$in_name" ] || read_mirror "$in_name"
+		    ;;
 		write)
-			if [ -n "$in_new" ]; then
-			    new_mirror "$in_name" "$in_new_uri" || return 0
-			elif [ -n "$in_delete" ]; then
-			    delete_mirror "$in_name" "$in_uri"
-			elif [ -n "$in_commit" ]; then
-			    write_mirror "$in_name" "$in_uri"
-			fi
-
-			write_nop
-			;;
-		*)
-			echo '#f'
-			;;
+		    [ -n "$in_name" ] || return
+		    if [ -n "$in_new" ]; then
+		        new_mirror "$in_name" "$in_new_uri" || return 0
+		    elif [ -n "$in_delete" ]; then
+		        [ -z "$in_name" ] || delete_mirror "$in_name" "$in_uri"
+		    elif [ -n "$in_commit" ]; then
+		        write_mirror "$in_name" "$in_uri"
+		    fi
+		    ;;
 	esac
 }
 
