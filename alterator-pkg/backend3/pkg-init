@@ -42,6 +42,9 @@ init_chroot()
 	mount --bind "$i" "$destdir/$i"
     done
 
+    # flag to notify installer's postinstall.d hooks about new system
+    touch -- "$destdir/_NEW_SYSTEM_"
+
     apt-get update
 }
 
