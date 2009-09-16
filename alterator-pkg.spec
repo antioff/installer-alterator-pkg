@@ -4,7 +4,7 @@
 
 Name: alterator-pkg
 Version: 2.2
-Release: alt2
+Release: alt3
 
 %add_findreq_skiplist %_libexecdir/alterator/backend3/pkg-init
 %add_findreq_skiplist %_datadir/install2/initinstall.d/*
@@ -58,6 +58,9 @@ additional package installation
 %_alterator_backend3dir/*
 
 %changelog
+* Wed Sep 16 2009 Anton V. Boyarshinov <boyarsh@altlinux.ru> 2.2-alt3
+- always make /media/cdrom and put it into fstab
+
 * Thu Aug 27 2009 Stanislav Ievlev <inger@altlinux.org> 2.2-alt2
 - pkg-init: mark newly installed system to notify installer's postinstall.d hooks
 
