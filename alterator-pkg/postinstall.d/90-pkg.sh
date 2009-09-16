@@ -24,10 +24,13 @@ sources_cdrom()
     run_chroot umount "$cdrom_dir"
 }
 
+#always put cdrom into fstab and make /media/cdrom
+CDROMDEV=${CDROMDEV:-"/dev/cdrom"}
+printf '%s\t%s\t%s\t%s\t%s\n' "$CDROMDEV" "$cdrom_dir" "udf,iso9660" "ro,noauto,user,utf8" "0 0" >> "$destdir/etc/fstab"
+mkdir -p -- "$destdir/$cdrom_dir"
+
 case "$METHOD" in
 	cdrom)
-		printf '%s\t%s\t%s\t%s\t%s\n' "$CDROMDEV" "$cdrom_dir" "udf,iso9660" "ro,noauto,user,utf8" "0 0" >> "$destdir/etc/fstab"
-		mkdir -p -- "$destdir/$cdrom_dir"
 		sources_cdrom
 		;;
 	http|ftp)
