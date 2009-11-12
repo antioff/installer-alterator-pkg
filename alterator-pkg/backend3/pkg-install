@@ -47,7 +47,7 @@ stdin_handler()
 
 message_quote()
 {
-    echo "$1"|simple_quote
+    echo "$1"|string_quote
 }
 
 stderr_handler()
