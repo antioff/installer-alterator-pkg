@@ -35,7 +35,7 @@
 ;;; Features: Lists
 
 (define (label+required x)
-  (cons (woo-get-option x 'label) (woo-get-option x 'required)))
+  (cons (woo-get-option x 'label) (string=? (woo-get-option x 'required) "yes")))
 
 
 ;;; Features: Conflicts

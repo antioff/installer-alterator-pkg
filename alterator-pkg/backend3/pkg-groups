@@ -1,18 +1,10 @@
 #!/bin/sh
 
+alterator_api_version=1
 profile_dir="/var/lib/install3/"
 groups_dir="$profile_dir/groups"
 
 . alterator-sh-functions
-
-print_required()
-{
-    if [ "$1" = "yes" ];then
-	echo "#t"
-    else
-	echo "#f"
-    fi
-}
 
 print_notfound()
 {
@@ -26,15 +18,15 @@ print_notfound()
 print_groups()
 {
     local IFS='	'
-    while read id required lists conflicts name; do
-	id="${id##*/}"
-	id="${id%%.directory}"
-	printf '("%s" required %s lists "%s" conflicts "%s" label "%s")\n' \
-	    "$id" \
-	    "$(print_required "$required")" \
-	    "$(print_notfound "$lists")" \
-	    "$(print_notfound "$conflicts")" \
-	    "$name"
+    while read name required lists conflicts label; do
+	name="${name##*/}"
+	name="${name%%.directory}"
+	write_table_item \
+	     name "$id" \
+	     label "$label" \
+	     required "$required" \
+	     lists "$(print_notfound "$lists")" \
+	     conflicts "$(print_notfound "$conflicts")"
     done
 }
 
@@ -53,12 +45,7 @@ on_message()
 {
 	case "$in_action" in
 	    list)
-		echo '('
 		list_groups
-		echo ')'
-		;;
-	    *)
-		echo '#f'
 		;;
 	esac
 }
