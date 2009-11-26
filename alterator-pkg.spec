@@ -4,7 +4,7 @@
 
 Name: alterator-pkg
 Version: 2.2
-Release: alt4
+Release: alt5
 
 %add_findreq_skiplist %_libexecdir/alterator/backend3/pkg-init
 %add_findreq_skiplist %_datadir/install2/initinstall.d/*
@@ -58,6 +58,9 @@ additional package installation
 %_alterator_backend3dir/*
 
 %changelog
+* Thu Nov 26 2009 Stanislav Ievlev <inger@altlinux.org> 2.2-alt5
+- fix typo in pkg-groups backend
+
 * Thu Nov 12 2009 Stanislav Ievlev <inger@altlinux.org> 2.2-alt4
 - pkg-groups backend: alterator_api_version=1.
 - replace obsolete simple_quote with string_quote.
