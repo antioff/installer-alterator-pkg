@@ -22,7 +22,7 @@ print_groups()
 	name="${name##*/}"
 	name="${name%%.directory}"
 	write_table_item \
-	     name "$id" \
+	     name "$name" \
 	     label "$label" \
 	     required "$required" \
 	     lists "$(print_notfound "$lists")" \
