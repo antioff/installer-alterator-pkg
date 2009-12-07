@@ -107,14 +107,22 @@ make_apt()
 
 	    echo "pkg-install:stage-install-base"
 	    if [ -s "$base_tmpfile" ]; then
-		stderr_handler &
-		apt-get -y --simple-output install --manifest "$base_tmpfile" 2>"$errpipe" || rc=$?
+		if test_bool "$in_auto" ]; then
+		    apt-get -y --simple-output install --manifest "$base_tmpfile" || rc=$?
+		else
+		    stderr_handler &
+		    apt-get -y --simple-output install --manifest "$base_tmpfile" 2>"$errpipe" || rc=$?
+		fi
 	    fi
 
 	    echo "pkg-install:stage-install-rest"
 	    if [ "$rc" = "0" -a -s "$rest_tmpfile" ]; then
-		stderr_handler &
-		apt-get -y --simple-output install --manifest "$rest_tmpfile" 2>"$errpipe" || rc=$?
+		if test_bool "$in_auto"; then
+		    apt-get -y --simple-output install --manifest "$rest_tmpfile" || rc=$?
+		else
+		    stderr_handler &
+		    apt-get -y --simple-output install --manifest "$rest_tmpfile" 2>"$errpipe" || rc=$?
+		fi
 	    fi
 	fi
 	rm -f -- "$base_tmpfile" "$rest_tmpfile"
@@ -163,7 +171,11 @@ on_message()
 		write)
 			case "$in__objects" in
 			    /)
-				start_pipe
+				if test_bool "$in_auto"; then
+					make_apt < /dev/null &> /tmp/pkg-install.log
+				else
+					start_pipe
+				fi
 				;;
 			    notify)
 				write_pipe "$in_message"
