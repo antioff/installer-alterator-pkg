@@ -3,8 +3,8 @@
 %define _altdata_dir %_datadir/alterator
 
 Name: alterator-pkg
-Version: 2.2
-Release: alt5
+Version: 2.3
+Release: alt1
 
 %add_findreq_skiplist %_libexecdir/alterator/backend3/pkg-init
 %add_findreq_skiplist %_datadir/install2/initinstall.d/*
@@ -58,6 +58,9 @@ additional package installation
 %_alterator_backend3dir/*
 
 %changelog
+* Mon Dec 07 2009 Stanislav Ievlev <inger@altlinux.org> 2.3-alt1
+- allow unattended install (sbolshakov@)
+
 * Thu Nov 26 2009 Stanislav Ievlev <inger@altlinux.org> 2.2-alt5
 - fix typo in pkg-groups backend
 
