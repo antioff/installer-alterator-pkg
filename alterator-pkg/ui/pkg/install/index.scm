@@ -91,10 +91,10 @@
 
 (define slideshow (make-widget "slideshow"))
 
-(gridbox
-  columns "100"
+(box
+  orientation "vertical"
   margin 10
-  (slideshow text "/usr/share/install2/slideshow" width 650 height 300 align "center")
+  (slideshow text "/usr/share/install2/slideshow")
   (label)
   (document:id stage-l (label))
   (document:id progress (progressbar maximum 1 value 1 text (_ "Preparing...")))
