@@ -4,7 +4,7 @@
 
 Name: alterator-pkg
 Version: 2.3
-Release: alt1
+Release: alt1.1
 
 %add_findreq_skiplist %_libexecdir/alterator/backend3/pkg-init
 %add_findreq_skiplist %_datadir/install2/initinstall.d/*
@@ -58,6 +58,9 @@ additional package installation
 %_alterator_backend3dir/*
 
 %changelog
+* Tue Dec 08 2009 Sergey V Turchin <zerg at altlinux dot org> 2.3-alt1.1
+- pull nails from slideshow size
+
 * Mon Dec 07 2009 Stanislav Ievlev <inger@altlinux.org> 2.3-alt1
 - allow unattended install (sbolshakov@)
 
