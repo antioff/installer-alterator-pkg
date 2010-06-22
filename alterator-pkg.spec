@@ -3,8 +3,8 @@
 %define _altdata_dir %_datadir/alterator
 
 Name: alterator-pkg
-Version: 2.3
-Release: alt1.1
+Version: 2.4
+Release: alt1
 
 %add_findreq_skiplist %_libexecdir/alterator/backend3/pkg-init
 %add_findreq_skiplist %_datadir/install2/initinstall.d/*
@@ -21,6 +21,7 @@ License: GPL
 Group: System/Configuration/Other
 
 Requires: alterator >= 4.6-alt3 alterator-sh-functions libshell alterator-l10n >= 2.4-alt11
+Requires: alterator-browser-qt >= 2.13.0
 Requires: apt >= 0.5.15lorg2-alt23
 Conflicts: alterator-fbi < 5.10-alt1
 Conflicts: alterator-lookout < 1.5-alt2
@@ -58,6 +59,9 @@ additional package installation
 %_alterator_backend3dir/*
 
 %changelog
+* Tue Jun 22 2010 Andrey Cherepanov <cas@altlinux.org> 2.4-alt1
+- support tree hierarchy for groups
+
 * Tue Dec 08 2009 Sergey V Turchin <zerg at altlinux dot org> 2.3-alt1.1
 - pull nails from slideshow size
 

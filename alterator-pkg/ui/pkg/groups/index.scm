@@ -16,7 +16,7 @@
   (packages current-rows (cell-ref *prev-current-rows*)))
 
 (define (checklistbox-state num)
-  (list-ref (packages state-rows) num))
+  (list-ref (packages current-rows) num))
 
 ;;; Features: list of packages
 
@@ -25,17 +25,48 @@
 (define (make-pkg-lists pkg-groups)
   (cell-set! *pkg-lists* (map (lambda(x) (woo-get-option x 'lists)) pkg-groups)))
 
-(define (pkg-install-list)
-  (string-join
-    (filter-map (lambda (x1 x2) (and x1 x2))
-		(packages state-rows)
-		(cell-ref *pkg-lists*))
-    " "))
+
+; Lookup field value by id and field name
+(define (pkg-lookup-field pkg-groups id field)
+  (woo-get-option 
+    (car 
+      (filter (lambda (x) (string=? (woo-get-option x 'name) id)) pkg-groups))
+	field))
 
 ;;; Features: Lists
 
-(define (label+required x)
-  (cons (woo-get-option x 'label) (string=? (woo-get-option x 'required) "yes")))
+; Return list of checked group lists
+(define *groups-list* (make-cell #f))
+
+(define (pkg-install-list)
+  (if 
+    (proper-list? (packages current-rows))
+ 	(string-join 
+ 		(map 
+ 		(lambda (x) (pkg-lookup-field (cell-ref *groups-list*) x 'lists))
+ 		(packages current-rows))
+ 		" ")))
+
+; Generate rows content and hierarchy for tree. Prepare data tuple in CheckTree 
+; format of rows method. See http://www.altlinux.org/Alterator/CheckTree#API 
+; for details
+(define (row-content x)
+  (list 
+	(woo-get-option x 'name) 
+	(woo-get-option x 'parent)
+	(woo-get-option x 'label) 	
+  ))
+
+; Check item state. 
+; Return flag if group is explicitly marked as required in direcrory file.
+(define (is-checked x)
+  (or
+    (string=? (woo-get-option x 'required) "yes")
+    (string=? (woo-get-option x 'required) "true")))
+
+; Generate checked item list
+(define (row-checked x)
+  (woo-get-option x 'name))
 
 
 ;;; Features: Conflicts
@@ -49,11 +80,12 @@
   (lambda(x)
     (list-index (lambda (y) (string=? x y)) lst)))
 
+; Build conflict relations
 (define (make-pkg-conflicts pkg-groups)
   (let* ((lst (map name+conflicts pkg-groups))
 	 (names (map car lst))
 	 (conflicts (map cdr lst)))
-    (cell-set! *pkg-conflicts* (map (get-index names) conflicts))))
+	 (cell-set! *pkg-conflicts* (map (get-index names) conflicts))))
 
 (define (pkg-conflicts-num num)
   (list-ref (cell-ref *pkg-conflicts*) num))
@@ -69,12 +101,23 @@
 		       (format #f (_ "Has conflict with ~S") (pkg-conflicts-name c-num)))
 		     #t)))))
 
+; Check single checked item
+;(define (check-group-conflicts name)
+;  (let conflicts (pkg-lookup-field (pkg-groups id field))
+;)
+
+; Look for conflicts in all checked items
+;(define (check-pkg-conflicts)
+;  (map check-group-conflicts (packages current-rows)))
+
 ;;; Features: Disk usage
 
 (define (string-prefix-at-pos str prefix pos)
   (and (string-prefix? prefix str)
        (list-ref (string-cut str #\:) pos)))
 
+; Generate installed software size in human readable format
+; TODO need to add space between number and units
 (define (pkg-size-string msg)
   (if (string-null? msg)
     msg
@@ -120,11 +163,11 @@
   (woo-write "/pkg-size" 'lists ""))
 
 (define (check-pkg-size)
+  ;(format #t "DEBUG: ~S\n" (pkg-install-list)))
   (woo-write "/pkg-size" 'lists (pkg-install-list)))
 
 
 ;;; UI
-
 (gridbox
   columns "20;50;20"
 
@@ -134,14 +177,22 @@
   (spacer)
   ;;
   (spacer)
-  (document:id packages (checklistbox
-			  (when selected
-			    (let ((num (checklistbox-current)))
-			      (cond
-				(num (if (check-pkg-conflicts num)
-				       (begin (checklistbox-update-current) (check-pkg-size))
-				       (checklistbox-revert-current)))
-				(else (begin (checklistbox-update-current) (check-pkg-size))))))))
+
+  (document:id packages (checktree
+			  (when selected ; TODO on checked crashed
+				;(check-pkg-conflicts (packages current))
+				(check-pkg-size))))
+;; 			    (let ((num (checklistbox-current)))
+;; 			      (cond
+;; 				    (num (if (check-pkg-conflicts num)
+;; 					  (begin 
+;; 				        (checklistbox-update-current)
+;; 				        (check-pkg-size))
+;; 				        (checklistbox-revert-current)))
+;; 				(else (begin 
+;; 				  (checklistbox-update-current) 
+;; 				  (check-pkg-size))))))))
+
   (spacer)
   ;;
   (spacer)
@@ -161,13 +212,33 @@
     (woo-catch/message
       (thunk
         (frame:back-activity #f)
-        (woo-write "pkg-init")
+	
+	; Read list data from /var/lib/install3/groups/*.directory
 	(let* ((pkg-groups (woo-list "/pkg-groups")))
-	  (if (null? pkg-groups)
+     (if (null? pkg-groups)
 	    (frame:replace "/pkg/install")
 	    (begin
-	      (make-pkg-lists pkg-groups)
+		  
+		  ; Fill packages list
+		  (make-pkg-lists pkg-groups)
+		  (cell-set! *groups-list*  pkg-groups)
+		  
+		  ;(format #t "~S\n" (packages current-rows))
+		  
+		  ; Build conflict relations
 	      (make-pkg-conflicts pkg-groups)
+	      
+	      ;(format #t "DEBUG: pkg-conflicts: ~S" (map name+conflicts pkg-groups))
+	      
+	      ; Calculate installed software size
 	      (make-pkg-size)
-	      (packages checklist-rows (map label+required pkg-groups))
-	      (check-pkg-size))))))))
+	      
+	      ; Fill group tree rows
+	      (packages rows (map row-content pkg-groups))
+	      ; Set checked item state
+	      (packages current-rows (map row-checked (filter is-checked pkg-groups)))
+	      (check-pkg-size)
+
+	      ;(format #t "DEBUG: ~S\n" (pkg-lookup-field pkg-groups "installer-group-desktop-docs" 'lists))
+	      
+		)))))))
