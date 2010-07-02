@@ -127,10 +127,10 @@
       (string-append
 	first-msg
 	(case last-msg
-	  ((#\k) (_ "kB"))
-	  ((#\M) (_ "MB"))
-	  ((#\G) (_ "GB"))
-	  ((#\T) (_ "TB"))
+	  ((#\k) (_ " kB"))
+	  ((#\M) (_ " MB"))
+	  ((#\G) (_ " GB"))
+	  ((#\T) (_ " TB"))
 	  (else (string last-msg)))))))
 	
 (define (pkg-size-label msg)
@@ -155,7 +155,7 @@
 (define (make-pkg-size)
   (add-mailbox pkg-message-handler)
   (add-mailbox pkg-error-handler)
-  (pkg-size-label "0kB"))
+  (pkg-size-label "0 kB"))
 
 (define (remove-pkg-size)
   (remove-mailbox pkg-message-handler)
@@ -163,7 +163,7 @@
   (woo-write "/pkg-size" 'lists ""))
 
 (define (check-pkg-size)
-  ;(format #t "DEBUG: ~S\n" (pkg-install-list)))
+  ;(format #t "INSTALLED: ~S\n" (pkg-install-list)))
   (woo-write "/pkg-size" 'lists (pkg-install-list)))
 
 
@@ -181,17 +181,8 @@
   (document:id packages (checktree
 			  (when selected ; TODO on checked crashed
 				;(check-pkg-conflicts (packages current))
+				(format #t "INSTALL LIST: ~S\n" (pkg-install-list))
 				(check-pkg-size))))
-;; 			    (let ((num (checklistbox-current)))
-;; 			      (cond
-;; 				    (num (if (check-pkg-conflicts num)
-;; 					  (begin 
-;; 				        (checklistbox-update-current)
-;; 				        (check-pkg-size))
-;; 				        (checklistbox-revert-current)))
-;; 				(else (begin 
-;; 				  (checklistbox-update-current) 
-;; 				  (check-pkg-size))))))))
 
   (spacer)
   ;;
@@ -212,7 +203,7 @@
     (woo-catch/message
       (thunk
         (frame:back-activity #f)
-	
+		(woo-write "pkg-init")
 	; Read list data from /var/lib/install3/groups/*.directory
 	(let* ((pkg-groups (woo-list "/pkg-groups")))
      (if (null? pkg-groups)
@@ -223,12 +214,8 @@
 		  (make-pkg-lists pkg-groups)
 		  (cell-set! *groups-list*  pkg-groups)
 		  
-		  ;(format #t "~S\n" (packages current-rows))
-		  
 		  ; Build conflict relations
 	      (make-pkg-conflicts pkg-groups)
-	      
-	      ;(format #t "DEBUG: pkg-conflicts: ~S" (map name+conflicts pkg-groups))
 	      
 	      ; Calculate installed software size
 	      (make-pkg-size)
@@ -239,6 +226,4 @@
 	      (packages current-rows (map row-checked (filter is-checked pkg-groups)))
 	      (check-pkg-size)
 
-	      ;(format #t "DEBUG: ~S\n" (pkg-lookup-field pkg-groups "installer-group-desktop-docs" 'lists))
-	      
 		)))))))
