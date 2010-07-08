@@ -179,9 +179,8 @@
   (spacer)
 
   (document:id packages (checktree
-			  (when selected ; TODO on checked crashed
+			  (when changed
 				;(check-pkg-conflicts (packages current))
-				(format #t "INSTALL LIST: ~S\n" (pkg-install-list))
 				(check-pkg-size))))
 
   (spacer)
