@@ -18,7 +18,7 @@ print_notfound()
 print_groups()
 {
     local IFS='	'
-    while read name required lists conflicts label parent; do
+    while read name required lists conflicts label parent depends; do
 	name="${name##*/}"
 	name="${name%%.directory}"
 	write_table_item \
@@ -26,6 +26,7 @@ print_groups()
 	     parent "$parent" \
 	     label "$label" \
 	     required "$required" \
+	     depends "$depends" \
 	     lists "$(print_notfound "$lists")" \
 	     conflicts "$(print_notfound "$conflicts")"
     done
@@ -37,8 +38,8 @@ list_groups()
 	find "$groups_dir" -type f -name "*.directory"| 
 	    xargs alterator-dump-desktop \
 		-v lang="$in_language" \
-		-v out="Filename;X-Alterator-Required;X-Alterator-PackageList;X-Alterator-Conflicts;Name;X-Alterator-Parent" \
-		-v def="notfound;no;notfound;notfound;;" |
+		-v out="Filename;X-Alterator-Required;X-Alterator-PackageList;X-Alterator-Conflicts;Name;X-Alterator-Parent;X-Alterator-Depends" \
+		-v def="notfound;no;notfound;notfound;;;" |
 	    print_groups
 }
 

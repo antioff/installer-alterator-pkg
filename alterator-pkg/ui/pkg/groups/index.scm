@@ -28,10 +28,11 @@
 
 ; Lookup field value by id and field name
 (define (pkg-lookup-field pkg-groups id field)
-  (woo-get-option 
-    (car 
-      (filter (lambda (x) (string=? (woo-get-option x 'name) id)) pkg-groups))
-	field))
+  (if (not-empty-string? id)
+    (woo-get-option 
+      (car 
+        (filter (lambda (x) (string=? (woo-get-option x 'name) id)) pkg-groups))
+	  field)))
 
 ;;; Features: Lists
 
@@ -46,6 +47,23 @@
  		(lambda (x) (pkg-lookup-field (cell-ref *groups-list*) x 'lists))
  		(packages current-rows))
  		" ")))
+
+; Mark all depended item for current checked
+(define (pkg-depends x)
+  (string-split
+    (pkg-lookup-field (cell-ref *groups-list*) x 'depends)
+    #\ ))
+
+(define (pkg-marks-depended)
+  (if 
+    (proper-list? (packages current-rows))
+    (packages current-rows
+    ;(format #t "CHECKED: ~S\n"
+       (filter (lambda (x) (not-empty-string? x))
+         (apply append 
+           (map (lambda (pkg) (append (list pkg) (pkg-depends pkg)))
+             (packages current-rows))))
+    )))
 
 ; Generate rows content and hierarchy for tree. Prepare data tuple in CheckTree 
 ; format of rows method. See http://www.altlinux.org/Alterator/CheckTree#API 
@@ -179,9 +197,9 @@
   (spacer)
 
   (document:id packages (checktree
-			  (when selected ; TODO on checked crashed
+			  (when changed
 				;(check-pkg-conflicts (packages current))
-				(format #t "INSTALL LIST: ~S\n" (pkg-install-list))
+				(pkg-marks-depended)
 				(check-pkg-size))))
 
   (spacer)
