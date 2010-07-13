@@ -4,7 +4,7 @@
 
 Name: alterator-pkg
 Version: 2.4
-Release: alt4
+Release: alt5
 
 %add_findreq_skiplist %_libexecdir/alterator/backend3/pkg-init
 %add_findreq_skiplist %_datadir/install2/initinstall.d/*
@@ -24,7 +24,7 @@ Requires: alterator >= 4.6-alt3 alterator-sh-functions libshell alterator-l10n >
 Requires: alterator-browser-qt >= 2.13.0
 Requires: apt >= 0.5.15lorg2-alt23
 Conflicts: alterator-fbi < 5.10-alt1
-Conflicts: alterator-lookout < 1.5-alt2
+Conflicts: alterator-lookout < 2.3-alt1
 
 Provides: alterator-apt = %version
 Obsoletes: alterator-apt
@@ -59,6 +59,9 @@ additional package installation
 %_alterator_backend3dir/*
 
 %changelog
+* Tue Jul 13 2010 Andrey Cherepanov <cas@altlinux.org> 2.4-alt5
+- fix dependency on alterator-lookout
+
 * Tue Jul 13 2010 Andrey Cherepanov <cas@altlinux.org> 2.4-alt4
 - initial dependence check
 - sort .directory file by name in backend for group order control
