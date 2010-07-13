@@ -4,7 +4,7 @@
 
 Name: alterator-pkg
 Version: 2.4
-Release: alt3
+Release: alt4
 
 %add_findreq_skiplist %_libexecdir/alterator/backend3/pkg-init
 %add_findreq_skiplist %_datadir/install2/initinstall.d/*
@@ -59,6 +59,10 @@ additional package installation
 %_alterator_backend3dir/*
 
 %changelog
+* Tue Jul 13 2010 Andrey Cherepanov <cas@altlinux.org> 2.4-alt4
+- initial dependence check
+- sort .directory file by name in backend for group order control
+
 * Fri Jul 09 2010 Andrey Cherepanov <cas@altlinux.org> 2.4-alt3
 - support depended item (checked with current one)
 - fix right checked signal
