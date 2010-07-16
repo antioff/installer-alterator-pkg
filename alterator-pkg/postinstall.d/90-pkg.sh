@@ -25,7 +25,7 @@ sources_cdrom()
 }
 
 #always put cdrom into fstab and make /media/cdrom
-CDROMDEV=${CDROMDEV:-"/dev/cdrom"}
+CDROMDEV=${CDROMDEV:-"/dev/sr0"}
 printf '%s\t%s\t%s\t%s\t%s\n' "$CDROMDEV" "$cdrom_dir" "udf,iso9660" "ro,noauto,user,utf8" "0 0" >> "$destdir/etc/fstab"
 mkdir -p -- "$destdir/$cdrom_dir"
 
