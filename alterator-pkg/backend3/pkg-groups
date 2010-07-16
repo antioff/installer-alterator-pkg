@@ -35,7 +35,7 @@ print_groups()
 list_groups()
 {
     [ ! -d "$groups_dir" ] ||
-	find "$groups_dir" -type f -name "*.directory"| 
+	find "$groups_dir" -type f -name "*.directory"| sort |
 	    xargs alterator-dump-desktop \
 		-v lang="$in_language" \
 		-v out="Filename;X-Alterator-Required;X-Alterator-PackageList;X-Alterator-Conflicts;Name;X-Alterator-Parent;X-Alterator-Depends" \

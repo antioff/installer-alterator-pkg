@@ -242,6 +242,11 @@
 	      (packages rows (map row-content pkg-groups))
 	      ; Set checked item state
 	      (packages current-rows (map row-checked (filter is-checked pkg-groups)))
+
+          ; Mark all depended group
+          (pkg-marks-depended)
+          
+          ; Inital size of installation
 	      (check-pkg-size)
 
 		)))))))
