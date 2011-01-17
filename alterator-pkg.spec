@@ -3,7 +3,7 @@
 %define _altdata_dir %_datadir/alterator
 
 Name: alterator-pkg
-Version: 2.4.1
+Version: 2.5
 Release: alt1
 
 %add_findreq_skiplist %_libexecdir/alterator/backend3/pkg-init
@@ -56,9 +56,13 @@ additional package installation
 %_libexecdir/alterator/hooks/pkg-preinstall.d
 %_datadir/install2/initinstall.d/*
 %_datadir/install2/postinstall.d/*
+%_datadir/install2/prepkg.d
 %_alterator_backend3dir/*
 
 %changelog
+* Thu Jan 13 2011 Anton V. Boyarshinov <boyarsh@altlinux.ru> 2.5-alt1
+- prepkg.d hooks dir introduced
+
 * Fri Jul 16 2010 Anton V. Boyarshinov <boyarsh@altlinux.ru> 2.4.1-alt1
 - default cdrom dev for fstab changed to /dev/sr0
 

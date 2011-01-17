@@ -10,4 +10,5 @@ include /usr/share/alterator/build/module.mak
 install-data:
 	install -d $(datadir)/install2
 	cp -a initinstall.d postinstall.d $(datadir)/install2
+	mkdir $(datadir)/install2/prepkg.d
 	install -d $(libexecdir)/alterator/hooks/pkg-preinstall.d
