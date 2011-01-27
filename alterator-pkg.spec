@@ -3,8 +3,8 @@
 %define _altdata_dir %_datadir/alterator
 
 Name: alterator-pkg
-Version: 2.4.1
-Release: alt2
+Version: 2.4.2
+Release: alt1
 
 %add_findreq_skiplist %_libexecdir/alterator/backend3/pkg-init
 %add_findreq_skiplist %_datadir/install2/initinstall.d/*
@@ -59,6 +59,9 @@ additional package installation
 %_alterator_backend3dir/*
 
 %changelog
+* Thu Jan 27 2011 Andrey Cherepanov <cas@altlinux.org> 2.4.2-alt1
+- Fix crash on unknown package name in dependence list (closes #24228)
+
 * Mon Jan 17 2011 Andrey Cherepanov <cas@altlinux.org> 2.4.1-alt2
 - Add Ukrainian module name translation (thanks Roman Savochenko)
 

@@ -25,7 +25,6 @@
 (define (make-pkg-lists pkg-groups)
   (cell-set! *pkg-lists* (map (lambda(x) (woo-get-option x 'lists)) pkg-groups)))
 
-
 ; Lookup field value by id and field name
 (define (pkg-lookup-field pkg-groups id field)
   (if (not-empty-string? id)
@@ -48,12 +47,23 @@
  		(packages current-rows))
  		" ")))
 
-; Mark all depended item for current checked
-(define (pkg-depends x)
-  (string-split
-    (pkg-lookup-field (cell-ref *groups-list*) x 'depends)
-    #\ ))
+; Check if package with specified name is exists
+(define (pkg-exists? name)
+  (and
+    (not-empty-string? name)
+    (any 
+      (lambda (x) (string=? (woo-get-option x 'name) name))
+      (cell-ref *groups-list*))))
 
+; Mark all depended item for current checked
+; Need to check wrong package names in dependency list
+(define (pkg-depends x)
+  (map (lambda (y) (pkg-exists? y))
+    (string-split
+      (pkg-lookup-field (cell-ref *groups-list*) x 'depends)
+      #\ )))
+
+; Mark checked all items depended on currently checked
 (define (pkg-marks-depended)
   (if 
     (proper-list? (packages current-rows))
