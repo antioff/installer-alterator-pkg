@@ -60,7 +60,7 @@ additional package installation
 %_alterator_backend3dir/*
 
 %changelog
-* Thu Jan 13 2011 Anton V. Boyarshinov <boyarsh@altlinux.ru> 2.5-alt1
+* Mon Jan 31 2011 Anton V. Boyarshinov <boyarsh@altlinux.ru> 2.5-alt1
 - prepkg.d hooks dir introduced
 
 * Thu Jan 27 2011 Andrey Cherepanov <cas@altlinux.org> 2.4.2-alt1
