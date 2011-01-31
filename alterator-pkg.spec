@@ -63,6 +63,12 @@ additional package installation
 * Thu Jan 13 2011 Anton V. Boyarshinov <boyarsh@altlinux.ru> 2.5-alt1
 - prepkg.d hooks dir introduced
 
+* Thu Jan 27 2011 Andrey Cherepanov <cas@altlinux.org> 2.4.2-alt1
+- Fix crash on unknown package name in dependence list (closes #24228)
+
+* Mon Jan 17 2011 Andrey Cherepanov <cas@altlinux.org> 2.4.1-alt2
+- Add Ukrainian module name translation (thanks Roman Savochenko)
+
 * Fri Jul 16 2010 Anton V. Boyarshinov <boyarsh@altlinux.ru> 2.4.1-alt1
 - default cdrom dev for fstab changed to /dev/sr0
 
