@@ -173,12 +173,17 @@
 	        => (lambda(msg) (pkg-size-label (pkg-size-string msg))))
 	      ((string-prefix-at-pos msg "pkg-size:finish" 2) =>
 	        (lambda(result)
-		  (and (string=? result "100") (pkg-size-label (_ "unable to calculate"))))))))
+		  (if (string=? result "100") 
+		    (begin 
+		      (pkg-size-label (_ "unable to calculate"))
+		      (frame:next-activity #f)
+		    )
+		    (else (frame:next-activity #t))))))))
 
 
 (define (pkg-error-handler msg)
   (and-let* ((error-text (cond-plistq 'error msg #f)))
-	    (format #t "error-text:~S~%" error-text)))
+	    (format #t "alterator-pkg: ~S~%" error-text)))
 
 (define (make-pkg-size)
   (add-mailbox pkg-message-handler)
@@ -235,28 +240,27 @@
 	; Read list data from /var/lib/install3/groups/*.directory
 	(let* ((pkg-groups (woo-list "/pkg-groups")))
      (if (null? pkg-groups)
-	    (frame:replace "/pkg/install")
-	    (begin
+        (frame:replace "/pkg/install")
+	(begin
 		  
-		  ; Fill packages list
-		  (make-pkg-lists pkg-groups)
-		  (cell-set! *groups-list*  pkg-groups)
+	  ; Fill packages list
+	  (make-pkg-lists pkg-groups)
+	  (cell-set! *groups-list*  pkg-groups)
 		  
-		  ; Build conflict relations
-	      (make-pkg-conflicts pkg-groups)
+	  ; Build conflict relations
+	  (make-pkg-conflicts pkg-groups)
 	      
-	      ; Calculate installed software size
-	      (make-pkg-size)
+	  ; Calculate installed software size
+	  (make-pkg-size)
 	      
-	      ; Fill group tree rows
-	      (packages rows (map row-content pkg-groups))
-	      ; Set checked item state
-	      (packages current-rows (map row-checked (filter is-checked pkg-groups)))
+	  ; Fill group tree rows
+	  (packages rows (map row-content pkg-groups))
+	  ; Set checked item state
+	  (packages current-rows (map row-checked (filter is-checked pkg-groups)))
 
           ; Mark all depended group
           (pkg-marks-depended)
           
           ; Inital size of installation
-	      (check-pkg-size)
-
-		)))))))
+          (check-pkg-size)
+)))))))
