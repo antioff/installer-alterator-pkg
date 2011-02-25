@@ -3,7 +3,7 @@
 %define _altdata_dir %_datadir/alterator
 
 Name: alterator-pkg
-Version: 2.5
+Version: 2.5.1
 Release: alt1
 
 %add_findreq_skiplist %_libexecdir/alterator/backend3/pkg-init
@@ -60,6 +60,10 @@ additional package installation
 %_alterator_backend3dir/*
 
 %changelog
+* Fri Feb 25 2011 Andrey Cherepanov <cas@altlinux.org> 2.5.1-alt1
+- Fix ignore of auto dependence selection
+- Unable to continue if there is package confilct
+
 * Mon Jan 31 2011 Anton V. Boyarshinov <boyarsh@altlinux.ru> 2.5-alt1
 - prepkg.d hooks dir introduced
 
