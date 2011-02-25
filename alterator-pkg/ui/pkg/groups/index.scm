@@ -58,7 +58,7 @@
 ; Mark all depended item for current checked
 ; Need to check wrong package names in dependency list
 (define (pkg-depends x)
-  (map (lambda (y) (pkg-exists? y))
+  (filter (lambda (y) (pkg-exists? y))
     (string-split
       (pkg-lookup-field (cell-ref *groups-list*) x 'depends)
       #\ )))
