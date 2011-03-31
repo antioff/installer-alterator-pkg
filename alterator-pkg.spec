@@ -4,7 +4,7 @@
 
 Name: alterator-pkg
 Version: 2.5.1
-Release: alt1
+Release: alt2
 
 %add_findreq_skiplist %_libexecdir/alterator/backend3/pkg-init
 %add_findreq_skiplist %_datadir/install2/initinstall.d/*
@@ -60,6 +60,9 @@ additional package installation
 %_alterator_backend3dir/*
 
 %changelog
+* Thu Mar 31 2011 Andrey Cherepanov <cas@altlinux.org> 2.5.1-alt2
+- Fix crash on size calculate error
+
 * Fri Feb 25 2011 Andrey Cherepanov <cas@altlinux.org> 2.5.1-alt1
 - Fix ignore of auto dependence selection
 - Unable to continue if there is package confilct

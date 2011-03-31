@@ -178,7 +178,7 @@
 		      (pkg-size-label (_ "unable to calculate"))
 		      (frame:next-activity #f)
 		    )
-		    (else (frame:next-activity #t))))))))
+		    (frame:next-activity #t)))))))
 
 
 (define (pkg-error-handler msg)
