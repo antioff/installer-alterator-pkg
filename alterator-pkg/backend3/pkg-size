@@ -66,6 +66,7 @@ make_manifest()
 	    cat "$@" ".base" |
 		sed -r \
 		    -e '/^[[:space:]]*$/ d'\
+		    -e '/-[[:space:]]*$/ d'\
 		    -e '/^[[:space:]]*#/ d' >"$templist"
 	cd - >/dev/null
 

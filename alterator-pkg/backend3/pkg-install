@@ -81,6 +81,7 @@ make_manifest()
 	    cat "$@"|
 		sed -r \
 		    -e '/^[[:space:]]*$/ d'\
+		    -e '/-[[:space:]]*$/ d'\
 		    -e '/^[[:space:]]*#/ d' >"$templist"
 	cd - >/dev/null
 
