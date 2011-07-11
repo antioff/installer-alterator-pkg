@@ -94,7 +94,7 @@
 (box
   orientation "vertical"
   margin 10
-  (slideshow text "/usr/share/install2/slideshow")
+  (slideshow url "/usr/share/install2/slideshow" step 30000) ; 30 seconds between slides like CentOS
   (label)
   (document:id stage-l (label))
   (document:id progress (progressbar maximum 1 value 1 text (_ "Preparing...")))

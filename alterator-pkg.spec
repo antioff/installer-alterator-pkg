@@ -4,7 +4,7 @@
 
 Name: alterator-pkg
 Version: 2.5.1
-Release: alt3
+Release: alt4
 
 %add_findreq_skiplist %_libexecdir/alterator/backend3/pkg-init
 %add_findreq_skiplist %_datadir/install2/initinstall.d/*
@@ -60,6 +60,9 @@ additional package installation
 %_alterator_backend3dir/*
 
 %changelog
+* Mon Jul 11 2011 Andrey Cherepanov <cas@altlinux.org> 2.5.1-alt4
+- Set 30 seconds interval between slides like CentOS (closes: #25776)
+
 * Wed Apr 27 2011 Anton V. Boyarshinov <boyarsh@altlinux.ru> 2.5.1-alt3
 - more manifest cleaning
 
