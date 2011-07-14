@@ -1,5 +1,8 @@
 #!/bin/sh
 
+. shell-config
+. shell-var
+
 ### global variables
 
 profiledir="/var/lib/install3"
@@ -11,6 +14,11 @@ testsdir="$profiledir/tests"
 pipedir="/var/run/alterator-pkg/"
 errpipe="$pipedir/stderr.fifo"
 inpipe="$pipedir/stdin.fifo"
+
+slideshow_conf="/etc/alterator/slideshow.conf"
+# Default slideshow timeout, sec
+default_slideshow_step=30
+default_slideshow_path="/usr/share/install2/slideshow"
 
 alterator_api_version=1
 
@@ -161,6 +169,28 @@ start_pipe()
     pipe_pid=$!
 }
 
+### slideshow configuration
+read_slideshow_conf()
+{
+	local step="$(shell_config_get "$slideshow_conf" step)"
+	if [ -z "$step" ] || echo "$step" | egrep -vqs '^[[:digit:]]+$'; then
+		step="$default_slideshow_step"
+	fi
+	write_string_param step "$(($step * 1000))"
+
+	local once="$(shell_config_get "$slideshow_conf" once)"
+	if [ -n "$once" ] && shell_var_is_yes "$once"; then
+		once='true'
+	else
+		once='false'
+	fi
+	write_bool_param once "$once"
+
+	local url="$(shell_config_get "$slideshow_conf" url)"
+	[ -n "$url" ] || url="$default_slideshow_path"
+	write_string_param url "$url"
+}
+
 ### initial actions
 
 export LANG=C
@@ -169,6 +199,16 @@ trap exit_handler EXIT HUP INT QUIT TERM
 on_message()
 {
 	case "$in_action" in
+		read)
+			case "$in__objects" in
+				slideshow-config)
+					echo "read config"
+					read_slideshow_conf
+				;;
+				*)
+				;;
+			esac
+			;;
 		write)
 			case "$in__objects" in
 			    /)

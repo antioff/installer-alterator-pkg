@@ -85,16 +85,24 @@
 	        (progress value (+ (progress value) 1))
 		(status-l text (match:substring m 1)))))))
 
+(define (slideshow-config)
+  (catch/message
+	(lambda()
+	  (let ((config (woo-read-first "/pkg-install/slideshow-config")))
+		(display config)(newline)
+		(sl step (woo-get-option config 'step))
+		(sl once (woo-get-option config 'once))
+		(sl url (woo-get-option config 'url))))))
+
+
 ;;; UI
 
 (frame:on-back (thunk (frame:replace "/pkg/groups") 'cancel))
 
-(define slideshow (make-widget "slideshow"))
-
 (box
   orientation "vertical"
   margin 10
-  (slideshow url "/usr/share/install2/slideshow" step 30000) ; 30 seconds between slides like CentOS
+  (document:id sl (slideshow))
   (label)
   (document:id stage-l (label))
   (document:id progress (progressbar maximum 1 value 1 text (_ "Preparing...")))
@@ -106,6 +114,8 @@
                  (and (global 'frame:next) (frame:back-activity #f))
                  (add-mailbox message-handler)
                  (add-mailbox error-handler)
+                 (slideshow-config)
+                 (sl start #t)
 		 (and (global 'total) (total++ (global 'total)))
 		 (and (global 'error-text)
 		      (cell-set! *error-text* (append (cell-ref *error-text*) (global 'error-text))))
