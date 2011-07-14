@@ -202,7 +202,6 @@ on_message()
 		read)
 			case "$in__objects" in
 				slideshow-config)
-					echo "read config"
 					read_slideshow_conf
 				;;
 				*)
