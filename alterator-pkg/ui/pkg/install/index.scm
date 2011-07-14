@@ -89,7 +89,6 @@
   (catch/message
 	(lambda()
 	  (let ((config (woo-read-first "/pkg-install/slideshow-config")))
-		(display config)(newline)
 		(sl step (woo-get-option config 'step))
 		(sl once (woo-get-option config 'once))
 		(sl url (woo-get-option config 'url))))))
