@@ -3,8 +3,8 @@
 %define _altdata_dir %_datadir/alterator
 
 Name: alterator-pkg
-Version: 2.5.1
-Release: alt4
+Version: 2.6.0
+Release: alt1
 
 %add_findreq_skiplist %_libexecdir/alterator/backend3/pkg-init
 %add_findreq_skiplist %_datadir/install2/initinstall.d/*
@@ -21,10 +21,10 @@ License: GPL
 Group: System/Configuration/Other
 
 Requires: alterator >= 4.6-alt3 alterator-sh-functions libshell alterator-l10n >= 2.4-alt11
-Requires: alterator-browser-qt >= 2.13.0
+Requires: alterator-browser-qt >= 2.17.0
 Requires: apt >= 0.5.15lorg2-alt23
+Requires: alterator-lookout => 2.4-alt1
 Conflicts: alterator-fbi < 5.10-alt1
-Conflicts: alterator-lookout < 2.3-alt1
 
 Provides: alterator-apt = %version
 Obsoletes: alterator-apt
@@ -60,6 +60,10 @@ additional package installation
 %_alterator_backend3dir/*
 
 %changelog
+* Thu Jul 14 2011 Mikhail Efremov <sem@altlinux.org> 2.6.0-alt1
+- Requre alterator-lookout.
+- Make slideshow configurable.
+
 * Mon Jul 11 2011 Andrey Cherepanov <cas@altlinux.org> 2.5.1-alt4
 - Set 30 seconds interval between slides like CentOS (closes: #25776)
 
