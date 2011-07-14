@@ -116,7 +116,7 @@ make_apt()
 
 	    echo "pkg-install:stage-install-base"
 	    if [ -s "$base_tmpfile" ]; then
-		if test_bool "$in_auto" ]; then
+		if test_bool "$in_auto"; then
 		    apt-get -y --simple-output install --manifest "$base_tmpfile" || rc=$?
 		else
 		    stderr_handler &
