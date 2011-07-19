@@ -3,7 +3,7 @@
 %define _altdata_dir %_datadir/alterator
 
 Name: alterator-pkg
-Version: 2.6.1
+Version: 2.6.2
 Release: alt1
 
 %add_findreq_skiplist %_libexecdir/alterator/backend3/pkg-init
@@ -60,6 +60,9 @@ additional package installation
 %_alterator_backend3dir/*
 
 %changelog
+* Tue Jul 19 2011 Michael Shigorin <mike@altlinux.org> 2.6.2-alt1
+- fix "package per line" assumption
+
 * Thu Jul 14 2011 Mikhail Efremov <sem@altlinux.org> 2.6.1-alt1
 - Fix 'step' slideshow parameter.
 - Drop debug print.
