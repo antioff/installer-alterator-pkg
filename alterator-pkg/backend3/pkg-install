@@ -91,7 +91,7 @@ make_manifest()
 		    -e '/^[[:space:]]*$/ d' \
 		    -e '/-[[:space:]]*$/ d' \
 		    -e '/^[[:space:]]*#/ d' \
-		    -e '/^[^[:space:]#]/ s/[[:space:]]+/\n/g' \
+		    -e '/^[^[:space:]#]+/ s/[[:space:]]+/\n/g' \
 		    >"$templist"
 	cd - >/dev/null
 
