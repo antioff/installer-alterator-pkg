@@ -3,7 +3,7 @@
 %define _altdata_dir %_datadir/alterator
 
 Name: alterator-pkg
-Version: 2.6.4
+Version: 2.6.5
 Release: alt1
 
 %add_findreq_skiplist %_libexecdir/alterator/backend3/pkg-init
@@ -60,6 +60,9 @@ additional package installation
 %_alterator_backend3dir/*
 
 %changelog
+* Thu Aug 11 2011 Andrey Cherepanov <cas@altlinux.org> 2.6.5-alt1
+- Support Arepo repository in source selection for x86_64
+
 * Thu Aug 11 2011 Andrey Cherepanov <cas@altlinux.org> 2.6.4-alt1
 - Log messages to /tmp/pkg-install.log for install via pipe
 
