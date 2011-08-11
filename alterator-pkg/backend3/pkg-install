@@ -216,7 +216,7 @@ on_message()
 				if test_bool "$in_auto"; then
 					make_apt < /dev/null &> /tmp/pkg-install.log
 				else
-					start_pipe
+					start_pipe &> /tmp/pkg-install.log
 				fi
 				;;
 			    notify)

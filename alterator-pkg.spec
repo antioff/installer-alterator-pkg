@@ -3,7 +3,7 @@
 %define _altdata_dir %_datadir/alterator
 
 Name: alterator-pkg
-Version: 2.6.3
+Version: 2.6.4
 Release: alt1
 
 %add_findreq_skiplist %_libexecdir/alterator/backend3/pkg-init
@@ -60,6 +60,9 @@ additional package installation
 %_alterator_backend3dir/*
 
 %changelog
+* Thu Aug 11 2011 Andrey Cherepanov <cas@altlinux.org> 2.6.4-alt1
+- Log messages to /tmp/pkg-install.log for install via pipe
+
 * Thu Jul 21 2011 Michael Shigorin <mike@altlinux.org> 2.6.3-alt1
 - fix the fix (was spoiling comments)
 
