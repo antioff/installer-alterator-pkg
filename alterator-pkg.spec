@@ -4,13 +4,13 @@
 
 Name: alterator-pkg
 Version: 2.6.5
-Release: alt1
+Release: alt2
 
 %add_findreq_skiplist %_libexecdir/alterator/backend3/pkg-init
 %add_findreq_skiplist %_datadir/install2/initinstall.d/*
 %add_findreq_skiplist %_datadir/install2/postinstall.d/*
 
-Packager: Stanislav Ievlev <inger@altlinux.org>
+Packager: Andrey Cherepanov <cas@altlinux.org> 
 
 BuildArch: noarch
 
@@ -60,6 +60,9 @@ additional package installation
 %_alterator_backend3dir/*
 
 %changelog
+* Fri Sep 09 2011 Andrey Cherepanov <cas@altlinux.org> 2.6.5-alt2
+- Don't ignore punctuation to file sort order
+
 * Thu Aug 11 2011 Andrey Cherepanov <cas@altlinux.org> 2.6.5-alt1
 - Support Arepo repository in source selection for x86_64
 
