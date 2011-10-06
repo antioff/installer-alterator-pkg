@@ -4,6 +4,8 @@
 
 (define *prev-current-rows* (make-cell #f))
 
+(define (include-parent-items?) #t)
+
 (define (checklistbox-current)
   (let* ((cr (packages current-rows))
 	 (pcr (cell-ref *prev-current-rows*)))
@@ -35,16 +37,35 @@
 
 ;;; Features: Lists
 
-; Return list of checked group lists
 (define *groups-list* (make-cell #f))
 
+; Return parent items name as list
+(define (get-parents x)
+  (if
+    (not-empty-string? x)
+	  (cons x (get-parents (pkg-lookup-field (cell-ref *groups-list*) x 'parent)))
+	  '()))
+
+; Get checked items identifiers
+(define (get-checked-rows)
+  (if
+    (include-parent-items?)
+      ; make unique list of checked items with their parents
+	  (delete-duplicates!
+	    (append-map
+		  get-parents
+		  (packages current-rows)))
+      ; return only complete checked items
+	  (packages current-rows)))
+
+; Return list of checked group lists
 (define (pkg-install-list)
-  (if 
+  (if
     (proper-list? (packages current-rows))
  	(string-join 
  		(map 
  		(lambda (x) (pkg-lookup-field (cell-ref *groups-list*) x 'lists))
- 		(packages current-rows))
+		(get-checked-rows))
  		" ")))
 
 ; Check if package with specified name is exists

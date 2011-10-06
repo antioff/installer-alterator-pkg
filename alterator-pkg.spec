@@ -3,8 +3,8 @@
 %define _altdata_dir %_datadir/alterator
 
 Name: alterator-pkg
-Version: 2.6.5
-Release: alt2
+Version: 2.6.6
+Release: alt1
 
 %add_findreq_skiplist %_libexecdir/alterator/backend3/pkg-init
 %add_findreq_skiplist %_datadir/install2/initinstall.d/*
@@ -60,6 +60,10 @@ additional package installation
 %_alterator_backend3dir/*
 
 %changelog
+* Thu Oct 06 2011 Andrey Cherepanov <cas@altlinux.org> 2.6.6-alt1
+- Return all parents for checked items
+  (behaviour is controlled by (include-parent-items?))
+
 * Fri Sep 09 2011 Andrey Cherepanov <cas@altlinux.org> 2.6.5-alt2
 - Don't ignore punctuation to file sort order
 
