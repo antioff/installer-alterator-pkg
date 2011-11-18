@@ -3,7 +3,7 @@
 %define _altdata_dir %_datadir/alterator
 
 Name: alterator-pkg
-Version: 2.6.6
+Version: 2.6.7
 Release: alt1
 
 %add_findreq_skiplist %_libexecdir/alterator/backend3/pkg-init
@@ -60,6 +60,9 @@ additional package installation
 %_alterator_backend3dir/*
 
 %changelog
+* Fri Nov 18 2011 Michael Shigorin <mike@altlinux.org> 2.6.7-alt1
+- disable apt's faulty HTTP pipelining (thanks sin@)
+
 * Thu Oct 06 2011 Andrey Cherepanov <cas@altlinux.org> 2.6.6-alt1
 - Return all parents for checked items
   (behaviour is controlled by (include-parent-items?))
