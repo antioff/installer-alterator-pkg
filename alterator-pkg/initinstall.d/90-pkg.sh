@@ -43,7 +43,7 @@ get_comps()
     return $ret
 }
 
-#create sources.list
+# create sources.list
 case "$METHOD" in
 	cdrom|disk|nfs)
 		url="file:$image_dir"
@@ -63,7 +63,8 @@ case "$METHOD" in
 esac
 printf 'rpm %s ALTLinux %s\n' "$url" "${comps% }" >/etc/apt/sources.list
 
-#create special apt.conf
+# create special apt.conf
+# NB: http://mailman.nginx.org/pipermail/nginx-ru/2011-July/042020.html
 cat >/etc/apt/apt.conf <<__EOF__
 Dir::State "$destdir/var/lib/apt/";
 Dir::Cache "$destdir/var/cache/apt/";
@@ -71,6 +72,7 @@ RPM::RootDir "$destdir";
 APT::Install::Virtual "true";
 APT::Install::VirtualVersion "true";
 Acquire::CDROM::Copy-All "false";
+Acquire::http::Pipeline-Depth "0";
 __EOF__
 
 temp_file=/tmp/pkg-groups.tar
