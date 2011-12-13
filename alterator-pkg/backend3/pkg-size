@@ -63,7 +63,7 @@ make_manifest()
     templist="$(mktemp -t pkg-size.XXXXXX)"
 
 	cd "$listsdir"
-	    cat "$@" ".base" |
+	    paste -d\\n "$@" ".base" |
 		sed -r \
 		    -e '/^[[:space:]]*$/ d'\
 		    -e '/-[[:space:]]*$/ d'\
