@@ -1,7 +1,6 @@
 (document:surround "/std/frame")
 
 ;;; Helpers for checklistbox
-
 (define *prev-current-rows* (make-cell #f))
 
 (define (include-parent-items?) #t)
@@ -21,7 +20,6 @@
   (list-ref (packages current-rows) num))
 
 ;;; Features: list of packages
-
 (define *pkg-lists* (make-cell '()))
 
 (define (make-pkg-lists pkg-groups)
@@ -76,6 +74,8 @@
       (lambda (x) (string=? (woo-get-option x 'name) name))
       (cell-ref *groups-list*))))
 
+;;; Features: Depends - relation to keep both item checked
+
 ; Mark all depended item for current checked
 ; Need to check wrong package names in dependency list
 (define (pkg-depends x)
@@ -93,10 +93,70 @@
        (filter (lambda (x) (not-empty-string? x))
          (apply append 
            (map (lambda (pkg) (append (list pkg) (pkg-depends pkg)))
-             (packages current-rows))))
-    )))
+             (packages current-rows)))
+    ))))
 
-; Generate rows content and hierarchy for tree. Prepare data tuple in CheckTree 
+;;; Features: Conflicts - relation to prevent both item checked
+
+(define *known-conflicts* (make-cell '()))
+
+; Get conflict list for item
+(define (pkg-conflict-list x)
+  (filter (lambda (y) (pkg-exists? y))
+    (string-split
+      (pkg-lookup-field (cell-ref *groups-list*) x 'conflicts)
+      #\ )))
+
+; Check if conflicted item is checked
+(define (pkg-conflicts? pkg)
+  (and
+    (any (lambda (x) (string=? pkg x)) (packages current-rows)) ; conflicted item is checked?
+    (not (any (lambda (x)
+      (or
+        (string=? pkg (car x)) ; conflicted item is not in conflict list?
+        (string=? pkg (cdr x))))
+      (cell-ref *known-conflicts*)))
+  ))
+
+; Check if conflicted items checked and display dialog box
+(define (pkg-check-conflicts pkg)
+  (for-each (lambda (conflicted)
+    (if
+      (pkg-conflicts? conflicted)
+      (cell-set! *known-conflicts* (append (cell-ref *known-conflicts*) (list (cons pkg conflicted))))))
+      ;(format #t "CONFLICT between ~S and ~S\n" pkg conflicted)))
+    (pkg-conflict-list pkg)))
+
+; Search unresolved conflicts
+(define (pkg-search-conflicts)
+  ; Empty conflict list
+  (cell-set! *known-conflicts* '())
+
+  ; Fill list
+  (for-each (lambda (pkg) (pkg-check-conflicts pkg))
+    (packages current-rows))
+
+  ; If conflicts is detected, show dialog
+  (if (not (null? (cell-ref *known-conflicts*)))
+      ; Conflict list is not empty: show it
+      (document:popup-warning
+        (string-append
+          "<p align=left><b>"
+          (_ "There are conflicts detected:")
+          "</b><br><br>"
+          (string-join
+            (map (lambda (x)
+              (string-append
+                " "
+                (pkg-lookup-field (cell-ref *groups-list*) (car x) 'label)
+                (_ " and ")
+                (pkg-lookup-field (cell-ref *groups-list*) (cdr x) 'label)))
+              (cell-ref *known-conflicts*))
+             ", ")
+          "</p>")
+        'ok)))
+
+;; Generate rows content and hierarchy for tree. Prepare data tuple in CheckTree
 ; format of rows method. See http://www.altlinux.org/Alterator/CheckTree#API 
 ; for details
 (define (row-content x)
@@ -107,7 +167,7 @@
   ))
 
 ; Check item state. 
-; Return flag if group is explicitly marked as required in direcrory file.
+; Return flag if group is explicitly marked as required in directory file.
 (define (is-checked x)
   (or
     (string=? (woo-get-option x 'required) "yes")
@@ -117,47 +177,6 @@
 (define (row-checked x)
   (woo-get-option x 'name))
 
-
-;;; Features: Conflicts
-(define *pkg-conflicts* (make-cell '()))
-
-(define (name+conflicts x)
-  (cons (woo-get-option x 'name)
-	(woo-get-option x 'conflicts)))
-
-(define (get-index lst)
-  (lambda(x)
-    (list-index (lambda (y) (string=? x y)) lst)))
-
-; Build conflict relations
-(define (make-pkg-conflicts pkg-groups)
-  (let* ((lst (map name+conflicts pkg-groups))
-	 (names (map car lst))
-	 (conflicts (map cdr lst)))
-	 (cell-set! *pkg-conflicts* (map (get-index names) conflicts))))
-
-(define (pkg-conflicts-num num)
-  (list-ref (cell-ref *pkg-conflicts*) num))
-
-(define (pkg-conflicts-name num)
-  (car (list-ref (packages checklist-rows) num)))
-
-(define (check-pkg-conflicts num)
-  (let* ((c-num (pkg-conflicts-num num)))
-    (not (and (number? c-num)
-	      (checklistbox-state c-num)
-	      (begin (document:popup-critical
-		       (format #f (_ "Has conflict with ~S") (pkg-conflicts-name c-num)))
-		     #t)))))
-
-; Check single checked item
-;(define (check-group-conflicts name)
-;  (let conflicts (pkg-lookup-field (pkg-groups id field))
-;)
-
-; Look for conflicts in all checked items
-;(define (check-pkg-conflicts)
-;  (map check-group-conflicts (packages current-rows)))
 
 ;;; Features: Disk usage
 
@@ -196,7 +215,7 @@
 	        (lambda(result)
 		  (if (string=? result "100") 
 		    (begin 
-		      (pkg-size-label (_ "unable to calculate"))
+		      (pkg-size-label (_ "unable to install in selected configuration"))
 		      (frame:next-activity #f)
 		    )
 		    (frame:next-activity #t)))))))
@@ -217,7 +236,7 @@
   (woo-write "/pkg-size" 'lists ""))
 
 (define (check-pkg-size)
-  ;(format #t "INSTALLED: ~S\n" (pkg-install-list)))
+  ;(format #f "INSTALLED: ~S\n" (pkg-install-list)))
   (woo-write "/pkg-size" 'lists (pkg-install-list)))
 
 
@@ -234,8 +253,8 @@
 
   (document:id packages (checktree
 			  (when changed
-				;(check-pkg-conflicts (packages current))
 				(pkg-marks-depended)
+				(pkg-search-conflicts)
 				(check-pkg-size))))
 
   (spacer)
@@ -268,9 +287,6 @@
 	  (make-pkg-lists pkg-groups)
 	  (cell-set! *groups-list*  pkg-groups)
 		  
-	  ; Build conflict relations
-	  (make-pkg-conflicts pkg-groups)
-	      
 	  ; Calculate installed software size
 	  (make-pkg-size)
 	      
@@ -282,6 +298,9 @@
           ; Mark all depended group
           (pkg-marks-depended)
           
+	  ; Unmark all conflicted items
+	  (pkg-search-conflicts)
+
           ; Inital size of installation
           (check-pkg-size)
 )))))))
