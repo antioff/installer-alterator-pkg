@@ -3,6 +3,7 @@
 alterator_api_version=1
 profile_dir="/var/lib/install3/"
 groups_dir="$profile_dir/groups"
+profiles_dir="$profile_dir/profiles"
 
 . alterator-sh-functions
 
@@ -15,6 +16,7 @@ print_notfound()
     fi
 }
 
+# Print group list
 print_groups()
 {
     local IFS='	'
@@ -32,6 +34,7 @@ print_groups()
     done
 }
 
+# Raw group list
 list_groups()
 {
     [ ! -d "$groups_dir" ] ||
@@ -43,12 +46,46 @@ list_groups()
 	    print_groups
 }
 
+# Print profile list
+print_profiles()
+{
+    local IFS='	'
+    while read name label groups; do
+        name="${name##*/}"
+        name="${name%%.directory}"
+        write_table_item \
+             name "$name" \
+             label "$label" \
+             groups "$groups"
+    done
+}
+
+# Raw profile list
+list_profiles()
+{
+    [ ! -d "$profiles_dir" ] ||
+        find "$profiles_dir" -type f -name "*.directory"| LC_ALL=POSIX sort |
+            xargs alterator-dump-desktop \
+                -v lang="$in_language" \
+                -v out="Filename;Name;X-Alterator-Groups" \
+                -v def="notfound;;notfound" |
+            print_profiles
+}
+
+
 on_message()
 {
 	case "$in_action" in
 	    list)
-		list_groups
-		;;
+		case "${in_objects}" in
+                    profiles)
+                        list_profiles
+                        ;;
+                    *)
+                        list_groups
+                        ;;
+                esac
+                ;;
 	esac
 }
 

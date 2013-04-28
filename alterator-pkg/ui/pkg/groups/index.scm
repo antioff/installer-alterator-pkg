@@ -33,6 +33,32 @@
         (filter (lambda (x) (string=? (woo-get-option x 'name) id)) pkg-groups))
 	  field)))
 
+;;; Features: Profiles
+(define (pkg-profile-fill)
+  (form-update-enum
+    "profile"
+	(woo-list "/pkg-groups" 'objects "profiles")))
+
+(define (pkg-profile-groups profile)
+  (if (not-empty-string? profile)
+    (filter (lambda (y) (pkg-exists? y))
+      (string-split
+		(woo-get-option
+		  (car
+			(filter (lambda (x)
+				(string=? (woo-get-option x 'name) profile))
+                (woo-list "/pkg-groups" 'objects "profiles")))
+		  'groups)
+		#\ ))))
+
+(define (pkg-profile-apply)
+  (packages current-rows
+  ;(format #t "PROFILE: ~S\n"
+	(pkg-profile-groups (cadr (form-value-list '("profile")))))
+  (pkg-marks-depended)
+  (pkg-search-conflicts)
+)
+
 ;;; Features: Lists
 
 (define *groups-list* (make-cell #f))
@@ -248,6 +274,17 @@
   (spacer)
   (label text (_ "Additional applications:"))
   (spacer)
+
+  ;; Select profiles
+  (spacer)
+  (gridbox visibility (not (null-list? (woo-list "/pkg-groups" 'objects "profiles")))
+    columns "1;99"
+    (label text (_ "Profile:"))
+    (combobox name "profile"
+              (when changed
+                    (pkg-profile-apply))))
+  (spacer)
+
   ;;
   (spacer)
 
@@ -277,12 +314,15 @@
       (thunk
         (frame:back-activity #f)
 		(woo-write "pkg-init")
-	; Read list data from /var/lib/install3/groups/*.directory
+       ; Read list data from /var/lib/install3/groups/*.directory
 	(let* ((pkg-groups (woo-list "/pkg-groups")))
      (if (null? pkg-groups)
         (frame:replace "/pkg/install")
 	(begin
-		  
+
+	  ; Fill profile list
+	  (pkg-profile-fill)
+
 	  ; Fill packages list
 	  (make-pkg-lists pkg-groups)
 	  (cell-set! *groups-list*  pkg-groups)
