@@ -54,10 +54,7 @@
 (define (pkg-profile-apply)
   (packages current-rows
   ;(format #t "PROFILE: ~S\n"
-	(pkg-profile-groups (cadr (form-value-list '("profile")))))
-  (pkg-marks-depended)
-  (pkg-search-conflicts)
-)
+	(pkg-profile-groups (cadr (form-value-list '("profile"))))))
 
 ;;; Features: Lists
 
@@ -282,7 +279,10 @@
     (label text (_ "Profile:"))
     (combobox name "profile"
               (when changed
-                    (pkg-profile-apply))))
+                    (pkg-profile-apply)
+                    (pkg-marks-depended)
+                    (pkg-search-conflicts)
+                    (check-pkg-size))))
   (spacer)
 
   ;;
