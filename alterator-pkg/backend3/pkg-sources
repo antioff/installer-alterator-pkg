@@ -28,7 +28,7 @@ make_pattern()
     [ "$r_noarch" = "no" ] ||
 	printf ';%s%%20noarch%%20%s' "$r_path" "$r_comps"
     [ "$r_arepo" = "yes" -a "$rpm_arch" = "x86_64" ] &&
-	printf ';%s%%20x86_32%%20%s' "$r_path" "$r_comps"
+	printf ';%s%%20x86_64-i586%%20%s' "$r_path" "$r_comps"
 }
 
 ### desktop-like files
@@ -275,7 +275,7 @@ delete_mirror()
 
 ### normalize sources
 sed  \
-    -e "s/^\(#\?\)$prefix_re\([^[:space:]]\+\)\/\([[:space:]]\+\)\(noarch\|$rpm_arch\|x86_32\)/\1rpm \2\3\4\5/" \
+    -e "s/^\(#\?\)$prefix_re\([^[:space:]]\+\)\/\([[:space:]]\+\)\(noarch\|$rpm_arch\|x86_64-i586\)/\1rpm \2\3\4\5/" \
     -i $sourcelist
 sed \
     -e 's/[[:space:]]\+$//' \
