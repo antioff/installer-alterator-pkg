@@ -256,11 +256,11 @@
 (define (remove-pkg-size)
   (remove-mailbox pkg-message-handler)
   (remove-mailbox pkg-error-handler)
-  (woo-write "/pkg-size" 'lists ""))
+  (woo-write "/pkg-size" 'lists "" 'language (form-value "language")))
 
 (define (check-pkg-size)
   ;(format #f "INSTALLED: ~S\n" (pkg-install-list)))
-  (woo-write "/pkg-size" 'lists (pkg-install-list)))
+  (woo-write "/pkg-size" 'lists (pkg-install-list) 'language (form-value "language")))
 
 
 ;;; UI
