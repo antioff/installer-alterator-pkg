@@ -262,10 +262,13 @@
   ;(format #f "INSTALLED: ~S\n" (pkg-install-list)))
   (woo-write "/pkg-size" 'lists (pkg-install-list) 'language (form-value "language")))
 
+; Update group contents
+(define (update-group-details group)
+  (details text group))
 
 ;;; UI
 (gridbox
-  columns "20;50;20"
+  columns "20;60;20"
 
   ;;
   (spacer)
@@ -287,17 +290,35 @@
 
   ;;
   (spacer)
+  (hbox
+    ; Package group list
+    (document:id packages (checktree
+                          (when changed
+                                (pkg-marks-depended)
+                                (pkg-search-conflicts)
+                                (check-pkg-size))
+                          (when selected
+                                (format #t "Select: ~S\n" (packages current))
+                                (update-group-details (packages current)))))
 
-  (document:id packages (checktree
-			  (when changed
-				(pkg-marks-depended)
-				(pkg-search-conflicts)
-				(check-pkg-size))))
-
+    ; Additional information about group
+    (groupbox
+      name "details-pane"
+      title (_ "Selected group contains:")
+      (document:id details (textbox text ""))
+      visibility #f))
   (spacer)
   ;;
   (spacer)
   (document:id size (label text (_ "Preparing...")))
+  (spacer)
+  ;;
+  (spacer)
+  (checkbox
+    name "show-details"text (_ "Show group details")
+    state #f
+    (when toggled
+          (form-update-visibility "details-pane" (form-value "show-details"))))
   (spacer))
 
 ;;; Logic
