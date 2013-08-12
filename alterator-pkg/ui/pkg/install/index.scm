@@ -72,13 +72,13 @@
 
              ;;download progress
              ((string-match "^Get:[0-9]+" msg)
-	      (progress text (_ "Acquiring packages..."))
+	      ;(progress text (_ "Acquiring packages..."))
 	      (progress value (+ (progress value) 1))
 	      (progress maximum (cell-ref *total*)))
 
              ;;install progress
              ((string-prefix?  "Preparing..." msg)
-              (progress text (_ "Installing packages..."))
+              ;(progress text (_ "Installing packages..."))
               (progress maximum (cell-ref *total*) value 0))
              ((string-match "^([^[:blank:]#]+)[[:space:]]*#.+" msg) =>
               (lambda(m)
@@ -104,7 +104,7 @@
   (document:id sl (slideshow))
   (label)
   (document:id stage-l (label))
-  (document:id progress (progressbar maximum 1 value 1 text (_ "Preparing...")))
+  (document:id progress (progressbar maximum 1 value 1 text ""))
   (document:id status-l (label)))
 
 ;;; Logic
