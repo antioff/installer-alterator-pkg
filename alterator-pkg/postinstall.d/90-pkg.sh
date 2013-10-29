@@ -19,15 +19,21 @@ sources_list()
 
 sources_cdrom()
 {
-    run_chroot mount "$cdrom_dir"
-    run_chroot apt-cdrom --cdrom "$cdrom_dir" --no-mount -o dir::etc=/etc/apt/sources.list.d add
-    run_chroot umount "$cdrom_dir"
-}
+	# block device:
+	# 1. must exist
+	# 2. must be the whole one, not a partition
+	CDROMDEV=${CDROMDEV:-"/dev/sr0"}
+	[ -d "/sys/block/$(basename "$CDROMDEV")" ] || return
 
-#always put cdrom into fstab and make /media/cdrom
-CDROMDEV=${CDROMDEV:-"/dev/sr0"}
-printf '%s\t%s\t%s\t%s\t%s\n' "$CDROMDEV" "$cdrom_dir" "udf,iso9660" "ro,noauto,user,utf8" "0 0" >> "$destdir/etc/fstab"
-mkdir -p -- "$destdir/$cdrom_dir"
+	# always put cdrom into fstab and make /media/cdrom
+	printf '%s\t%s\t%s\t%s\t%s\n' "$CDROMDEV" "$cdrom_dir" "udf,iso9660" "ro,noauto,user,utf8" "0 0" >> "$destdir/etc/fstab"
+	mkdir -p -- "$destdir/$cdrom_dir"
+
+	# configure apt for installation media
+	run_chroot mount "$cdrom_dir"
+	run_chroot apt-cdrom --cdrom "$cdrom_dir" --no-mount -o dir::etc=/etc/apt/sources.list.d add ||:
+	run_chroot umount "$cdrom_dir"
+}
 
 # Options for curl
 release_file="$(mktemp --quiet --tmpdir release.XXXXX)"
