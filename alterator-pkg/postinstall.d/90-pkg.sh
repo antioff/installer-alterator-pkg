@@ -23,7 +23,7 @@ sources_cdrom()
 	# 1. must exist
 	# 2. must be the whole one, not a partition
 	CDROMDEV=${CDROMDEV:-"/dev/sr0"}
-	[ -d "/sys/block/$(basename "$CDROMDEV")" ] || return
+	[ -d "/sys/block/$(basename "$CDROMDEV")" ] || return 0
 
 	# always put cdrom into fstab and make /media/cdrom
 	printf '%s\t%s\t%s\t%s\t%s\n' "$CDROMDEV" "$cdrom_dir" "udf,iso9660" "ro,noauto,user,utf8" "0 0" >> "$destdir/etc/fstab"
