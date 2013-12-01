@@ -78,7 +78,7 @@ read_group_content()
 {
     [ -e "$lists_dir/$1" ] || return 0
 
-    write_string_param content "$(cat $lists_dir/$1)"
+    write_string_param content "$(cat $lists_dir/$1|grep '^[[:alnum:]]')"
 }
 
 on_message()

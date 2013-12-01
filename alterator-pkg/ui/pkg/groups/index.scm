@@ -265,7 +265,7 @@
 ; Update group contents
 (define (update-group-details group)
   (details text 
-  	   (woo-read "/pkg-groups" 'group group)))
+	   (woo-get-option (woo-read-first "/pkg-groups" 'group group) 'content)))
 
 ;;; UI
 (gridbox
@@ -299,7 +299,6 @@
                                 (pkg-search-conflicts)
                                 (check-pkg-size))
                           (when selected
-                                (format #t "Select: ~S\n" (packages current))
                                 (update-group-details (packages current)))))
 
     ; Additional information about group
@@ -316,7 +315,8 @@
   ;;
   (spacer)
   (checkbox
-    name "show-details"text (_ "Show group details")
+    name "show-details"
+    text (_ "Show group details")
     state #f
     (when toggled
           (form-update-visibility "details-pane" (form-value "show-details"))))
