@@ -3,6 +3,7 @@
 alterator_api_version=1
 profile_dir="/var/lib/install3/"
 groups_dir="$profile_dir/groups"
+lists_dir="$profile_dir/lists"
 profiles_dir="$profile_dir/profiles"
 
 . alterator-sh-functions
@@ -72,6 +73,13 @@ list_profiles()
             print_profiles
 }
 
+# Return group content
+read_group_content()
+{
+    [ -e "$lists_dir/$1" ] || return 0
+
+    write_string_param content "$(cat $lists_dir/$1)"
+}
 
 on_message()
 {
@@ -86,6 +94,8 @@ on_message()
                         ;;
                 esac
                 ;;
+	    read)
+		[ -z "$in_group" ] || read_group_content "$in_group" 
 	esac
 }
 

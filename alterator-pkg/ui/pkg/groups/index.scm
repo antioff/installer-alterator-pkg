@@ -264,7 +264,8 @@
 
 ; Update group contents
 (define (update-group-details group)
-  (details text group))
+  (details text 
+  	   (woo-read "/pkg-groups" 'group group)))
 
 ;;; UI
 (gridbox
