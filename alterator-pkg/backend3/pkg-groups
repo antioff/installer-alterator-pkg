@@ -76,9 +76,21 @@ list_profiles()
 # Return group content
 read_group_content()
 {
-    [ -e "$lists_dir/$1" ] || return 0
+    gfile="$groups_dir/$1.directory"
 
-    write_string_param content "$(cat $lists_dir/$1|grep '^[[:alnum:]]')"
+    [ -e "$gfile" ] || return 0
+
+    comment="$(alterator-dump-desktop -v lang="$in_language" -v out="Comment" -v def="" "$gfile")"
+    pkg_list="$(alterator-dump-desktop -v lang="$in_language" -v out="X-Alterator-PackageList" -v def="" "$gfile")"
+
+    if [ -n "$comment" ] ; then
+	# Show comment if it exists
+	write_string_param content "$comment"
+    else
+        # Show package list without comments and empty lines
+        write_string_param content "$(cat "$lists_dir/$pkg_list" | grep '^[[:alnum:]]')"
+    fi
+
 }
 
 on_message()
