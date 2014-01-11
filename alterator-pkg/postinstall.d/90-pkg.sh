@@ -87,7 +87,7 @@ case "$METHOD" in
         fi
 		sources_list "$image_url" "$comps"
 		;;
-	disk|nfs)
+	disk|nfs|cifs)
 		#skip removable devices
 		;;
 esac
