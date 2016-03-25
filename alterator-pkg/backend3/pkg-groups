@@ -22,7 +22,7 @@ print_groups()
 {
     local IFS='	'
     while read name required lists conflicts label parent depends; do
-	name="${name##*/}"
+	name="${name##$groups_dir/}"
 	name="${name%%.directory}"
 	write_table_item \
 	     name "$name" \
