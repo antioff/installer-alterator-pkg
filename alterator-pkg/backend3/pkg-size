@@ -8,8 +8,6 @@ groupsdir="$profiledir/groups"
 listsdir="$profiledir/lists"
 testsdir="$profiledir/tests"
 
-pipedir="/var/run/alterator-pkg"
-errpipe="$pipedir/stderr.fifo"
 
 templist=
 
@@ -17,36 +15,15 @@ alterator_api_version=1
 
 . alterator-sh-functions
 
-### initial actions
-mkdir -p "$pipedir"
-[ -p "$errpipe" ] || (rm -f "$errpipe"; mkfifo -m600 "$errpipe")
 
 export LANG=C
 
-### main pipe actions
-
-### pipe handlers
-exit_handler()
-{
-	local rc=$?
-	trap - EXIT
-	
-	rm -f "$templist"
-	killall -9 apt-get >/dev/null 2>/dev/null ||:
-	exit $rc
-}
 
 message_quote()
 {
     echo "$1"|string_quote
 }
 
-stderr_handler()
-{
-	while read -r n; do
-		alterator-mailbox-send "error \"$(message_quote "$n")\""
-	done <"$errpipe"
-}
 
 stdout_handler()
 {
@@ -81,7 +58,7 @@ make_apt()
 	local tmpfile="$(make_manifest $in_lists)"
 	if [ -s "$tmpfile" ]; then
 	    stderr_handler &
-	    echo "n"|apt-get --simple-output install --manifest "$tmpfile" 2>"$errpipe" || rc=$?
+	    echo "n"|apt-get --simple-output install --manifest "$tmpfile" 2>> /tmp/install2.log || rc=$?
 	else
 	    echo "apt-get:status:disk-size:0k"
 	fi
