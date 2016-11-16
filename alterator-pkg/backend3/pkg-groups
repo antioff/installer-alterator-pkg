@@ -84,8 +84,8 @@ read_group_content()
     pkg_list="$(alterator-dump-desktop -v lang="$in_language" -v out="X-Alterator-PackageList" -v def="" "$gfile")"
 
     if [ -n "$comment" ] ; then
-	# Show comment if it exists
-	write_string_param content "$comment"
+        # Show package list with comments if it exists
+	write_string_param content "$comment$(echo -e '\n'; cat "$lists_dir/$pkg_list" | grep '^[[:alnum:]]')"
     else
         # Show package list without comments and empty lines
         write_string_param content "$(cat "$lists_dir/$pkg_list" | grep '^[[:alnum:]]')"
