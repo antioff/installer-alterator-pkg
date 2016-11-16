@@ -62,7 +62,7 @@ additional package installation
 
 %changelog
 * Wed Nov 16 2016 Sergey V Turchin <zerg@altlinux.org> 2.6.21-alt1
-- get package list with comments in group content
+- get package list with comments in group content (ALT#32734)
 
 * Thu Apr 28 2016 Anton V. Boyarshinov <boyarsh@altlinux.org> 2.6.20-alt1
 - size calculations errors are placed into /tmp/install2.log now
