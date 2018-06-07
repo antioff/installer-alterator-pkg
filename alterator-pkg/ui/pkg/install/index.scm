@@ -80,10 +80,14 @@
              ((string-prefix?  "Preparing..." msg)
               ;(progress text (_ "Installing packages..."))
               (progress maximum (cell-ref *total*) value 0))
-             ((string-match "^([^[:blank:]#]+)[[:space:]]*#.+" msg) =>
+	     ; rpm-4.0.4, stdout: "1: pkg ################ [ 10%]"
+	     ; rpm-4.0.4,  piped: "pkg ##########################"
+	     ; rpm-4.13, anyways: " 1: pkg-1.2.3-alt4 #### [ 10%]"
+	     ; note that long pkgnames/versions can get truncated!
+             ((string-match "^([ 0-9]+: )?([^[:blank:]#]+)[[:space:]]*#.+" msg) =>
               (lambda(m)
 	        (progress value (+ (progress value) 1))
-		(status-l text (match:substring m 1)))))))
+		(status-l text (match:substring m 2)))))))
 
 (define (slideshow-config)
   (catch/message
