@@ -16,6 +16,7 @@ init_chroot()
 	mkdir -p -- \
 	    ./dev \
 	    ./etc/apt/{apt.conf,{sources,vendors}.list}.d \
+	    ./run \
 	    ./var/cache/apt/archives/partial \
 	    ./var/lib/apt/lists/partial \
 	    ./var/lib/rpm >&2
@@ -36,11 +37,15 @@ init_chroot()
 	/dev/ptmx
 
     # bind virtual filesystems
-    for i in /dev /dev/pts /proc /sys /tmp/alterator; do
+    for i in /dev /dev/pts /proc /sys /run /tmp/alterator; do
 	[ -d "$i" ] || continue
 	mkdir -p -- "$destdir/$i"
 	mount --bind "$i" "$destdir/$i"
     done
+
+    # add symlinks /var/run -> /run, and /var/lock -> /run/lock
+    ln -s ../run "$destdir/var/run"
+    ln -s ../run/lock "$destdir/var/lock"
 
     # flag to notify installer's postinstall.d hooks about new system
     touch -- "$destdir/_NEW_SYSTEM_"
