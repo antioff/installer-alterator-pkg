@@ -37,13 +37,15 @@ init_chroot()
 	/dev/ptmx
 
     # bind virtual filesystems
-    for i in /dev /dev/pts /proc /sys /run /tmp/alterator; do
+    for i in /dev /dev/pts /proc /sys /tmp/alterator; do
 	[ -d "$i" ] || continue
 	mkdir -p -- "$destdir/$i"
 	mount --bind "$i" "$destdir/$i"
     done
 
     # add symlinks /var/run -> /run, and /var/lock -> /run/lock
+    mount -n -t tmpfs -o mode=755 runfs "$destdir/run"
+    mkdir -p -- "$destdir/run/lock"
     ln -s ../run "$destdir/var/run"
     ln -s ../run/lock "$destdir/var/lock"
 
