@@ -134,6 +134,7 @@ make_apt()
 		    stderr_handler &
 		    apt-get -y --simple-output install --manifest "$rest_tmpfile" 2>"$errpipe" || rc=$?
 		fi
+		xargs apt-mark manual < "$rest_tmpfile" || rc=$?
 	    fi
 	fi
 	rm -f -- "$base_tmpfile" "$rest_tmpfile"
