@@ -124,6 +124,7 @@ make_apt()
 		    stderr_handler &
 		    apt-get -y --simple-output install --manifest "$base_tmpfile" 2>"$errpipe" || rc=$?
 		fi
+		xargs apt-mark manual < "$base_tmpfile" || rc=$?
 	    fi
 
 	    echo "pkg-install:stage-install-rest"
