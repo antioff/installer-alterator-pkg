@@ -213,6 +213,7 @@ on_message()
 			esac
 			;;
 		write)
+			[ -z "$AUTOINSTALL" ] || in_auto='#t'
 			case "$in__objects" in
 			    /)
 				if test_bool "$in_auto"; then
