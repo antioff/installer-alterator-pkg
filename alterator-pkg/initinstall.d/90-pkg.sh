@@ -46,8 +46,8 @@ get_comps()
 # create sources.list
 case "$METHOD" in
 	cdrom|disk|nfs|cifs)
-		url="file:$image_dir"
-		comps="$(find "$image_dir"/ALTLinux \
+		url="file:$image_url"
+		comps="$(find "$image_url"/ALTLinux \
 			    -mindepth 1 -maxdepth 1 -type d -name 'RPMS.*' -printf '%f\n' |
 			    sed -e 's/^RPMS\.//' |
 			    tr '\n' ' ')"
