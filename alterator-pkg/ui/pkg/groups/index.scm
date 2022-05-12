@@ -269,11 +269,13 @@
 
 ;;; UI
 (gridbox
-  columns "20;60;20"
+  columns "1;3;1"
 
   ;;
   (spacer)
-  (label text (_ "Additional applications:"))
+  (gridbox columns "0;0"
+    (label text (_ "Additional applications:"))
+    (label text (_ "Selected group contains:") name "details-pane" visibility #f))
   (spacer)
 
   ;; Select profiles
@@ -291,7 +293,7 @@
 
   ;;
   (spacer)
-  (hbox
+  (gridbox columns "0;0"
     ; Package group list
     (document:id packages (checktree
                           (when changed
@@ -302,11 +304,7 @@
                                 (update-group-details (packages current)))))
 
     ; Additional information about group
-    (groupbox
-      name "details-pane"
-      title (_ "Selected group contains:")
-      (document:id details (textbox text ""))
-      visibility #f))
+    (document:id details (textbox text "" name "details-pane" visibility #f)))
   (spacer)
   ;;
   (spacer)
