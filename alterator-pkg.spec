@@ -52,7 +52,6 @@ additional package installation
 %makeinstall
 
 %files
-%_datadir/alterator/applications/*
 %_datadir/alterator/ui/*
 %_libexecdir/alterator/hooks/pkg-preinstall.d
 %_datadir/install2/initinstall.d/*
