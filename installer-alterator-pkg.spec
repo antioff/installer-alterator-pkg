@@ -1,7 +1,3 @@
-%define distro_version 5.0
-
-%define _altdata_dir %_datadir/alterator
-
 Name: installer-alterator-pkg
 Version: 2.7.7
 Release: alt1
