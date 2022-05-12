@@ -2,7 +2,7 @@
 
 %define _altdata_dir %_datadir/alterator
 
-Name: alterator-pkg
+Name: installer-alterator-pkg
 Version: 2.7.7
 Release: alt1
 
@@ -14,7 +14,7 @@ Packager: Andrey Cherepanov <cas@altlinux.org>
 
 BuildArch: noarch
 
-Source:%name-%version.tar
+Source: alterator-pkg-%version.tar
 
 Summary: additional package installation
 License: GPL
@@ -27,7 +27,7 @@ Requires: alterator-lookout => 2.4-alt1
 Requires: altlinux-repos
 Conflicts: alterator-fbi < 5.10-alt1
 
-Provides: alterator-apt = %version
+Provides: alterator-apt = %EVR
 Obsoletes: alterator-apt
 
 BuildPreReq: alterator >= 4.6-alt3
@@ -36,14 +36,16 @@ Conflicts: apt-conf-branch < 5.0-alt3
 Conflicts: apt-conf-sisyphus < 5.0-alt4
 Conflicts: apt-conf-desktop < 5.0-alt3
 
-Provides: %name-tools = %version
-Obsoletes: %name-tools
+Provides: alterator-pkg-tools = %EVR
+Obsoletes: alterator-pkg-tools < 1.1-alt1
+
+Provides: alterator-pkg = %EVR
 
 %description
 additional package installation
 
 %prep
-%setup
+%setup -n alterator-pkg-%version
 
 %build
 %make_build
