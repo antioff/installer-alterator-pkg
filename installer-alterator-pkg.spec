@@ -1,5 +1,5 @@
 Name: installer-alterator-pkg
-Version: 2.7.7
+Version: 3.0.0
 Release: alt1
 
 %add_findreq_skiplist %_libexecdir/alterator/backend3/pkg-init
@@ -58,6 +58,11 @@ additional package installation
 %_alterator_backend3dir/*
 
 %changelog
+* Thu May 12 2022 Mikhail Efremov <sem@altlinux.org> 3.0.0-alt1
+- Drop unused defines.
+- Rename package to installer-alterator-pkg.
+- Drop pkg-sources module.
+
 * Thu May 12 2022 Sergey V Turchin <zerg@altlinux.org> 2.7.7-alt1
 - rearrange groups UI
 
