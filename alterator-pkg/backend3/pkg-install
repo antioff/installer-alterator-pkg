@@ -177,7 +177,7 @@ start_pipe()
 read_slideshow_conf()
 {
 	local step="$(shell_config_get "$slideshow_conf" step)"
-	if [ -z "$step" ] || echo "$step" | egrep -vqs '^[[:digit:]]+$'; then
+	if [ -z "$step" ] || echo "$step" | grep -Evqs '^[[:digit:]]+$'; then
 		step="$default_slideshow_step"
 	fi
 	write_string_param step "$step"
