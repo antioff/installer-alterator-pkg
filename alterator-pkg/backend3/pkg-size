@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 
 apt_install="/usr/bin/apt-get --simple-output install"
 
@@ -55,7 +55,7 @@ make_apt()
 	local rc=0
 
 	echo "pkg-size:start"
-	local tmpfile="$(make_manifest $in_lists)"
+	local tmpfile="$(make_manifest ${in_lists//;/ })"
 	if [ -s "$tmpfile" ]; then
 	    stderr_handler &
 	    echo "n"|apt-get --simple-output install --manifest "$tmpfile" 2>> /tmp/install2.log || rc=$?

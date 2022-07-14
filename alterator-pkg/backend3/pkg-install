@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 
 . shell-config
 . shell-var
@@ -104,7 +104,7 @@ make_apt()
 	local rc=0
 	echo "pkg-install:start"
 	local base_tmpfile="$(make_manifest .base)"
-	local rest_tmpfile="$(make_manifest $in_lists)"
+	local rest_tmpfile="$(make_manifest ${in_lists//;/ })"
 
 	echo "base_tmpfile=$base_tmpfile" >&2
 	echo "rest_tmpfile=$rest_tmpfile" >&2

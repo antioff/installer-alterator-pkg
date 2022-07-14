@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/bin/bash
 
 alterator_api_version=1
 profile_dir="/var/lib/install3/"
@@ -81,14 +81,16 @@ read_group_content()
     [ -e "$gfile" ] || return 0
 
     comment="$(alterator-dump-desktop -v lang="$in_language" -v out="Comment" -v def="" "$gfile")"
-    pkg_list="$(alterator-dump-desktop -v lang="$in_language" -v out="X-Alterator-PackageList" -v def="" "$gfile")"
+    pkg_lists="$(alterator-dump-desktop -v lang="$in_language" -v out="X-Alterator-PackageList" -v def="" "$gfile")"
+    pkg_lists="${pkg_lists%;}"
+    pkg_lists="$lists_dir/${pkg_lists//;/ $lists_dir\/}"
 
     if [ -n "$comment" ] ; then
         # Show package list with comments if it exists
-	write_string_param content "$comment$(echo -e '\n'; cat "$lists_dir/$pkg_list" | grep '^[[:alnum:]]')"
+        write_string_param content "$comment$(echo -e '\n'; cat $pkg_lists | grep '^[[:alnum:]]')"
     else
         # Show package list without comments and empty lines
-        write_string_param content "$(cat "$lists_dir/$pkg_list" | grep '^[[:alnum:]]')"
+        write_string_param content "$(cat $pkg_lists | grep '^[[:alnum:]]')"
     fi
 
 }
