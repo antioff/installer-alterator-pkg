@@ -44,15 +44,19 @@ get_comps()
 }
 
 # create sources.list
+if [ -d "$image_url/ALTLinux" ]; then
+	# cdrom, disk, nfs, cifs: repo is always at /image/ALTLinux
+	# http, ftp: repo might be at /image/ALTLinux if
+	#            the whole ISO has been copied to tmpfs
+	url="file:$image_url"
+	comps="$(find "$image_url"/ALTLinux \
+		    -mindepth 1 -maxdepth 1 -type d -name 'RPMS.*' -printf '%f\n' |
+		    sed -e 's/^RPMS\.//' |
+		    tr '\n' ' ')"
+else
 case "$METHOD" in
-	cdrom|disk|nfs|cifs)
-		url="file:$image_url"
-		comps="$(find "$image_url"/ALTLinux \
-			    -mindepth 1 -maxdepth 1 -type d -name 'RPMS.*' -printf '%f\n' |
-			    sed -e 's/^RPMS\.//' |
-			    tr '\n' ' ')"
-		;;
     http|ftp)
+        # repo is not available locally
         url="$image_url"
         if get_comps "$url/ALTLinux/base/release" ; then
             comps="$(cat "$release_file" | sed -n -e '/\/release\./p' | sed -e 's/.*\.//' | tr '\n' ' ')"
@@ -61,6 +65,8 @@ case "$METHOD" in
         fi
         ;;
 esac
+fi
+
 printf 'rpm %s ALTLinux %s\n' "$url" "${comps% }" >/etc/apt/sources.list
 
 # create special apt.conf
