@@ -43,6 +43,9 @@ get_comps()
     return $ret
 }
 
+# cleanup sources.list.d/*.list
+sed -i 's/^rpm /#rpm /' $(find /etc/apt/sources.list.d/ -type f -name '*.list')
+
 # create sources.list
 if [ -d "$image_url/ALTLinux" ]; then
 	# cdrom, disk, nfs, cifs: repo is always at /image/ALTLinux
