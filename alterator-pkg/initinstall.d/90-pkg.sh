@@ -54,17 +54,18 @@ if [ -d "$image_url/ALTLinux" ]; then
 		    sed -e 's/^RPMS\.//' |
 		    tr '\n' ' ')"
 else
-case "$METHOD" in
-    http|ftp)
-        # repo is not available locally
-        url="$image_url"
-        if get_comps "$url/ALTLinux/base/release" ; then
-            comps="$(cat "$release_file" | sed -n -e '/\/release\./p' | sed -e 's/.*\.//' | tr '\n' ' ')"
-        else
-            comps="main"
-        fi
-        ;;
-esac
+	case "$METHOD" in
+		http|ftp)
+		# repo is not available locally
+		url="$image_url"
+		if get_comps "$url/ALTLinux/base/release" ; then
+			comps="$(cat "$release_file" | sed -n -e '/\/release\./p' |
+			    sed -e 's/.*\.//' | tr '\n' ' ')"
+		else
+			comps="main"
+		fi
+		;;
+	esac
 fi
 
 printf 'rpm %s ALTLinux %s\n' "$url" "${comps% }" >/etc/apt/sources.list
