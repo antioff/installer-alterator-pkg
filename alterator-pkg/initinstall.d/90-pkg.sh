@@ -51,7 +51,7 @@ if [ -d "$image_url/ALTLinux" ]; then
 	# cdrom, disk, nfs, cifs: repo is always at /image/ALTLinux
 	# http, ftp: repo might be at /image/ALTLinux if
 	#            the whole ISO has been copied to tmpfs
-	url="file:$image_url"
+	url="copy:$image_url"
 	comps="$(find "$image_url"/ALTLinux \
 		    -mindepth 1 -maxdepth 1 -type d -name 'RPMS.*' -printf '%f\n' |
 		    sed -e 's/^RPMS\.//' |
