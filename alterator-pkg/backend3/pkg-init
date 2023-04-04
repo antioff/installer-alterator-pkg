@@ -4,6 +4,7 @@ alterator_api_version=1
 
 . install2-sh-functions
 . alterator-sh-functions
+. install2-remount-functions
 
 init_chroot()
 {
@@ -15,8 +16,11 @@ init_chroot()
     cd "$destdir"
 	mkdir -p -- \
 	    ./dev \
+	    ./proc \
+	    ./sys \
 	    ./etc/apt/{apt.conf,{sources,vendors}.list}.d \
 	    ./run \
+	    ./tmp \
 	    ./var/cache/apt/archives/partial \
 	    ./var/lib/apt/lists/partial \
 	    ./var/lib/rpm >&2
@@ -36,15 +40,13 @@ init_chroot()
 	/dev/tty \
 	/dev/ptmx
 
-    # bind virtual filesystems
-    for i in /dev /dev/pts /proc /sys /tmp/alterator; do
-	[ -d "$i" ] || continue
-	mkdir -p -- "$destdir/$i"
-	mount --bind "$i" "$destdir/$i"
-    done
+    # mount virtual filesystems
+    if ! mount_chroot; then
+        do_notify_error "Error mount virtual filesystem"
+        return 1
+    fi
 
     # add symlinks /var/run -> /run, and /var/lock -> /run/lock
-    mount -n -t tmpfs -o mode=755 runfs "$destdir/run"
     mkdir -p -- "$destdir/run/lock"
     ln -s ../run "$destdir/var/run"
     ln -s ../run/lock "$destdir/var/lock"
