@@ -295,7 +295,7 @@
   (spacer)
   (gridbox columns "0;0"
     ; Package group list
-    (document:id packages (checktree min-height 450
+    (document:id packages (checktree min-height 400
                           (when changed
                                 (pkg-marks-depended)
                                 (pkg-search-conflicts)
