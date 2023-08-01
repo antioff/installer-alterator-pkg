@@ -271,13 +271,6 @@
 (gridbox
   columns "1;3;1"
 
-  ;;
-  (spacer)
-  (gridbox columns "0;0"
-    (label text (_ "Additional applications:"))
-    (label text (_ "Selected group contains:") name "details-pane" visibility #f))
-  (spacer)
-
   ;; Select profiles
   (spacer)
   (gridbox visibility (not (null-list? (woo-list "/pkg-groups" 'objects "profiles")))
@@ -289,6 +282,13 @@
                     (pkg-marks-depended)
                     (pkg-search-conflicts)
                     (check-pkg-size))))
+  (spacer)
+
+  ;;
+  (spacer)
+  (gridbox columns "0;0"
+    (label text (_ "Additional applications:"))
+    (label text (_ "Selected group contains:") name "details-pane" visibility #f))
   (spacer)
 
   ;;
