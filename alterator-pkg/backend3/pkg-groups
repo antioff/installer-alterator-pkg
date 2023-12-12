@@ -6,6 +6,8 @@ groups_dir="$profile_dir/groups"
 lists_dir="$profile_dir/lists"
 profiles_dir="$profile_dir/profiles"
 
+pkg_groups_conf="/etc/alterator/pkg-groups.conf"
+
 . alterator-sh-functions
 
 print_notfound()
@@ -95,6 +97,22 @@ read_group_content()
 
 }
 
+### pkg-groups configuration
+read_pkg_groups_conf()
+{
+    . shell-config
+    . shell-var
+
+    local expand_description_state="$(shell_config_get "$pkg_groups_conf" expand-description)"
+    if [ -n "$expand_description_state" ] && shell_var_is_no "$expand_description_state"; then
+        expand_description_state='false'
+    else
+        expand_description_state='true'
+    fi
+
+    write_bool_param expand_description "$expand_description_state"
+}
+
 on_message()
 {
 	case "$in_action" in
@@ -109,7 +127,14 @@ on_message()
                 esac
                 ;;
 	    read)
-		[ -z "$in_group" ] || read_group_content "$in_group" 
+            case "${in_objects}" in
+                pkg_groups-config)
+                    read_pkg_groups_conf
+                    ;;
+                *)
+                    [ -z "$in_group" ] || read_group_content "$in_group"
+                    ;;
+            esac
 	esac
 }
 
