@@ -319,7 +319,8 @@
   (checkbox
     name "show-details"
     text (_ "Show group details")
-    state #f
+    state (woo-get-option
+            (woo-read-first "/pkg-groups" 'objects "pkg_groups-config") 'expand_description)
     (when toggled (details-pane-update)))
   (spacer))
 
@@ -333,6 +334,8 @@
 
 (document:root
   (when loaded
+    (let ((state (form-value "show-details")))
+        (if (eq? state #t) (details-pane-update)))
     (woo-catch/message
       (thunk
         (frame:back-activity #f)
