@@ -267,6 +267,10 @@
   (details text 
 	   (woo-get-option (woo-read-first "/pkg-groups" 'group group) 'content)))
 
+; Update details-pane contents
+(define (details-pane-update)
+  (form-update-visibility "details-pane" (form-value "show-details")))
+
 ;;; UI
 (gridbox
   columns "1;3;1"
@@ -316,8 +320,7 @@
     name "show-details"
     text (_ "Show group details")
     state #f
-    (when toggled
-          (form-update-visibility "details-pane" (form-value "show-details"))))
+    (when toggled (details-pane-update)))
   (spacer))
 
 ;;; Logic
