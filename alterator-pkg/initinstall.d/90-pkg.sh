@@ -87,6 +87,6 @@ __EOF__
 
 temp_file=/tmp/pkg-groups.tar
 if ! [ -f "$temp_file" ] && cp-metadata "$temp_file" ;then
-    mkdir -p -- var/lib/install3
+    mkdir -p -- /var/lib/install3
     tar -C /var/lib/install3 -xpf "$temp_file"
 fi
