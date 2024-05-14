@@ -270,6 +270,16 @@
 (define (details-pane-update)
   (form-update-visibility "details-pane" (form-value "show-details")))
 
+(define (is-before-disk-partitioning)
+  (if (not (file-exists? "/tmp/fstab"))
+  #t
+  #f))
+
+(define (go-next-frame)
+  (if (is-before-disk-partitioning)
+    (frame:next)
+    (frame:replace "/pkg/install")))
+
 ;;; UI
 (gridbox
   columns "1;3;1"
@@ -326,7 +336,7 @@
 ;;; Logic
 
 (frame:on-next (thunk (remove-pkg-size)
-		      (frame:replace "/pkg/install" 'lists (pkg-install-list))
+		      (go-next-frame)
 		      'cancel))
 
 (frame:on-back (thunk (remove-pkg-size)))
@@ -338,11 +348,10 @@
     (woo-catch/message
       (thunk
         (frame:back-activity #f)
-		(woo-write "pkg-init")
        ; Read list data from /var/lib/install3/groups/*.directory
 	(let* ((pkg-groups (woo-list "/pkg-groups")))
      (if (null? pkg-groups)
-        (frame:replace "/pkg/install")
+	(go-next-frame)
 	(begin
 
 	  ; Fill profile list

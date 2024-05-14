@@ -79,6 +79,7 @@ make_apt()
 	local rc=0
 
 	echo "pkg-size:start"
+	echo "$in_lists" > /var/lib/installer-alterator-pkg/pkg-list
 	local tmpfile="$(make_manifest ${in_lists//;/ })"
 	if [ -s "$tmpfile" ]; then
 	    stderr_handler &
@@ -87,6 +88,12 @@ make_apt()
 	    echo "apt-get:status:disk-size:0k"
 	fi
 	rm -f "$tmpfile"
+
+	# ignore the no free space error before partitioning the disk
+	local no_space_err_msg="E: You don't have enough free space in "
+	if [[ ! -e /tmp/fstab && "$(tail -n 1 /tmp/install2.log)" == "$no_space_err_msg"* && "$rc" == "100" ]]; then
+		rc=1
+	fi
 	echo "pkg-size:finish:$rc"
 }
 

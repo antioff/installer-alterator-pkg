@@ -104,6 +104,7 @@ make_apt()
 	local rc=0
 	echo "pkg-install:start"
 	local base_tmpfile="$(make_manifest .base)"
+	in_lists=$(cat /var/lib/installer-alterator-pkg/pkg-list)
 	local rest_tmpfile="$(make_manifest ${in_lists//;/ })"
 
 	echo "base_tmpfile=$base_tmpfile" >&2
