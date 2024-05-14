@@ -24,10 +24,34 @@ message_quote()
     echo "$1"|string_quote
 }
 
+pkg_size_to_file()
+{
+	pkg_size="$(echo "$1" | sed 's/^apt-get:status:disk-size://' | sed 's/.$//')"
+	unit_of_measurement="${1: -1}"
+
+	# cast pkg_size to integer
+	exponent="$(echo "$pkg_size" | cut -sd '.' -f2 | sed -z 's/\n$//' | wc -m)"
+	pkg_size="${pkg_size//.}"
+
+	# convert to bytes
+	case "$unit_of_measurement" in
+		"k" ) let pkg_size*=1024 ;;
+		"M" ) let pkg_size*=1024*1024 ;;
+		"G" ) let pkg_size*=1024*1024*1024 ;;
+		"T" ) let pkg_size*=1024*1024*1024*1024 ;;
+	esac
+
+	let pkg_size/=10**exponent
+
+	echo "$pkg_size" > /var/lib/installer-alterator-pkg/pkg-size
+}
 
 stdout_handler()
 {
 	while read -r n;do
+		if [[ "$n" == "apt-get:status:disk-size:"* ]]; then
+			pkg_size_to_file "$n"
+		fi
 		alterator-mailbox-send "message \"$(message_quote "$n")\""
 	done
 }
