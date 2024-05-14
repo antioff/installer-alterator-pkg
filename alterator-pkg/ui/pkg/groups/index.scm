@@ -347,7 +347,9 @@
         (if (eq? state #t) (details-pane-update)))
     (woo-catch/message
       (thunk
-        (frame:back-activity #f)
+	(if (is-before-disk-partitioning)
+	  (frame:back-activity #t)
+	  (frame:back-activity #f))
        ; Read list data from /var/lib/install3/groups/*.directory
 	(let* ((pkg-groups (woo-list "/pkg-groups")))
      (if (null? pkg-groups)
