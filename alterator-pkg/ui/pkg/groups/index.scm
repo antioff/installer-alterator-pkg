@@ -317,7 +317,7 @@
                                 (update-group-details (packages current)))))
 
     ; Additional information about group
-    (document:id details (textbox text "" name "details-pane" visibility #f)))
+    (document:id details (textbox text "" name "details-pane" visibility #f alterability #f)))
   (spacer)
   ;;
   (spacer)
