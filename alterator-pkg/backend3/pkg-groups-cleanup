@@ -1,0 +1,19 @@
+#!/bin/sh -efu
+
+alterator_api_version=1
+
+. install2-sh-functions
+. alterator-sh-functions
+
+on_message()
+{
+	case "$in_action" in
+	write)
+		rm -rf "$destdir/var/cache/apt"
+		rm -rf "$destdir/var/lib/apt"
+		rm -rf "$destdir/var/lib/rpm"
+	;;
+	esac
+}
+
+message_loop

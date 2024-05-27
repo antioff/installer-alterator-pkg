@@ -1,0 +1,19 @@
+#!/bin/sh -efu
+
+alterator_api_version=1
+
+. install2-sh-functions
+. alterator-sh-functions
+
+on_message()
+{
+	case "$in_action" in
+	write)
+		mkdir -p "$destdir/var/lib/apt/lists/partial"
+		mkdir -p "$destdir/var/cache/apt/archives/partial"
+		mkdir -p "/var/lib/installer-alterator-pkg"
+	;;
+	esac
+}
+
+message_loop

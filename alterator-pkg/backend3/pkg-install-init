@@ -11,8 +11,6 @@ init_chroot()
     # check chroot state
     [ -s "$destdir/var/lib/rpm/Packages" ] && return 0
 
-	rm -rfv "${destdir:?}/var/{lib,cache}/apt"
-
     # create apt/rpm skeleton directories
     mkdir -p -- "$destdir"
     cd "$destdir"

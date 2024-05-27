@@ -85,11 +85,6 @@ Acquire::CDROM::Copy-All "false";
 Acquire::http::Pipeline-Depth "0";
 __EOF__
 
-mkdir -p "$destdir/var/lib/apt/lists/partial"
-mkdir -p "$destdir/var/cache/apt/archives/partial"
-
-mkdir -p "/var/lib/installer-alterator-pkg"
-
 temp_file=/tmp/pkg-groups.tar
 if ! [ -f "$temp_file" ] && cp-metadata "$temp_file" ;then
     mkdir -p -- /var/lib/install3

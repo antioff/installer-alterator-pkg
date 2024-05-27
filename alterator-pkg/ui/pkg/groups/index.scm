@@ -336,6 +336,7 @@
 ;;; Logic
 
 (frame:on-next (thunk (remove-pkg-size)
+		      (woo-write "pkg-groups-cleanup")
 		      (go-next-frame)
 		      'cancel))
 
@@ -343,6 +344,7 @@
 
 (document:root
   (when loaded
+    (woo-write "pkg-groups-init")
     (let ((state (form-value "show-details")))
         (if (eq? state #t) (details-pane-update)))
     (woo-catch/message
