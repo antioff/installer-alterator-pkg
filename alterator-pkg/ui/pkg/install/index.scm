@@ -113,7 +113,7 @@
 
 ;;; Logic
 (document:root (when loaded
-                 (woo-write "pkg-init")
+                 (woo-write "pkg-install-init")
                  (and (global 'frame:next) (frame:next-activity #f))
                  (and (global 'frame:next) (frame:back-activity #f))
                  (add-mailbox message-handler)
