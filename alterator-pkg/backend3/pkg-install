@@ -103,10 +103,13 @@ make_apt()
 {
 	local rc=0
 	echo "pkg-install:start"
-	local base_tmpfile="$(make_manifest .base)"
-	in_lists=$(cat /var/lib/installer-alterator-pkg/pkg-list)
-	local rest_tmpfile="$(make_manifest ${in_lists//;/ })"
+	if [ -r /var/lib/installer-alterator-pkg/pkg-list ]; then
+		echo "reading the list of package groups from /var/lib/installer-alterator-pkg/pkg-list"
+		in_lists=$(cat /var/lib/installer-alterator-pkg/pkg-list)
+	fi
 
+	local base_tmpfile="$(make_manifest .base)"
+	local rest_tmpfile="$(make_manifest ${in_lists//;/ })"
 	echo "base_tmpfile=$base_tmpfile" >&2
 	echo "rest_tmpfile=$rest_tmpfile" >&2
 
