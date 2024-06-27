@@ -12,6 +12,7 @@ on_message()
 		mkdir -p "$destdir/var/lib/apt/lists/partial"
 		mkdir -p "$destdir/var/cache/apt/archives/partial"
 		mkdir -p "/var/lib/installer-alterator-pkg"
+		apt-get update
 	;;
 	esac
 }
