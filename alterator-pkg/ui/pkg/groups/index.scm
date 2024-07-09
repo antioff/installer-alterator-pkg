@@ -344,7 +344,6 @@
 
 (document:root
   (when loaded
-    (woo-write "pkg-groups-init")
     (let ((state (form-value "show-details")))
         (if (eq? state #t) (details-pane-update)))
     (woo-catch/message
@@ -357,6 +356,8 @@
      (if (null? pkg-groups)
 	(go-next-frame)
 	(begin
+
+          (woo-write "pkg-groups-init")
 
 	  ; Fill profile list
 	  (pkg-profile-fill)
