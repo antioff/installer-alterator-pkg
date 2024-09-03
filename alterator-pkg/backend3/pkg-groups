@@ -113,6 +113,22 @@ read_pkg_groups_conf()
     write_bool_param expand_description "$expand_description_state"
 }
 
+### Notification about transferring the selection of profiles and groups to the installed system.
+read_notifi_transfer_select_grp_conf()
+{
+    . shell-config
+    . shell-var
+
+    local show_message_state="$(shell_config_get "$pkg_groups_conf" show_message)"
+    if [ -n "$show_message_state" ] && shell_var_is_yes "$show_message_state"; then
+        show_message_state='true'
+    else
+        show_message_state='false'
+    fi
+
+    write_bool_param show_message "$show_message_state"
+}
+
 on_message()
 {
 	case "$in_action" in
@@ -130,6 +146,9 @@ on_message()
             case "${in_objects}" in
                 pkg_groups-config)
                     read_pkg_groups_conf
+                    ;;
+                notifi_transfer_select_grp)
+                    read_notifi_transfer_select_grp_conf
                     ;;
                 *)
                     [ -z "$in_group" ] || read_group_content "$in_group"

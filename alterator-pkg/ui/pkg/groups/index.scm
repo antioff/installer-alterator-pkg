@@ -284,6 +284,15 @@
 (gridbox
   columns "1;3;1"
 
+  ;; Notification about transferring the selection of profiles and groups to the installed system.
+  (spacer)
+  (gridbox columns "0;0"
+    (label text (_ "Profiles and groups that were selected at this stage of installation in previous versions can now be selected after rebooting the installed system")
+        visibility (woo-get-option
+            (woo-read-first "/pkg-groups" 'objects "notifi_transfer_select_grp") 'show_message))
+    (label text (_ "") name "details-pane" visibility #f))
+  (spacer)
+
   ;; Select profiles
   (spacer)
   (gridbox visibility (not (null-list? (woo-list "/pkg-groups" 'objects "profiles")))
