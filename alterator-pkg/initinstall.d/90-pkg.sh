@@ -86,7 +86,7 @@ Acquire::http::Pipeline-Depth "0";
 __EOF__
 
 temp_file=/tmp/pkg-groups.tar
-if ! [ -f "$temp_file" ] && cp-metadata "$temp_file" ;then
+if ! [ -f "$temp_file" ] && ${install2_bindir:+$install2_bindir/}cp-metadata "$temp_file" ;then
     mkdir -p -- /var/lib/install3
     tar -C /var/lib/install3 -xpf "$temp_file"
 fi
