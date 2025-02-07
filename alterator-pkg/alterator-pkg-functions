@@ -19,6 +19,7 @@ pkg_apt_skeleton_init()
 
 pkg_size_to_file()
 {
+	local pkg_size unit_of_measurement exponent
 	pkg_size="$(echo "$1" | sed 's/^apt-get:status:disk-size://' | sed 's/.$//')"
 	unit_of_measurement="${1: -1}"
 
