@@ -4,15 +4,13 @@ alterator_api_version=1
 
 . install2-sh-functions
 . alterator-sh-functions
+. alterator-pkg-functions
 
 on_message()
 {
 	case "$in_action" in
 	write)
-		mkdir -p "$destdir/var/lib/apt/lists/partial"
-		mkdir -p "$destdir/var/cache/apt/archives/partial"
-		mkdir -p "/var/lib/installer-alterator-pkg"
-		apt-get update
+		pkg_apt_skeleton_init
 	;;
 	esac
 }

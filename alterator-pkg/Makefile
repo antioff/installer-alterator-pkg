@@ -12,3 +12,5 @@ install-data:
 	cp -a initinstall.d postinstall.d $(datadir)/install2
 	mkdir $(datadir)/install2/prepkg.d
 	install -d $(libexecdir)/alterator/hooks/pkg-preinstall.d
+	install -d $(bindir)
+	install -m644 alterator-pkg-functions $(bindir)/alterator-pkg-functions

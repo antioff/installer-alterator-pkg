@@ -1,13 +1,8 @@
 #!/bin/bash
 
 alterator_api_version=1
-profile_dir="/var/lib/install3/"
-groups_dir="$profile_dir/groups"
-lists_dir="$profile_dir/lists"
-profiles_dir="$profile_dir/profiles"
 
-pkg_groups_conf="/etc/alterator/pkg-groups.conf"
-
+. alterator-pkg-functions
 . alterator-sh-functions
 
 print_notfound()

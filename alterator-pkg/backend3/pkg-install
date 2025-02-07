@@ -4,13 +4,6 @@
 . shell-var
 
 ### global variables
-
-profiledir="/var/lib/install3"
-
-groupsdir="$profiledir/groups"
-listsdir="$profiledir/lists"
-testsdir="$profiledir/tests"
-
 pipedir="/var/run/alterator-pkg/"
 errpipe="$pipedir/stderr.fifo"
 inpipe="$pipedir/stdin.fifo"
@@ -27,6 +20,7 @@ templist=
 
 . alterator-sh-functions
 . install2-init-functions
+. alterator-pkg-functions
 
 ### pipe handlers
 
@@ -86,7 +80,7 @@ make_manifest()
 
     templist="$(mktemp -t pkg-install.XXXXXX)"
 
-	cd "$listsdir"
+	cd "$lists_dir"
 	    paste -d\\n "$@" |
 		sed -r \
 		    -e '/^[[:space:]]*$/ d' \
@@ -104,9 +98,9 @@ make_apt()
 {
 	local rc=0
 	echo "pkg-install:start"
-	if [ -r /var/lib/installer-alterator-pkg/pkg-list ]; then
-		echo "reading the list of package groups from /var/lib/installer-alterator-pkg/pkg-list"
-		in_lists=$(cat /var/lib/installer-alterator-pkg/pkg-list)
+	if [ -r "$pkg_list_file" ]; then
+		echo "reading the list of package groups from $pkg_list_file"
+		in_lists=$(cat "$pkg_list_file")
 	fi
 
 	local base_tmpfile="$(make_manifest .base)"
