@@ -84,10 +84,10 @@ read_group_content()
 
     if [ -n "$comment" ] ; then
         # Show package list with comments if it exists
-        write_string_param content "$comment$(echo -e '\n'; cat $pkg_lists | grep '^[[:alnum:]]')"
+        write_string_param content "$comment$(echo -e '\n'; cat $pkg_lists | sort -u | grep '^[[:alnum:]]')"
     else
         # Show package list without comments and empty lines
-        write_string_param content "$(cat $pkg_lists | grep '^[[:alnum:]]')"
+        write_string_param content "$(cat $pkg_lists | sort -u | grep '^[[:alnum:]]')"
     fi
 
 }
