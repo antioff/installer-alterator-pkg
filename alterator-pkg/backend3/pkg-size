@@ -53,7 +53,6 @@ make_apt()
 	echo "$in_lists" > "$pkg_list_file"
 	local tmpfile="$(make_manifest ${in_lists//;/ })"
 	if [ -s "$tmpfile" ]; then
-	    stderr_handler &
 	    echo "n"|apt-get --simple-output install --manifest "$tmpfile" 2>> /tmp/install2.log || rc=$?
 	else
 	    echo "apt-get:status:disk-size:0k"
