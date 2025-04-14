@@ -13,7 +13,7 @@ pkg_apt_skeleton_init()
 	mkdir -p "$destdir/var/lib/apt/lists/partial"
 	mkdir -p "$destdir/var/cache/apt/archives/partial"
 	mkdir -p "$pkg_dir"
-	apt-get update
+	apt-get update || apt-get update
 }
 
 
