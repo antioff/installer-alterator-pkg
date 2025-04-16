@@ -63,7 +63,7 @@ else
 		url="$image_url"
 		if get_comps "$url/ALTLinux/base/release" ; then
 			comps="$(cat "$release_file" | sed -n -e '/\/release\./p' |
-			    sed -e 's/.*\.//' | tr '\n' ' ')"
+			    sed -e 's/.*\.//' | sort -u | tr '\n' ' ')"
 		else
 			comps="main"
 		fi
