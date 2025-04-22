@@ -10,9 +10,16 @@ pkg_size_file="$pkg_dir"/pkg-size
 
 pkg_apt_skeleton_init()
 {
+	local copy_cache="${1-}"
 	mkdir -p "$destdir/var/lib/apt/lists/partial"
-	mkdir -p "$destdir/var/cache/apt/archives/partial"
 	mkdir -p "$pkg_dir"
+	if [ -n "$copy_cache" ]; then
+		mkdir -p "$destdir/var/cache"
+		cp -a /var/cache/apt/ "$destdir/var/cache/"
+		cp -a /var/lib/rpm/ "$destdir/var/lib/"
+	else
+		mkdir -p "$destdir/var/cache/apt/archives/partial"
+	fi
 	apt-get update || apt-get update
 }
 

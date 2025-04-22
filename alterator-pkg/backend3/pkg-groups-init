@@ -10,7 +10,12 @@ on_message()
 {
 	case "$in_action" in
 	write)
-		pkg_apt_skeleton_init
+		local copy_apt_cache=
+		if grep -q installer-livecd-install /usr/share/install2/installer-steps; then
+			copy_apt_cache=1
+		fi
+
+		pkg_apt_skeleton_init "$copy_apt_cache"
 	;;
 	esac
 }
