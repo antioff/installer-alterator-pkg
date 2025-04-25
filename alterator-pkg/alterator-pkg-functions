@@ -34,9 +34,10 @@ pkg_size_to_bytes()
 pkg_size_to_file()
 {
 	local pkg_size="${1#apt-get:status:disk-size:}"
+	local ofile="${2:-$pkg_size_file}"
 
 	pkg_size="$(pkg_size_to_bytes "$pkg_size")"
 
-	mkdir -p "$pkg_dir"
-	echo "$pkg_size" > $pkg_size_file
+	mkdir -p "${ofile%/*}"
+	echo "$pkg_size" > "$ofile"
 }
