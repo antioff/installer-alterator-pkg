@@ -24,26 +24,19 @@ pkg_apt_skeleton_init()
 	apt-get update || apt-get update
 }
 
+pkg_size_to_bytes()
+{
+	# numfmt doesn't allow 'k' suffix, replace it with 'K'
+	local pkg_size="$(echo "$1" | sed 's/k$/K/')"
+	numfmt --from=iec "$pkg_size" 2>/dev/null
+}
 
 pkg_size_to_file()
 {
-	local pkg_size unit_of_measurement exponent
-	pkg_size="$(echo "$1" | sed 's/^apt-get:status:disk-size://' | sed 's/.$//')"
-	unit_of_measurement="${1: -1}"
+	local pkg_size="${1#apt-get:status:disk-size:}"
 
-	# cast pkg_size to integer
-	exponent="$(echo "$pkg_size" | cut -sd '.' -f2 | sed -z 's/\n$//' | wc -m)"
-	pkg_size="${pkg_size//.}"
+	pkg_size="$(pkg_size_to_bytes "$pkg_size")"
 
-	# convert to bytes
-	case "$unit_of_measurement" in
-		"k" ) let pkg_size*=1024 ;;
-		"M" ) let pkg_size*=1024*1024 ;;
-		"G" ) let pkg_size*=1024*1024*1024 ;;
-		"T" ) let pkg_size*=1024*1024*1024*1024 ;;
-	esac
-
-	let pkg_size/=10**exponent
 	mkdir -p "$pkg_dir"
 	echo "$pkg_size" > $pkg_size_file
 }
