@@ -17,10 +17,24 @@ message_quote()
     echo "$1"|string_quote
 }
 
+pkg_size_to_human_readable()
+{
+    numfmt --to=iec "$1" 2>/dev/null | sed 's/K$/k/'
+}
+
 stdout_handler()
 {
 	while read -r n;do
 		if [[ "$n" == "apt-get:status:disk-size:"* ]]; then
+			if [ -s /tmp/live-size ]; then
+				local pkg_size="${n#apt-get:status:disk-size:}"
+				local live_size="$(head -1 /tmp/live-size)"
+				pkg_size="$(pkg_size_to_bytes "$pkg_size")"
+				if [ -n "$pkg_size" ] && [ -n "$live_size" ]; then
+					local tmp="$(pkg_size_to_human_readable "$(($pkg_size + $live_size))")"
+					[ -z "$tmp" ] || n="apt-get:status:disk-size:$tmp"
+				fi
+			fi
 			pkg_size_to_file "$n"
 		fi
 		alterator-mailbox-send "message \"$(message_quote "$n")\""

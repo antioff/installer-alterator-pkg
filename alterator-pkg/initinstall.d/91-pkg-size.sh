@@ -10,7 +10,7 @@ rm -f "$pkg_size_file"
 # for unpack squash
 if grep -q installer-livecd-install /usr/share/install2/installer-steps; then
 	pkg_size="$(du -sk /.ro | sed 's/[^0-9]//g')k"
-	[ -z "$pkg_size" ] || pkg_size_to_file "$pkg_size"
+	[ -z "$pkg_size" ] || pkg_size_to_file "$pkg_size" /tmp/live-size
 	exit 0
 fi
 
