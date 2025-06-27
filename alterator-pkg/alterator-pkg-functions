@@ -8,6 +8,7 @@ pkg_groups_conf="/etc/alterator/pkg-groups.conf"
 pkg_dir=/var/lib/installer-alterator-pkg
 pkg_list_file="$pkg_dir"/pkg-list
 pkg_size_file="$pkg_dir"/pkg-size
+edition_id="$(. /etc/os-release; echo $VARIANT_ID)"
 
 pkg_apt_skeleton_init()
 {
