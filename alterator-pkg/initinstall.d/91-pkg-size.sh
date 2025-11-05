@@ -20,6 +20,27 @@
 . install2-sh-functions
 . alterator-pkg-functions
 
+request_package_sizes()
+{
+	[ "$#" -gt 0 ] || return
+
+# make apt manifest
+	local templist="$(mktemp -t pkg-size.XXXXXX)"
+	cd "$lists_dir"
+	paste -d\\n "$@" |
+	sed -r \
+	    -e '/^[[:space:]]*$/ d'\
+	    -e '/-[[:space:]]*$/ d'\
+	    -e '/^[[:space:]]*#/ d' >"$templist"
+
+# calculate pkg size
+	local pkg_size="$(echo "n"|apt-get --simple-output install --manifest "$templist" 2>&1 |
+		grep apt-get:status:disk-size:)"
+
+	rm -f "$templist"
+	echo "$pkg_size"
+}
+
 # cleanup previous trying
 rm -f "$pkg_size_file"
 
@@ -37,20 +58,8 @@ destdir_not_empty=
 # initial apt
 [ -n "$destdir_not_empty" ] || pkg_apt_skeleton_init
 
-# make apt manifest
-templist="$(mktemp -t pkg-size.XXXXXX)"
-cd "$lists_dir"
-paste -d\\n ".base" |
-sed -r \
-    -e '/^[[:space:]]*$/ d'\
-    -e '/-[[:space:]]*$/ d'\
-    -e '/^[[:space:]]*#/ d' >"$templist"
-
 # calculate pkg size
-pkg_size="$(echo "n"|apt-get --simple-output install --manifest "$templist" 2>&1 |
-	grep apt-get:status:disk-size:)"
-
-rm -f "$templist"
+pkg_size="$(request_package_sizes .base)"
 
 [ -z "$pkg_size" ] || pkg_size_to_file "$pkg_size"
 
