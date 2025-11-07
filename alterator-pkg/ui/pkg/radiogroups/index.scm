@@ -92,6 +92,40 @@
     (frame:next)
     (frame:replace "/pkg/install" 'lists (pkg-install-list))))
 
+(define (is-required? group-name)
+  (let ((group-data (find (lambda (g)
+                            (string=? (woo-get-option g 'name) group-name))
+                          (cell-ref *groups-list*))))
+    (if group-data
+        (let ((required (woo-get-option group-data 'required)))
+          (or (string=? required "yes")
+              (string=? required "true")))
+        #f)))
+
+(define (find-required-index category-options)
+  (let loop ((opts category-options)
+             (index 0))
+    (if (null? opts)
+        0
+        (let ((opt-name (getf (car opts) "name")))
+          (if (is-required? opt-name)
+              index
+              (loop (cdr opts) (+ index 1)))))))
+
+(define (find-required-app-indices apps)
+  (let ((required-names (filter is-required? (map (lambda (app) (getf app "name")) apps))))
+    (let loop ((index 0)
+               (remaining apps)
+               (indices '()))
+      (if (null? remaining)
+          (reverse indices)
+          (let ((app-name (getf (car remaining) "name")))
+            (loop (+ index 1)
+                  (cdr remaining)
+                  (if (member app-name required-names)
+                      (cons index indices)
+                      indices)))))))
+
 (define (getf plist key)
   (let loop ((lst plist))
     (if (null? lst) #f
@@ -101,7 +135,6 @@
   (if (string-prefix? prefix str)
       (substring str (string-length prefix))
       str))
-
 
 (define (register-widget name widget-creator)
   (cell-set! *widget-registry*
@@ -152,6 +185,7 @@
 
          (parent-lists-string (string-join parent-lists " ")))
 
+    (cell-set! *groups-list* all-pkg-groups)
 
     (for-each
       (lambda (category)
@@ -180,7 +214,7 @@
                           (radiolistbox
                             name widget-name
                             rows (map (lambda (opt) (getf opt "label")) category-options)
-                            current 0
+                            current (find-required-index category-options)
                             min-height 150
                             (when changed
                               (check-pkg-size))
@@ -203,6 +237,7 @@
                          (checklist-widget (checklistbox
                                             name 'additional-apps-list
                                             checklist-rows checklist-data
+                                            current-rows (find-required-app-indices apps)
                                             min-height 120
                                             (when changed
                                               (check-pkg-size)
@@ -244,7 +279,6 @@
                 '()
                 rows)))
         '())))
-
 
 (define (register-option-mapping category-name options)
   (let ((mapping (map (lambda (opt index)
@@ -343,7 +377,6 @@
                     (if option-entry
                         (let ((group-name (list-ref option-entry 1)))
                           (update-group-details group-name))))))))))
-
 
 (define (apply-profile-to-widgets groups)
   (let ((registry (cell-ref *widget-registry*))
@@ -528,7 +561,6 @@
           (if (null? pkg-groups)
               (go-next-frame)
               (begin
-                (cell-set! *groups-list* pkg-groups)
                 (woo-write "pkg-groups-init")
                 (pkg-profile-fill)
                 (make-pkg-size)
