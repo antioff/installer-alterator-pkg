@@ -38,6 +38,8 @@ request_package_sizes()
 		grep apt-get:status:disk-size:)"
 
 	rm -f "$templist"
+	pkg_size="${pkg_size#apt-get:status:disk-size:}"
+	pkg_size="$(pkg_size_to_bytes ${pkg_size:-0})"
 	echo "$pkg_size"
 }
 
@@ -59,9 +61,15 @@ destdir_not_empty=
 [ -n "$destdir_not_empty" ] || pkg_apt_skeleton_init
 
 # calculate pkg size
-pkg_size="$(request_package_sizes .base)"
+pkg_size=''
+for list in $(find "$lists_dir" -type d -name 'edition_*' -printf '%f ')
+do
+	tmp_size="$(request_package_sizes ${list}/base)"
+	if [ $tmp_size -gt ${pkg_size:-0} ]; then pkg_size=${tmp_size}; fi
+done
+if [ -z $pkg_size ]; then pkg_size="$(request_package_sizes .base)"; fi
 
-[ -z "$pkg_size" ] || pkg_size_to_file "$pkg_size"
+[ -z "$pkg_size" ] || echo "$pkg_size" > "$pkg_size_file"
 
 # cleanup destsir
 [ -n "$destdir_not_empty" ] || rm -r "$destdir"/var
