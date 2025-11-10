@@ -42,3 +42,13 @@ pkg_size_to_file()
 	mkdir -p "${ofile%/*}"
 	echo "$pkg_size" > "$ofile"
 }
+
+### Should I use the edition to display groups and profiles?
+read_use_edition_conf()
+{
+	. shell-config
+	. shell-var
+
+	local use_edition_state="$(shell_config_get "$pkg_groups_conf" use_edition)"
+	[ -n "$use_edition_state" ] && shell_var_is_yes "$use_edition_state"; return
+}
