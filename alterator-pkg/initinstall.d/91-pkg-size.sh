@@ -62,6 +62,7 @@ destdir_not_empty=
 
 # calculate pkg size
 pkg_size=''
+read_use_edition_conf && \
 for list in $(find "$lists_dir" -type d -name 'edition_*' -printf '%f ')
 do
 	tmp_size="$(request_package_sizes ${list}/base)"
