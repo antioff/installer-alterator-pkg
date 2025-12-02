@@ -11,7 +11,7 @@ BuildArch: noarch
 Source: alterator-pkg-%version.tar
 
 Summary: additional package installation
-License: GPL
+License: GPL-3.0-or-later
 Group: System/Configuration/Other
 
 Requires: alterator >= 4.6-alt3 alterator-sh-functions libshell alterator-l10n >= 2.4-alt11
