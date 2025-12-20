@@ -14,8 +14,6 @@
 ; along with this program. If not, see <https://www.gnu.org/licenses/>.
 (document:surround "/std/frame")
 
-(define *prev-checklistbox-rows* (make-cell '()))
-
 (define *option-mappings* (make-cell '()))
 
 (define *widget-registry* (make-cell '()))
@@ -23,6 +21,8 @@
 (define *parent-package-lists* (make-cell ""))
 
 (define *groups-list* (make-cell #f))
+
+(define *group-content-cache* (make-hash-table))
 
 (define (pkg-lookup-field pkg-groups id field)
   (if (not-empty-string? id)
@@ -90,8 +90,27 @@
   (remove-mailbox pkg-error-handler))
 
 (define (update-group-details group)
-  (details text
-	   (woo-get-option (woo-read-first "/pkg-groups" 'group group) 'content)))
+  (let ((group (cond
+                 ((string? group) group)
+                 ((symbol? group) (symbol->string group))
+                 (else (format #f "~A" group)))))
+
+    (if (not-empty-string? group)
+        (let ((cached-content (hash-ref *group-content-cache* group 'not-found)))
+
+          (if (not (eq? cached-content 'not-found))
+              (begin
+                 (details text cached-content))
+
+              (begin
+                (let* ((raw-obj (woo-read-first "/pkg-groups" 'group group))
+                       (raw-content (if raw-obj (woo-get-option raw-obj 'content) #f))
+                       (safe-content (if (string? raw-content) raw-content "")))
+
+                  (hash-set! *group-content-cache* group safe-content)
+                  (details text safe-content)))))
+
+        (details text ""))))
 
 (define (details-pane-update)
   (form-update-visibility "details-box" (form-value "show-details")))
@@ -126,29 +145,10 @@
               index
               (loop (cdr opts) (+ index 1)))))))
 
-(define (find-required-app-indices apps)
-  (let ((required-names (filter is-required? (map (lambda (app) (getf app "name")) apps))))
-    (let loop ((index 0)
-               (remaining apps)
-               (indices '()))
-      (if (null? remaining)
-          (reverse indices)
-          (let ((app-name (getf (car remaining) "name")))
-            (loop (+ index 1)
-                  (cdr remaining)
-                  (if (member app-name required-names)
-                      (cons index indices)
-                      indices)))))))
-
 (define (getf plist key)
   (let loop ((lst plist))
     (if (null? lst) #f
         (if (string=? (car lst) key) (cadr lst) (loop (cddr lst))))))
-
-(define (string-drop-prefix str prefix)
-  (if (string-prefix? prefix str)
-      (substring str (string-length prefix))
-      str))
 
 (define (register-widget name widget-creator)
   (cell-set! *widget-registry*
@@ -183,21 +183,23 @@
 
          (categories (filter (lambda (g)
                                (and (string-null? (getf g "parent"))
-                                    (member (string-drop-prefix (getf g "name") "education/") parent-names)))
+                                    (any (lambda (p) (string-suffix? p (getf g "name")))
+                                         parent-names)))
                              materialized-groups))
 
          (options    (filter (lambda (g) (not (string-null? (getf g "parent")))) materialized-groups))
 
          (apps       (filter (lambda (g)
                                (and (string-null? (getf g "parent"))
-                                    (not (member (string-drop-prefix (getf g "name") "education/") parent-names))))
-                             materialized-groups))
+                                    (not (any (lambda (p) (string-suffix? p (getf g "name")))
+                                              parent-names))))
+                             materialized-groups)))
 
-         (parent-lists (filter (lambda (x) (not (string-null? x)))
-                               (map (lambda (cat) (getf cat "lists"))
-                                    categories)))
-
-         (parent-lists-string (string-join parent-lists " ")))
+         (let ((cat-pkg-lists (filter-map (lambda (cat)
+                                       (let ((l (getf cat "lists")))
+                                         (if (and (string? l) (not-empty-string? l)) l #f)))
+                                     categories)))
+         (cell-set! *parent-package-lists* (string-join cat-pkg-lists " ")))
 
     (cell-set! *groups-list* all-pkg-groups)
 
@@ -205,13 +207,10 @@
       (lambda (category)
         (let* ((category-name (getf category "name"))
                (category-options (filter (lambda (opt)
-                                           (string=? (getf opt "parent")
-                                                     (string-drop-prefix category-name "education/")))
+                                           (string-suffix? (getf opt "parent") category-name))
                                          options)))
           (register-option-mapping category-name category-options)))
       categories)
-
-    (register-option-mapping "additional-apps" apps)
 
     (let ((category-widgets
             (append-map
@@ -219,8 +218,7 @@
                 (let* ((category-name (getf category "name"))
                        (category-label (getf category "label"))
                        (category-options (filter (lambda (opt)
-                                                   (string=? (getf opt "parent")
-                                                             (string-drop-prefix category-name "education/")))
+                                                   (string-suffix? (getf opt "parent") category-name))
                                                  options))
                        (widget-name (string->symbol (string-append "category-" category-name))))
 
@@ -245,23 +243,27 @@
 
       (let ((app-widgets
               (if (not (null? apps))
-                  (let* ((checklist-data (map (lambda (app)
-                                                (list (getf app "label") (getf app "name")))
+                  (let* ((checktree-data (map (lambda (app)
+                                                (list (getf app "name") "" (getf app "label")))
                                               apps))
-                         (checklist-widget (checklistbox
+                         (required-ids (map (lambda (app) (getf app "name"))
+                                            (filter (lambda (app) (is-required? (getf app "name"))) apps)))
+
+                         (checktree-widget (checktree
                                             name 'additional-apps-list
-                                            checklist-rows checklist-data
-                                            current-rows (find-required-app-indices apps)
+                                            rows checktree-data
+                                            current-rows required-ids
                                             min-height 120
                                             (when changed
-                                              (check-pkg-size)
-                                              (update-checklistbox-details)))))
+                                              (check-pkg-size))
+                                            (when selected
+                                              (update-additional-apps-details)))))
 
-                    (register-widget "additional-apps" (lambda () checklist-widget))
+                    (register-widget "additional-apps" (lambda () checktree-widget))
                     (list
                       (spacer)
                       (label text (_ "Additional applications:"))
-                      checklist-widget))
+                      checktree-widget))
                   '())))
 
         (append category-widgets app-widgets)))))
@@ -283,6 +285,12 @@
                           (set! selected (acons name current-value selected)))))))))
       registry)
     selected))
+
+(define (update-additional-apps-details)
+  (let ((creator (get-widget-creator "additional-apps")))
+    (if creator
+        (let ((widget (creator)))
+          (update-group-details (widget current))))))
 
 (define (get-selected-apps)
   (let ((creator (get-widget-creator "additional-apps")))
@@ -309,6 +317,7 @@
 
 (define (get-selected-package-lists)
   (let ((package-lists '()))
+
     (let ((selected-categories (filter (lambda (pair)
                                          (not (string=? (car pair) "additional-apps")))
                                        (get-selected-categories))))
@@ -327,55 +336,35 @@
                                       (set! package-lists (cons package-list package-lists))))))))))
                 selected-categories))
 
-    (let ((selected-app-indices (get-selected-apps)))
-      (for-each (lambda (app-index)
-                  (let ((mapping (assoc-ref (cell-ref *option-mappings*) "additional-apps")))
-                    (if mapping
-                        (let ((option-entry (assoc app-index mapping)))
-                          (if option-entry
-                              (let ((package-list (list-ref option-entry 3)))
-                                (if (and (string? package-list) (not (string-null? package-list)))
-                                    (begin
-                                      (set! package-lists (cons package-list package-lists))))))))))
-                selected-app-indices))
+    (let ((selected-app-names (get-selected-apps))
+          (all-groups (cell-ref *groups-list*)))
+
+      (for-each (lambda (app-name)
+                  (let* ((group-data (find (lambda (g) (string=? (woo-get-option g 'name) app-name))
+                                           all-groups)))
+                    (if group-data
+                        (let ((pkg-list (woo-get-option group-data 'lists)))
+                          (if (and (string? pkg-list) (not (string-null? pkg-list)))
+                              (begin
+                                (set! package-lists (cons pkg-list package-lists))))
+                          )
+                        )))
+                selected-app-names))
 
     package-lists))
 
 (define (pkg-install-list)
   (let* ((selected-lists (get-selected-package-lists))
-         (parent-lists (cell-ref *parent-package-lists*))
-         (all-lists (if (and parent-lists (not (string-null? parent-lists)))
+         (parent-lists (cell-ref *parent-package-lists*)))
+
+    (let ((all-lists (if (and parent-lists (not (string-null? parent-lists)))
                        (string-append parent-lists " " (string-join selected-lists " "))
                        (string-join selected-lists " "))))
-    all-lists))
+    all-lists)))
 
 (define (check-pkg-size)
   (let ((install-list (pkg-install-list)))
     (woo-write "/pkg-size" 'lists install-list 'language (form-value "language"))))
-
-(define (update-checklistbox-details)
-  (let* ((current-rows (get-selected-apps))
-         (prev-rows (cell-ref *prev-checklistbox-rows*))
-         (changed-index (find-changed-index prev-rows current-rows)))
-
-    (cell-set! *prev-checklistbox-rows* current-rows)
-
-    (if changed-index
-        (let ((mapping (assoc-ref (cell-ref *option-mappings*) "additional-apps")))
-          (if mapping
-              (let ((option-entry (assoc changed-index mapping)))
-                (if option-entry
-                    (let ((group-name (list-ref option-entry 1)))
-                      (update-group-details group-name)))))))))
-
-(define (find-changed-index old-list new-list)
-  (let ((added (lset-difference = new-list old-list)))
-    (if (not (null? added))
-        (car added)
-        (let ((removed (lset-difference = old-list new-list)))
-          (if (not (null? removed))
-              (car removed)
-              #f)))))
 
 (define (update-selected-group-details category-name)
   (if category-name
@@ -411,11 +400,7 @@
                               (set-radiolistbox-value category-name index))))))))))
       registry)
 
-    (let ((apps-mapping (assoc-ref mappings "additional-apps")))
-      (if apps-mapping
-          (begin
-            (let ((app-indices (find-all-matching-options apps-mapping groups)))
-              (set-checklistbox-values app-indices)))))))
+    (set-apps-selection groups)))
 
 (define (find-matching-option mapping groups)
   (let loop ((entries mapping))
@@ -429,18 +414,6 @@
                 entry)
               (loop (cdr entries)))))))
 
-(define (find-all-matching-options mapping groups)
-  (let ((indices '()))
-    (for-each
-      (lambda (entry)
-        (let ((index (list-ref entry 0))
-              (name (list-ref entry 1)))
-          (if (member name groups)
-              (begin
-                (set! indices (cons index indices))))))
-      mapping)
-    (reverse indices)))
-
 (define (set-radiolistbox-value category-name index)
   (let ((creator (get-widget-creator category-name)))
     (if creator
@@ -448,12 +421,11 @@
           (widget current index))
         #f)))
 
-(define (set-checklistbox-values indices)
+(define (set-apps-selection names)
   (let ((creator (get-widget-creator "additional-apps")))
     (if creator
         (let ((widget (creator)))
-          (widget current-rows indices)
-          (cell-set! *prev-checklistbox-rows* indices))
+          (widget current-rows names))
         #f)))
 
 (define (reset-all-widgets)
@@ -467,7 +439,7 @@
                 (set-radiolistbox-value category-name 0)))))
       registry)
 
-    (set-checklistbox-values '())))
+    (set-apps-selection '())))
 
 (define (pkg-profile-fill)
   (let ((profiles (woo-list "/pkg-groups" 'objects "profiles")))
