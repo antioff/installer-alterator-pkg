@@ -33,6 +33,9 @@ on_message()
 		fi
 
 		pkg_apt_skeleton_init "$copy_apt_cache"
+
+		# Run hooks
+		run-parts /usr/share/install2/prepkg.d/
 	;;
 	esac
 }

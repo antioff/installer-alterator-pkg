@@ -70,9 +70,6 @@ init_chroot()
     touch -- "$destdir/_NEW_SYSTEM_"
 
     apt-get update
-
-    # Run hooks
-    run-parts /usr/share/install2/prepkg.d/
 }
 
 export LANG=C
