@@ -127,7 +127,11 @@ make_apt()
 		in_lists=$(cat "$pkg_list_file")
 	fi
 
-	local base_tmpfile="$(make_manifest .base)"
+	local base_listname=".base"
+	if [ -r "$lists_dir/$edition_id/base" ]; then
+		read_use_edition_conf && base_listname="$edition_id/base"
+	fi
+	local base_tmpfile="$(make_manifest ${base_listname})"
 	local rest_tmpfile="$(make_manifest ${in_lists//;/ })"
 	echo "base_tmpfile=$base_tmpfile" >&2
 	echo "rest_tmpfile=$rest_tmpfile" >&2
