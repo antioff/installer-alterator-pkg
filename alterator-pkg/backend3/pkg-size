@@ -68,9 +68,12 @@ make_manifest()
 {
     rm -f "$templist"
     templist="$(mktemp -t pkg-size.XXXXXX)"
-
+	local base_listname=".base"
+	if [ -r "$lists_dir/$edition_id/base" ]; then
+		read_use_edition_conf && base_listname="$edition_id/base"
+	fi
 	cd "$lists_dir"
-	    paste -d\\n "$@" ".base" |
+	    paste -d\\n "$@" "${base_listname}" |
 		sed -r \
 		    -e '/^[[:space:]]*$/ d'\
 		    -e '/-[[:space:]]*$/ d'\
