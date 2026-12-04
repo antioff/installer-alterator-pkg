@@ -55,10 +55,9 @@
 	  field)))
 
 ;;; Features: Profiles
-(define (pkg-profile-fill)
-  (form-update-enum
-    "profile"
-	(woo-list "/pkg-groups" 'objects "profiles")))
+
+(define (pkg-profile-fill profiles)
+  (form-update-enum "profile" profiles))
 
 (define (pkg-profile-groups profile)
   (if (not-empty-string? profile)
@@ -387,29 +386,35 @@
 	(go-next-frame)
 	(begin
 
-          (woo-write "pkg-groups-init")
+      (woo-write "pkg-groups-init")
 
 	  ; Fill profile list
-	  (pkg-profile-fill)
+	  (let* ((profiles (woo-list "/pkg-groups" 'objects "profiles"))
+			 (first-profile (if (pair? profiles)
+							  (woo-get-option (car profiles) 'name)
+							  "")))
+		(pkg-profile-fill profiles)
 
-	  ; Fill packages list
-	  (make-pkg-lists pkg-groups)
-	  (cell-set! *groups-list*  pkg-groups)
-		  
-	  ; Calculate installed software size
-	  (make-pkg-size)
-	      
-	  ; Fill group tree rows
-	  (packages rows (map row-content pkg-groups))
-	  ; Set checked item state
-	  (packages current-rows (map row-checked (filter is-checked pkg-groups)))
+		; Fill packages list
+		(make-pkg-lists pkg-groups)
+		(cell-set! *groups-list*  pkg-groups)
 
-          ; Mark all depended group
-          (pkg-marks-depended)
-          
+		; Calculate installed software size
+		(make-pkg-size)
+
+		; Fill group tree rows
+		(packages rows (map row-content pkg-groups))
+		; Set checked item state
+		(if (not-empty-string? first-profile)
+		  (packages current-rows (pkg-profile-groups first-profile))
+		  (packages current-rows (map row-checked (filter is-checked pkg-groups))))
+
+	  ; Mark all depended group
+	  (pkg-marks-depended)
+
 	  ; Unmark all conflicted items
 	  (pkg-search-conflicts)
 
-          ; Inital size of installation
-          (check-pkg-size)
+	  ; Inital size of installation
+	  (check-pkg-size))
 )))))))
