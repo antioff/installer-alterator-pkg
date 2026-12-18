@@ -105,3 +105,15 @@ sisyphus). При конфликте вне spec ничего не меняет 
 Функции из index.scm можно прогнать в guile с заглушками alterator
 (woo-get-option, packages, form-value): так проверялась pkg-unmark-unsatisfied
 при переносе (IPMIView без среды снимается, с XFCE остаётся).
+
+## Зеркало на GitHub
+
+Репозиторий https://github.com/antioff/installer-alterator-pkg (публичный: форк gear ALT под GPL),
+remote `github`. Пушатся все ветки (`afalina` и `sisyphus`) и все теги, включая теги ALT.
+Пуш веток и тегов идёт сам в конце каждой
+`~/claude-desktop/git/RPM/build-gear.sh installer-alterator-pkg` (и `./update-sources.sh -c`).
+После коммита или тега без сборки запушить руками:
+
+```bash
+~/claude-desktop/git/RPM/push-github.sh installer-alterator-pkg
+```
