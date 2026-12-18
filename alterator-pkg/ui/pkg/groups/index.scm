@@ -117,15 +117,24 @@
       (lambda (x) (string=? (woo-get-option x 'name) name))
       (cell-ref *groups-list*))))
 
+;;; AFALINA: список групп в .directory можно писать через пробел или через
+;;; «;» (как X-Alterator-PackageList). Исходный код делил только по пробелу,
+;;; поэтому «X-Alterator-Conflicts=a;b» не работал. Делим по обоим.
+(define (split-group-list str)
+  (filter not-empty-string?
+    (string-split
+      (list->string (map (lambda (c) (if (char=? c #\;) #\space c))
+                         (string->list (or str ""))))
+      #\space)))
+
 ;;; Features: Depends - relation to keep both item checked
 
 ; Mark all depended item for current checked
 ; Need to check wrong package names in dependency list
 (define (pkg-depends x)
   (filter (lambda (y) (pkg-exists? y))
-    (string-split
-      (pkg-lookup-field (cell-ref *groups-list*) x 'depends)
-      #\ )))
+    (split-group-list
+      (pkg-lookup-field (cell-ref *groups-list*) x 'depends))))
 
 ; Mark checked all items depended on currently checked
 (define (pkg-marks-depended)
@@ -139,6 +148,62 @@
              (packages current-rows)))
     ))))
 
+;;; AFALINA: Features: RequiresAny - группу можно выбрать, только если
+;;; выбрана хотя бы одна из групп X-Alterator-RequiresAny (backend: поле
+;;; needs). Так графические программы (IPMIView, офис, браузеры...) нельзя
+;;; выбрать без графической среды LXQt или XFCE: отметка с них снимается и
+;;; показывается объяснение. Отметки снимаются и при снятии самой среды.
+
+; группы, из которых нужна хотя бы одна (только существующие)
+(define (pkg-needs x)
+  (filter (lambda (y) (pkg-exists? y))
+    (split-group-list
+      (pkg-lookup-field (cell-ref *groups-list*) x 'needs))))
+
+; условие выполнено: требований нет или выбрана хотя бы одна нужная группа
+(define (pkg-needs-satisfied? x rows)
+  (let ((needs (pkg-needs x)))
+    (or (null? needs)
+        (any (lambda (n) (member n rows)) needs))))
+
+; название группы для сообщения
+(define (pkg-label x)
+  (pkg-lookup-field (cell-ref *groups-list*) x 'label))
+
+; русский ли язык установки (сообщение на двух языках без перевода в .po)
+(define (pkg-lang-ru?)
+  (let ((lang (form-value "language")))
+    (and (string? lang) (string-prefix? "ru" lang))))
+
+; Снять отметки с групп, чьё требование не выполнено. quiet: не показывать
+; сообщение (при открытии экрана, когда профиль выставляет отметки сам).
+; Снимаем по кругу, пока есть что снимать: снятая группа может быть нужной
+; для другой.
+(define (pkg-unmark-unsatisfied quiet)
+  (if (proper-list? (packages current-rows))
+    (let loop ((rows (packages current-rows)) (removed '()))
+      (let ((bad (filter (lambda (x) (not (pkg-needs-satisfied? x rows))) rows)))
+        (if (null? bad)
+          (if (not (null? removed))
+            (begin
+              (packages current-rows rows)
+              (or quiet
+                (document:popup-warning
+                  (string-append
+                    "<p align=left><b>"
+                    (if (pkg-lang-ru?)
+                      "Эти группы нельзя выбрать без графической среды:"
+                      "These groups need a graphical environment:")
+                    "</b><br><br>"
+                    (string-join (map pkg-label removed) ", ")
+                    "<br><br>"
+                    (if (pkg-lang-ru?) "Сначала выберите одну из групп: "
+                                       "Select one of these groups first: ")
+                    (string-join (map pkg-label (pkg-needs (car removed))) ", ")
+                    "</p>")
+                  'ok))))
+          (loop (lset-difference string=? rows bad) (append removed bad)))))))
+
 ;;; Features: Conflicts - relation to prevent both item checked
 
 (define *known-conflicts* (make-cell '()))
@@ -146,9 +211,8 @@
 ; Get conflict list for item
 (define (pkg-conflict-list x)
   (filter (lambda (y) (pkg-exists? y))
-    (string-split
-      (pkg-lookup-field (cell-ref *groups-list*) x 'conflicts)
-      #\ )))
+    (split-group-list
+      (pkg-lookup-field (cell-ref *groups-list*) x 'conflicts))))
 
 ; Check if conflicted item is checked
 (define (pkg-conflicts? pkg)
@@ -322,6 +386,7 @@
               (when changed
                     (pkg-profile-apply)
                     (pkg-marks-depended)
+                    (pkg-unmark-unsatisfied #t)  ; AFALINA: профиль без графики
                     (pkg-search-conflicts)
                     (check-pkg-size))))
   (spacer)
@@ -340,6 +405,7 @@
     (document:id packages (checktree min-height 400
                           (when changed
                                 (pkg-marks-depended)
+                                (pkg-unmark-unsatisfied #f)  ; AFALINA: см. RequiresAny
                                 (pkg-search-conflicts)
                                 (check-pkg-size))
                           (when selected
@@ -411,6 +477,9 @@
 
 	  ; Mark all depended group
 	  (pkg-marks-depended)
+
+	  ; AFALINA: снять группы без нужной графической среды (молча)
+	  (pkg-unmark-unsatisfied #t)
 
 	  ; Unmark all conflicted items
 	  (pkg-search-conflicts)

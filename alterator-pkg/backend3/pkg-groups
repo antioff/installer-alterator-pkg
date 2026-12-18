@@ -39,7 +39,12 @@ print_notfound()
 print_groups()
 {
     local IFS='	'
-    while read name required lists conflicts label parent depends; do
+    # AFALINA: needs = X-Alterator-RequiresAny: группы через пробел, хотя бы
+    # одна из которых должна быть выбрана, иначе эту группу выбрать нельзя
+    # (например, графические программы без LXQt/XFCE). Поле стоит перед
+    # parent и по умолчанию равно notfound: read с IFS=таб склеивает пустые
+    # поля подряд, и пустое поле в середине сдвинуло бы parent и depends.
+    while read name required lists conflicts label needs parent depends; do
 	name="${name##$groups_dir/}"
 	name="${name%%.directory}"
 	write_table_item \
@@ -48,6 +53,7 @@ print_groups()
 	     label "$label" \
 	     required "$required" \
 	     depends "$depends" \
+	     needs "$(print_notfound "$needs")" \
 	     lists "$(print_notfound "$lists")" \
 	     conflicts "$(print_notfound "$conflicts")"
     done
@@ -62,8 +68,8 @@ list_groups()
 	find "$groups_dir$edition_dir" -type f -name "*.directory"| LC_ALL=POSIX sort |
 	    xargs alterator-dump-desktop \
 		-v lang="$in_language" \
-		-v out="Filename;X-Alterator-Required;X-Alterator-PackageList;X-Alterator-Conflicts;Name;X-Alterator-Parent;X-Alterator-Depends" \
-		-v def="notfound;no;notfound;notfound;;;" |
+		-v out="Filename;X-Alterator-Required;X-Alterator-PackageList;X-Alterator-Conflicts;Name;X-Alterator-RequiresAny;X-Alterator-Parent;X-Alterator-Depends" \
+		-v def="notfound;no;notfound;notfound;;notfound;;" |
 	    print_groups
 }
 

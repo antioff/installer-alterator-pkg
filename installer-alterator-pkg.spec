@@ -1,6 +1,6 @@
 Name: installer-alterator-pkg
 Version: 3.2.8
-Release: alt1
+Release: alt1.afalina1
 
 %add_findreq_skiplist %_libexecdir/alterator/backend3/pkg-init
 %add_findreq_skiplist %_datadir/install2/initinstall.d/*
@@ -23,6 +23,13 @@ Conflicts: alterator-fbi < 5.10-alt1
 
 Provides: alterator-apt = %EVR
 Obsoletes: alterator-apt
+
+# AFALINA (Release выше): пересборка пакета ALT 3.2.8-alt1 с правкой экрана выбора групп
+# (коммит в ветке afalina, см. README-AFALINA.md): новый ключ
+# X-Alterator-RequiresAny в .directory групп, чтобы графические программы
+# нельзя было выбрать без графической среды; списки групп в Conflicts и
+# Depends можно писать через «;». Release выше alt1, чтобы apt при сборке
+# образа взял этот пакет вместо пакета из ветки.
 
 BuildPreReq: alterator >= 4.6-alt3
 
@@ -72,6 +79,11 @@ Backend for %name.
 %_alterator_backend3dir/*
 
 %changelog
+* Fri Dec 18 2026 antioff <nobody@altlinux.org> 3.2.8-alt1.afalina1
+- groups: new X-Alterator-RequiresAny key: a group can be selected only
+  together with one of the listed groups (GUI apps need LXQt or XFCE)
+- groups: Conflicts and Depends lists may be separated with ';'
+
 * Fri Dec 04 2026 Mikhail Efremov <sem@altlinux.org> 3.2.8-alt1
 - Fixed profile groups selection initialization (closes: #61756).
 
