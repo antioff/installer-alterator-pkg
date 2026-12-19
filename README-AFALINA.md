@@ -34,21 +34,21 @@ X-Alterator-RequiresAny=afalina/workstation-lxqt;afalina/workstation-xfce
 ## Сборка и выкладка
 
 ```bash
-cd ~/claude-desktop/git/RPM/installer-alterator-pkg
+cd ~/aflinux/git/RPM/installer-alterator-pkg
 git checkout afalina
-~/claude-desktop/git/RPM/build-gear.sh installer-alterator-pkg
+~/aflinux/git/RPM/build-gear.sh installer-alterator-pkg
 ```
 
 rpm (installer-alterator-pkg и installer-alterator-pkg-backend) попадают в
-`~/claude-desktop/repo/x86_64/RPMS.aflinux`, src.rpm в `~/claude-desktop/repo/srpm`.
-В образ пакет попадёт при следующей пересборке ISO (только по команде Антона).
+`~/aflinux/repo/x86_64/RPMS.aflinux`, src.rpm в `~/aflinux/repo/srpm`.
+В образ пакет попадёт при следующей пересборке ISO.
 
 ## Обновление на новую версию ALT
 
 ### Скриптом
 
 ```bash
-cd ~/claude-desktop/git/RPM/installer-alterator-pkg
+cd ~/aflinux/git/RPM/installer-alterator-pkg
 ./update-sources.sh          # до версии из p11, если она новее нашей базы
 ./update-sources.sh -s       # до новейшего тега ветки sisyphus
 ./update-sources.sh -t ТЕГ   # до указанного тега ALT
@@ -66,7 +66,7 @@ sisyphus). При конфликте вне spec ничего не меняет 
 конфликта в spec.
 
 После обновления проверить сборку (ложится ли наша правка на новый код):
-`~/claude-desktop/git/RPM/build-gear.sh installer-alterator-pkg`; не собралось: поправить,
+`~/aflinux/git/RPM/build-gear.sh installer-alterator-pkg`; не собралось: поправить,
 `git commit`, `gear-create-tag -f`.
 
 ### Вручную
@@ -84,7 +84,7 @@ sisyphus). При конфликте вне spec ничего не меняет 
    Конфликты: в spec взять версию ALT и вернуть наши строки (Release
    `alt1.afalina1` с комментарием, запись changelog); в `pkg-groups` и
    `index.scm` перенести правки, помеченные комментарием `AFALINA`.
-3. Пробная сборка: `COMMIT=1 ~/claude-desktop/git/RPM/build-gear.sh installer-alterator-pkg`
+3. Пробная сборка: `COMMIT=1 ~/aflinux/git/RPM/build-gear.sh installer-alterator-pkg`
    и проверка установщика (экран «Дополнительные приложения»: отметить
    IPMIView без LXQt/XFCE, должно появиться сообщение и отметка снимется).
 4. Changelog, коммит, тег, чистая сборка:
@@ -93,7 +93,7 @@ sisyphus). При конфликте вне spec ничего не меняет 
    git add -A
    gear-commit
    gear-create-tag     # тег <Version>-<Release>
-   ~/claude-desktop/git/RPM/build-gear.sh installer-alterator-pkg
+   ~/aflinux/git/RPM/build-gear.sh installer-alterator-pkg
    ```
 
 Правка только нашей части при той же версии ALT: Release
@@ -111,9 +111,9 @@ sisyphus). При конфликте вне spec ничего не меняет 
 Репозиторий https://github.com/antioff/installer-alterator-pkg (публичный: форк gear ALT под GPL),
 remote `github`. Пушатся все ветки (`afalina` и `sisyphus`) и все теги, включая теги ALT.
 Пуш веток и тегов идёт сам в конце каждой
-`~/claude-desktop/git/RPM/build-gear.sh installer-alterator-pkg` (и `./update-sources.sh -c`).
+`~/aflinux/git/RPM/build-gear.sh installer-alterator-pkg` (и `./update-sources.sh -c`).
 После коммита или тега без сборки запушить руками:
 
 ```bash
-~/claude-desktop/git/RPM/push-github.sh installer-alterator-pkg
+~/aflinux/git/RPM/push-github.sh installer-alterator-pkg
 ```
