@@ -1,4 +1,4 @@
-# installer-alterator-pkg для AfLinux: экран выбора групп с RequiresAny
+# installer-alterator-pkg для AltLinux: экран выбора групп с RequiresAny
 
 Клон gear-репозитория ALT `https://git.altlinux.org/gears/i/installer-alterator-pkg.git`
 (шаг установщика «Дополнительные приложения», выбор групп пакетов).
